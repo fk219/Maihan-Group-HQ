@@ -1,0 +1,257 @@
+# MERGE-NOTES — Maihan (Parent Group) final merge
+
+Working folder: `E:\FKodeLabs\Clients\maihan-group-parent-final`
+Date: 23 December 2026
+
+**Result in one line:** base structure, routing, build config and tested components kept; all seven AI Studio design touches implemented from the brief; the zip's genuinely better copy, layout ideas and gem geometry cherry-picked; production build and typecheck clean; Playwright QA **84/84**, axe-core **0 violations in 9 states**, Lighthouse **100/100/100/100 desktop** and **91/100/100/100 mobile**. Nothing deployed, no secrets added, sources and original zip untouched.
+
+---
+
+## 1. Sources
+
+| Source | Location | Role in the merge |
+| --- | --- | --- |
+| **Base** | `E:\FKodeLabs\Clients\Maihan-Parent-Group` (read-only) | DeepSeek Harness build, QA passing. Kept for structure, routing, build config (`next.config.ts`, security headers, image settings, dependencies), content model, fonts/logo, tested behaviour (lazy mobile menu, deferred contact form, RHF + Zod + Resend action, native leadership dialog, footer, metadata/JSON-LD, sitemap/robots). |
+| **Design donor** | Google AI Studio project "Maihna Group - Parent" — code not exported | Direction only, implemented from the brief: parallax hero, editorial About, museum-matte Maihan Gems/Metals division spreads, velvet-onyx Approach, obsidian-and-brass Leadership frames, News cards, private-client Contact folio. No runtime wiring imported. |
+| **Zip** | `_scratch-zip.zip` → extracted to `_scratch-zip/` (original `D:\Downloads\premium-nextjs-group-website.zip`) | Inventory in §3. Cherry-picked copy, gem geometry/drawings, emerald-cut motif, ruled materials list, stretched-link news cards, focus-managed success state, active-section nav, branded 404. Both the zip and the `_scratch-zip/` extraction are left in place for review. |
+
+Rules followed: only this folder was modified; source locations and the original zip were never written to; no base file was overwritten wholesale by a zip file; no deployment/publishing; no real secrets invented or committed.
+
+---
+
+## 2. Baseline verification (before any design change)
+
+Ran in this folder on the seeded base copy, before editing any design file.
+
+| Check | Result |
+| --- | --- |
+| `npm install --no-audit --no-fund` | Pass — `added 60 packages` (about 2 min). `node_modules` had not been copied. |
+| `npm run typecheck` | **Pass** after the scratch isolation below. |
+| `npm run build` (Next.js 16.5.3, Turbopack) | **Pass** — compiled in ~4.7 s, TypeScript in ~8 s; 7 static routes prerendered: `/`, `/_not-found`, `/apple-icon.png`, `/icon.png`, `/robots.txt`, `/sitemap.xml`. |
+
+**One scratch-isolation fix was required before the baseline could pass, and it is not a design change:** extracting the zip in-folder put `_scratch-zip/**/*.ts(x)` inside the base `tsconfig.json` `include` globs (`**/*.ts`, `**/*.tsx`), so the first typecheck/build failed with ~180 errors coming only from `_scratch-zip` (it uses its own `@content/*` / `@/lib/*` aliases and imports `drizzle-orm`, `pg`). Adding `"_scratch-zip"` to `tsconfig.json → exclude` restored the base's own clean result. No base source code was changed for this.
+
+Base previews in `docs/preview-*.png` and the base QA record (`docs/QA-REPORT.md`, 22 Dec 2026) were reviewed to understand the starting point.
+
+---
+
+## 3. Zip inventory — keep / reject per section
+
+Scratch extraction: `_scratch-zip/` — 57 files, 113,701 bytes. **The zip is incomplete:** it has no `public/` assets and no `src/assets/CormorantGaramond-Regular.ttf`, so it cannot build as delivered (its `next/image` and OG-font imports point at missing files). Only code and copy were evaluated; no zip file replaced a base file.
+
+| Zip area | Decision | What was taken / why rejected |
+| --- | --- | --- |
+| `src/lib/gem-geometry.ts` | **Kept (math + drawing data)** | Step-cut geometry: rough crystal (Source), cut plan (Assess), matched pair (Partner), plus the small step-cut mark. Ported unchanged into `lib/gem-geometry.ts`; it powers `components/StepDrawing.tsx` and `components/GemMark.tsx`. |
+| Approach drawings + sticky header (`sections/approach.tsx`, `ui/drawing.tsx`) | **Kept as idea, reimplemented** | Sticky section header + ruled steps with engraved gold line drawings. Rebuilt as a server SVG with **CSS-only** scroll-driven drawing (`pathLength="1"` + dash offset) — no Framer Motion added to the bundle. Lines are complete where scroll timelines do not exist and under reduced motion. |
+| `lib/use-active-section.ts` + navbar `aria-current` | **Kept as idea, hardened** | Active section gets persistent gold underline + `aria-current="location"`. The zip's IntersectionObserver (zero-height root line) missed sections on large jumps during QA; replaced with a deterministic rAF-throttled scroll/resize check (same public hook API, see §5). |
+| Companies: ruled serif materials list, image-side alternation, emerald-cut `cut-*` motif | **Kept (adapted)** | Materials render as a hairline-ruled 2×2 serif catalogue ledger instead of boxed pills. The 45° cut-corner motif became the emerald-cut bevel aperture inside each museum matte. |
+| `sections/about.tsx` audiences `<dl>` + audience copy | **Kept** | Four-segment "Who we serve" list + copy (Private clients / Collectors and jewellers / Institutions / Investors and partners) replaced the single base paragraph. |
+| Content copy in `content/site.ts` | **Kept selectively** | About audiences (4 items), Approach step copy (3), and division descriptions (blended base + zip). See §6. Hero/headlines, news, team, contact and legal copy from base were not replaced. |
+| `sections/news.tsx` stretched-link card + `news-meta.tsx` rule | **Kept (adapted)** | Whole-card click target via `::after` stretched link, category/date rule, card index tab, hover zoom, keyboard focus ring on the card. Base `content/news.ts` and its real dated insights were kept. |
+| `team-card.tsx` two-pane profile dialog | **Kept as layout** | Portrait-left / bio-right dialog, full-height desktop with scrollable bio panel and full-width mobile portrait banner. Adapted into base `Leadership.tsx`, keeping base's open/close logic, scroll lock, Escape/backdrop close and focus return. |
+| `contact-form.tsx` behaviours | **Kept as behaviours** | Focus moves to the confirmation heading; "Send another message" restores the form and focuses Name; `method="post"` guard. Base RHF + Zod + Resend action, field-level errors, honeypot and pre-filled mailto fallback kept (richer than zip). No Framer Motion `AnimatePresence` added. |
+| `app/not-found.tsx` | **Kept (adapted)** | Branded 404 using base tokens, official logo and copy from zip; base otherwise ships Next's default. |
+| `.gitignore` | **Kept** | Protects `.env*` except `.env.example`, ignores `_scratch-zip*`. (Base folder had one; it was not seeded here.) |
+| `content/news.ts` + `/news/[slug]` route | **Rejected** | Draft posts dated `[DATE]`; base links two real published Maihan Group insights plus one clearly labelled original perspective on the validated single page. |
+| `content/legal.ts` + `/legal/[slug]` route | **Rejected** | Draft legal text with bracketed placeholders (`[DRAFT FOR LEGAL REVIEW]`, `[JURISDICTION]`, …). Base links the group's live policy pages. Flagged in §10. |
+| `content/team.ts` (zip) | **Rejected** | Base has richer bios, quotes and the finished "Dr. K — Profile to follow" pending state; zip shows raw bracketed placeholders. |
+| Hero / Contact / section copy (`[NAME]` group) | **Rejected** | Zip uses `[NAME]` placeholder brand throughout; base headlines/copy were validated and kept. |
+| `src/db/*`, `lib/enquiries.ts`, `api/health`, Drizzle/pg/dotenv deps | **Rejected** | Optional Postgres backup of enquiries adds dependencies and env surface for no requested benefit. Base Resend action is enough. |
+| `opengraph-image.tsx` | **Rejected** | Imports the missing font/image files; base already ships a rendered 1200×630 `og-image.jpg` wired into metadata. |
+| `layout/logo.tsx`, `app/icon.svg` | **Rejected** | Zip's stand-in gem emblem would replace the official Maihan Holdings wordmark and icons. Only small decorative GemMark accents use the geometry. |
+| `app/fonts.ts` (Inter) | **Rejected** | Base uses Cormorant Garamond + Outfit to match the live Maihan site. |
+| zip `package.json`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs` | **Rejected** | Keep base Next 16.5.3, dependency set, tsconfig and stronger security headers (CSP, X-Frame-Options etc.). No lint toolchain added. |
+| zip `site-url.ts`, `structured-data.ts`, `contact-schema.ts`, `tel.ts`, `placeholder.ts`, `format-date.ts` | **Rejected** | Base equivalents are equal or stronger (base `site-url.ts` handles Vercel prod/preview hosts; base JSON-LD richer). |
+| zip `motion-provider.tsx`, `hairline.tsx`, `drawing.tsx`, `modal.tsx`, `mobile-menu.tsx` | **Rejected** | Runtime wiring / Framer Motion on the main bundle; replaced by CSS-only variants or base's tested components. |
+
+---
+
+## 4. Design touches from the AI Studio donor — section by section
+
+All seven requested touches are implemented. Shared materials live in `app/globals.css` (tokens and rules): warm paper grain, velvet-onyx, obsidian, brass gradient frames, museum matte, emerald-cut clip-path aperture, paper folio with fold — all CSS-only.
+
+| Section | Donor touch | What was implemented |
+| --- | --- | --- |
+| **Hero** (`components/Hero.tsx`) | Parallax hero | `.hero-media` is an oversized backdrop (`inset: -7% 0`) with a CSS scroll-driven parallax (`translate3d -4.5% → +5.5%`, `scale 1.05 → 1.10`) tied to `scroll(root block)` over `0–100svh`; copy drifts/fades slightly, scroll cue fades. Pure CSS: no JS added, no content hidden, static fallback when scroll timelines are unsupported, disabled under reduced motion. Base text, overlays (kept for contrast), single `h1` and scroll cue retained. |
+| **About** (`components/About.tsx`) | Editorial About | Magazine masthead (title left, large serif lead paragraph right); layered photo essay (main 4:3 + emerald detail) with an offset gold hairline frame; body copy with serif drop cap; "Our vision" pull-quote in an italic serif block; hairline; "Who we serve" label column with GemMark ornament beside a ruled 2×2 audience `<dl>` (zip copy); numbered principles row. Base imagery and captions kept. |
+| **Divisions** (`components/Companies.tsx`) | Museum-matte Maihan Gems/Metals division spreads | Gallery-entrance company header with brass rule and the official external link; two stacked warm-matte boards (paper grain, inner hairline rule, soft shadow). Each board is an emerald-cut bevel aperture (nested 45° clip-paths, 10px matte bevel) holding the division photograph, paired with a museum-label column: "Division 01/02", large serif name, gold rule, description, and a hairline-ruled 2×2 serif catalogue of materials with small index numerals. The second board alternates the image to the right. |
+| **Approach** (`components/Approach.tsx`) | Velvet-onyx Approach | Section ground switched to a deep velvet-onyx material (near-black base, soft warm/cool sheen, faint grain). Sticky left header with gold rule + GemMark; right column holds three steps separated by brass hairlines. Each step shows an engraved gold step-cut line drawing inside an obsidian "engraving panel": rough crystal → cut plan with axes → matched pair (zip geometry). Gold lines draw in on scroll via CSS view timelines (static complete elsewhere); number, title and zip step copy alongside. No Framer Motion; no base photos rendered here. |
+| **Leadership** (`components/Leadership.tsx`) | Obsidian-and-brass frames | Obsidian section ground; each card is a brass-gradient hairline frame (padding-box obsidian over border-box brass gradient) with an inner brass hairline, obsidian portrait plate, brass bar above the name, brass footer rule, hover brass glow. Preserves the base 1 / 2 / 3 flex-wrap grid. The pending Dr. K card shows a large brass step-cut wireframe with the `DK` serif monogram, "Photo to follow", "Profile to follow" copy and "Contact the group" link. Profile dialog restyled as a brass-bordered obsidian two-pane spread: portrait left, scrollable bio right with quote, close button fixed top-right and a bottom "Close profile" button; full-width banner on mobile. Base dialog behaviour (native `showModal`, scroll lock, Escape/backdrop, focus-return to opener) kept. |
+| **News** (`components/News.tsx`) | News cards | Editorial journal cards: 3:2 image with slow zoom on hover and index tab ("01/02/03"), category/date rule (dates preserved: 30 April 2026, 15 April 2026; perspective undated), serif title, excerpt, CTA line. Entire card is clickable through a stretched link on the title (external cards keep `target="_blank" rel="noopener noreferrer"` + SR note; the perspective card links to `#approach`). Card lift + border/shadow hover; whole-card keyboard focus ring (`.journal-card:has(a:focus-visible)`) because the link itself uses `outline-none`. |
+| **Contact** (`components/Contact.tsx`, `DeferredContactForm.tsx`, `ContactForm.tsx`) | Private-client Contact folio | Deep navy contact ground. Left letterhead keeps the base direct email, LinkedIn, office cards with city photographs and adds a small GemMark beside "Reach us directly". Right is an ivory **paper folio sheet**: inner hairline frame, folded top-right corner, grain, masthead ("Maihan Holdings" with GemMark + "Contact"), then the enquiry form restyled for paper — gold-deep labels, ruled navy-underlined fields with navy focus underline, navy submit button, alert-red errors with AA contrast, privacy note. Form JS still loads lazily on viewport approach with a paper-toned skeleton and noscript fallback. On success the form is replaced by a focused `role="status"` confirmation panel ("Message received") with "Send another message", which restores the empty form and focuses Name. Delivery error keeps the base pre-filled mailto fallback. |
+| **Navigation** (`components/Navbar.tsx`, `lib/use-active-section.ts`) | (zip UX pick) | Desktop nav now tracks the section at 45% viewport height and shows a persistent gold underline with `aria-current="location"`. Implemented with a rAF-throttled scroll/resize rect check after the zip's IntersectionObserver proved unreliable on programmatic jumps. Base lazy `MobileMenu` unchanged. |
+| **404** (`app/not-found.tsx`) | (zip pick) | Branded ivory-free velvet page with official logo link, GemMark, "404", "This page does not exist", copy and "Go to the home page" button. |
+
+---
+
+## 5. Key implementation decisions
+
+- **No new runtime dependencies.** `package.json` / `package-lock.json` are byte-identical to base. No Framer Motion on the critical path (still lazy-loaded only by the mobile menu). All new motion (hero parallax, copy drift, gold-rule draw, step-drawing draw-in, facet glow) is CSS `animation-timeline` guarded by `@supports` and `prefers-reduced-motion: no-preference`, with complete static fallbacks.
+- **Server-first.** `Hero`, `About`, `Companies`, `Approach` stay server components. New `StepDrawing` and `GemMark` are server SVG. Only `Navbar` (existing client), `Leadership` (existing client) and the lazily loaded form are client.
+- **Contrast of new materials.** Alert red token `--color-alert: #9a2c22` for text on ivory; gold-deep for small labels on paper; form focus indicator switched to navy underline on paper (was gold on navy in base); placeholders `#5f6875`. axe-core found 0 violations in 9 states (see §8).
+- **Grain calibration.** First render of the dark grounds was washed out by the light grain layer (measured RGB ≈ 43,42,40 on velvet instead of near-black); grain alpha was reduced ~3.5× and the radial sheens toned down so velvet-onyx/obsidian read deep black with a subtle texture, while paper grain stays visible.
+- **Active nav tracking.** The zip's zero-height IntersectionObserver root line missed sections when scrolling jumped large distances; the replacement reads the six section rects once per animation frame on scroll/resize (and on mount), which passed all six section checks.
+- **Dialog focus behaviour.** Kept base's native `<dialog>` state machine (`showModal`, body overflow lock, `close` event → focus opener, backdrop click). Restyled only.
+- **Contact form.** Base deferred loader, RHF + Zod, server action, field-level server errors, honeypot, error-clears-on-edit and prefilled mailto fallback remain. Added from zip: focus moves to the confirmation heading, "Send another message" loop, `method="post"`. New copy strings added in `content/site.ts`: `contact.sendAnother`, `site.notFound`.
+- **Config edits.** `tsconfig.json` only gained `"_scratch-zip"` in `exclude` (scratch isolation, §2). `next.config.ts`, `postcss.config.mjs`, `app/layout.tsx`, `app/page.tsx`, `app/sitemap.ts`, `app/robots.ts` untouched.
+- **Approach images now unused.** The three base Approach photos (`public/images/editorial/approach-{source,assess,partner}.jpg`) are no longer rendered (engraved drawings instead). They remain in `public/` and in the base README credits; not deleted.
+
+---
+
+## 6. Content decisions and changes (`content/site.ts` only)
+
+| Item | Change | Source |
+| --- | --- | --- |
+| Hero, metadata, nav, contact intro/labels, footer, legal links | Unchanged from base | Base |
+| About "Who we serve" | Single paragraph replaced by 4 audience entries (`audiences`) with name + text; label `Who we serve` kept | Zip copy |
+| About title/paragraphs/vision/principles/images/captions | Unchanged | Base |
+| Approach steps | Copy replaced with tighter, provenance-specific zip text; new `drawing: 'rough' \| 'plan' \| 'pair'` field; old `image` field removed from the type | Zip copy + geometry |
+| Maihan Gems description | "Rare coloured gemstones and diamonds, chosen for origin, colour and character — supplied with a record of where they came from." | Base + zip blended |
+| Maihan Metals description | "Precious metals of verified purity for private and institutional holdings, supplied with full documentation and secure delivery." | Base + zip blended |
+| Companies section heading/intro, company name/role/description/link | Unchanged | Base |
+| Leadership data (`content/team.ts`) | Unchanged — 4 profiles + Dr. K pending state (no brackets in UI) | Base |
+| News (`content/news.ts`) | Unchanged — 2 dated official insights + 1 undated perspective | Base |
+| Contact `sendAnother` | Added: "Send another message" | New UI label |
+| `notFound` | Added: title/heading/text/action | Zip copy |
+| Legal links | Unchanged — point to live `maihan-group.com/privacy|terms|compliance` | Base |
+
+No new factual claims about the company were invented. The visible page contains no square-bracket placeholders, lorem ipsum, `undefined`/`NaN`, TODO or "placeholder" text (tested, §8).
+
+---
+
+## 7. Environment variables and secrets
+
+**No real secrets were written anywhere in this folder.** `.env.example` was created containing placeholders/blanks only; `.env*` is git-ignored (`.gitignore`), with `.env.example` whitelisted. No `.env.local` exists. No database env was added because the DB archive was rejected.
+
+| Variable | Type | Behaviour without it | Action for Furqan |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public URL (not a secret) | Local: `http://localhost:3000`; Vercel: falls back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`. | **Supply** the final production origin (e.g. custom domain or the Vercel production URL) before launch so canonical, OG, sitemap and robots use it. |
+| `RESEND_API_KEY` | **Secret** | Contact form shows its delivery-error state with a working, pre-filled email fallback to `info@maihan-group.com`. | **Furqan must supply** a real Resend API key (server-side env var on Vercel). |
+| `CONTACT_FROM_EMAIL` | Config (sender identity) | Same error fallback path. | **Furqan must supply** a sender on a domain **verified in Resend**, e.g. `Maihan Holdings <website@your-verified-domain.com>` (placeholder in `.env.example`). |
+| `CONTACT_TO_EMAIL` | Config | Defaults to `info@maihan-group.com` (comma-separated allowed). | Optional: confirm or change the recipient list. |
+
+`.env.example` contents (all placeholders):
+
+```
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+RESEND_API_KEY=
+CONTACT_FROM_EMAIL="Maihan Holdings <website@your-verified-domain.com>"
+CONTACT_TO_EMAIL=info@maihan-group.com
+```
+
+Live Resend delivery was **not** exercised because no key/sender is configured (deliberately). The no-credentials error state and the honeypot success state were both tested end to end.
+
+---
+
+## 8. QA results (merged final)
+
+### Build and type safety
+- `npm run typecheck` — **clean** (exit 0).
+- `npm run build` — **clean**; Next.js 16.5.3 (Turbopack), compiled in ~2.2 s, TypeScript clean, 7 static routes: `/`, `/_not-found`, `/apple-icon.png`, `/icon.png`, `/robots.txt`, `/sitemap.xml`. Contact Server Action present at runtime.
+- Zero new dependencies; `package.json` / `package-lock.json` identical to base.
+
+### Automated browser QA
+Playwright 1.65.1 driving system Chrome against `next start` (production build). Harness lived in the temp folder, not shipped. Final run: **84/84 checks passed**.
+
+| Area | Checks (all passed) |
+| --- | --- |
+| Metadata & structure | Title, description, canonical, OG image, parsed Organization JSON-LD (subOrganization + 2 addresses), exactly one `h1`, section order (`top, about, companies, approach, leadership, news, contact`), footer after main, skip link. |
+| Content hygiene | No bracketed placeholders / lorem / undefined / NaN / TODO / FIXME / "placeholder" text; all in-page anchors resolve; all `_blank` links carry `noopener`; mailto/tel well-formed; no empty `#` links; every image has alt text. |
+| Images | All **16 `<img>`** load with naturalWidth > 0 when scrolled into view (hero 1, About 2, Gems/Metals 2, leadership portraits 4, news 3, offices 2, logos 2). Three inline SVG Approach drawings render (7/6/8 drawn paths). |
+| Header & nav | Transparent at top → solid after scroll; active link with `aria-current="location"` correct at all 6 sections; mobile menu button ↔ desktop nav switch exactly at 1024 px. |
+| Hero | `h1` visible, parallax media loaded, scroll cue to `#about`. |
+| About | 4 audiences, 3 principles, 2 images loaded, caption, vision quote, drop-cap paragraph. |
+| Companies | 2 matte boards with emerald-cut `clip-path` apertures; Maihan Gems / Maihan Metals; all 8 materials; external link `_blank` + `noopener` + SR new-tab note; images loaded. |
+| Approach | `velvet-onyx` ground; Source / Assess / Partner; 3 engraved SVG drawings with base + gold paths, 207 px rendered height; geometry from zip. |
+| Leadership | 5 brass-framed cards in order; 4 portraits loaded with "Portrait of …" alts; pending "Dr. K" card with "Profile to follow", "Photo to follow", "Contact the group", no brackets. Dialog: opens modal, labelled, focus inside, scroll locked; Escape closes and returns focus to opener; backdrop click closes and returns focus; second profile shows quote + scrollable bio; bottom "Close profile" closes and returns focus. |
+| News | 3 cards; two dated (30 April 2026, 15 April 2026) + undated perspective; external cards `_blank` + `noopener`; stretched link covers excerpt (elementFromPoint → anchor); clicking card body follows to `#approach` and updates active nav; keyboard 22nd Tab reaches third card and draws 2px navy focus ring. |
+| Contact | Folio sheet + masthead; 2 office cards with images; labels wired; empty submit → 4 field errors with `aria-invalid`/`aria-describedby`; invalid values → specific messages; valid submit without env → `role="alert"` + prefilled `mailto:info@maihan-group.com` containing name/email/phone/message; error clears on edit; honeypot submit → success panel, focus on heading, form removed; "Send another message" → empty form focused on Name; folio fits 390 px without clipping. |
+| Mobile menu | Opens with focus moved in, `main`/`footer` inert, body scroll locked, `aria-expanded`; Escape closes, restores focus to toggle, clears inert; link to `#approach` closes menu, moves focus to the section, scrolls; overlay fits. |
+| Responsive | No horizontal overflow at 320, 360, 390, 414, 768, 1024, 1280, 1440, 1920 px; correct nav mode each width. |
+| Reduced motion | Scroll-driven/draw animations disabled, all content visible (reveals opacity 1, drawing stroke-dasharray none). |
+| 404 | `/no-such-page` → HTTP 404, title "Page not found | Maihan Holdings", heading, logo link + "Go to the home page" link. |
+| Console/network | No console errors; no failed network requests across all flows. |
+
+### Accessibility — axe-core 4.14.1 (WCAG 2.0/2.1/2.2 A + AA tags)
+**0 violations in all 9 scanned states:** desktop default, desktop profile dialog open, desktop contact validation errors, desktop contact delivery error, desktop contact success, mobile default, mobile menu open, mobile dialog open, 404 page.
+
+### Lighthouse (local production build, single run each, shared machine)
+| Mode | Performance | Accessibility | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop | **100** | 100 | 100 | 100 |
+| Mobile | **91** | 100 | 100 | 100 |
+
+Mobile metrics: FCP 1.1 s, LCP 1.1 s, TBT 382 ms, Speed Index 1.46 s, CLS 0. Base QA recorded mobile performance 92–99 across three runs (TBT 110–350 ms); the 91 here is a single run and still above the 90 target — re-run Lighthouse after any further content/CSS edits.
+
+### Robustness notes
+- In headless Chrome, first-time section jumps initially showed delayed main-thread frames from cold image optimize/decode; a second pass had zero long tasks, and all image/loading checks passed.
+- QA harness corrections were made during the run (test selectors/regex/click coordinates/tab count); the only product change prompted by QA was adding the keyboard focus ring to News cards.
+
+---
+
+## 9. File changes
+
+**Added**
+- `lib/gem-geometry.ts` — step-cut geometry + rough/plan/pair drawing data (zip).
+- `components/StepDrawing.tsx` — server SVG Approach drawings with CSS scroll-driven drawing.
+- `components/GemMark.tsx` — small step-cut emblem ornament.
+- `lib/use-active-section.ts` — active section hook (deterministic rAF scroll/resize check).
+- `app/not-found.tsx` — branded 404 page.
+- `.env.example` — placeholder env only.
+- `.gitignore` — ignores `.env*` except `.env.example`, plus `_scratch-zip*`.
+- `MERGE-NOTES.md` — this file.
+- `docs/merge-*.png` — 14 screenshots of the merged build (desktop hero/About/Gems/Metals/Approach/Leadership/pending/dialog/News/folio/404 + mobile hero/folio/menu). Base `docs/preview-*.png` and `docs/QA-REPORT.md` left untouched as base history.
+
+**Modified**
+- `app/globals.css` — new materials/rules (velvet-onyx, obsidian, brass, matte, folio, emerald aperture, grain), hero parallax, step drawing, paper form fields, news focus ring, dialog; base tokens kept + `--color-alert`.
+- `components/Hero.tsx` — parallax media wrapper, drifting copy/cue.
+- `components/About.tsx` — editorial layout, drop cap, audience `<dl>`, numbered principles.
+- `components/Companies.tsx` — museum-matte spreads.
+- `components/Approach.tsx` — velvet-onyx + engraved drawings.
+- `components/Leadership.tsx` — brass/obsidian cards, GemMark pending plate, two-pane dialog.
+- `components/News.tsx` — journal cards with stretched links.
+- `components/Contact.tsx` — contact ground, letterhead GemMark.
+- `components/DeferredContactForm.tsx` — folio sheet, paper skeleton.
+- `components/ContactForm.tsx` — paper form, focus-managed success panel, send-another loop, `method="post"`.
+- `components/Navbar.tsx` — active-section underline + `aria-current`.
+- `content/site.ts` — audiences, Approach copy/drawing keys, division descriptions, `sendAnother`, `notFound`.
+- `tsconfig.json` — exclude `_scratch-zip` (scratch isolation).
+- `README.md` — pointer note at top to this file / merged previews (base content otherwise intact).
+
+**Deleted:** none.
+
+**Verified byte-identical to base:** `package.json`, `package-lock.json`, `next.config.ts`, `postcss.config.mjs`, `app/layout.tsx`, `app/page.tsx`, `app/sitemap.ts`, `app/robots.ts`, `components/Footer.tsx`, `components/MobileMenu.tsx`, `components/Reveal.tsx`, `components/SectionHeading.tsx`, `content/news.ts`, `content/team.ts`, `lib/validation.ts`, `lib/site-url.ts`, `lib/actions/contact.ts`, `docs/QA-REPORT.md`, plus all `public/` assets and base `docs/preview-*.png`.
+
+**Left for review:** `_scratch-zip.zip` (122,477 bytes, untouched) and `_scratch-zip/` (57 files, untouched since extraction).
+
+---
+
+## 10. Open questions / Furqan supply list
+
+1. **Resend & sender (must have before relying on the form):** supply `RESEND_API_KEY` and a `CONTACT_FROM_EMAIL` on a domain verified in Resend; confirm `CONTACT_TO_EMAIL` (defaults to `info@maihan-group.com`). Then send a live test message from the deployed form.
+2. **Production site URL:** set `NEXT_PUBLIC_SITE_URL` (custom domain or final Vercel production URL) before launch; canonical/OG/sitemap currently resolve from env or localhost.
+3. **Dr. K profile:** still pending in `content/team.ts` (raw bracketed fields are not rendered publicly; card shows Dr. K / Profile to follow). Supply full name, title, email, bio, quote (optional) and portrait, then remove `pending: true`.
+4. **Legal pages:** the zip's own Privacy/Terms drafts need entity name, jurisdiction, retention period, liability wording and counsel review. Not shipped. Base footer links to the group's existing `maihan-group.com` policy pages — confirm this is acceptable for the parent site or commission parent-specific pages.
+5. **Copy approval for cherry-picks:** confirm the zip-derived wording for the 4 audiences, 3 Approach steps and blended division descriptions (all factual, sourced from the zip's copy for the same client).
+6. **Approach photography:** the three base Approach stock photos are no longer displayed; confirm retiring them (can be deleted from `public/` later) or whether they should be reintroduced alongside the drawings.
+7. **Unused zip options:** optional Postgres enquiry backup, news detail routes and legal routes were deliberately not migrated; say if any are wanted.
+8. **Deployment:** not performed. Deploying will need the env vars above; base README lists the existing Vercel project/URL for reference only and its deployment notes predate this merge.
+
+---
+
+## 11. Review artifacts
+
+- Screenshots of merged build: `docs/merge-hero.png`, `merge-about.png`, `merge-companies-gems.png`, `merge-companies-metals.png`, `merge-approach.png`, `merge-leadership.png`, `merge-leadership-pending.png`, `merge-dialog.png`, `merge-news.png`, `merge-contact-folio.png`, `merge-mobile-hero.png`, `merge-mobile-folio.png`, `merge-mobile-menu.png`, `merge-404.png`.
+- Zip for review: `_scratch-zip.zip`; extracted inventory: `_scratch-zip/` (not linked or imported by the app, excluded from `tsconfig.json`, git-ignored).
+- Base reference copy (read-only): `E:\FKodeLabs\Clients\Maihan-Parent-Group`.
+
+---
+
+## 12. Production cleanup — 23 Dec 2026 (afternoon)
+
+- `_scratch-zip/` and `_scratch-zip.zip` removed from this final project (moved to Recycle Bin, recoverable). Original zip remains untouched at `D:\Downloads\premium-nextjs-group-website.zip`.
+- `.gitignore` scratch entries removed; `.env*` (except `.env.example`), `node_modules`, `.next` remain ignored. `.env.example` verified placeholders-only; no `.env.local`, no real secrets.
+- `tsconfig.json` still excludes `_scratch-zip` (harmless now that scratch is gone; left as-is).
+- No lint script is configured in `package.json` (scripts: dev/build/start/typecheck); no lint toolchain added.
+- Final typecheck/build evidence is §8 (clean, post-merge, pre-cleanup). Post-cleanup re-run pending OpenCode foreground access — scratch was excluded from tsconfig and not imported by the app, so removal cannot affect the build, but re-run `npm run typecheck && npm run build` before deploy to confirm.
+- **Production-ready verdict:** code/QA ready to deploy once Furqan supplies env vars (§7/§10) and approves copy/legal/Dr. K items. Not deployed.

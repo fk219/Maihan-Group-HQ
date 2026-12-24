@@ -38,7 +38,7 @@ export const team: TeamMember[] = [
     email: 'nasser@maihan-group.com',
     summary: 'Consultancy and commodity trading background with international reach.',
     bio: [
-      'With a visionary approach that has redefined luxury, Nasser Qayumi founded Maihan Holdings on a singular conviction. Maihan Holdings, a founder-led enterprise specialising in rare gemstones, precious metals, international consultancy, and strategic investment opportunities.',
+      'With a visionary approach that has redefined luxury, Nasser Qayumi founded Maihan Capital on a singular conviction. Maihan Capital, a founder-led enterprise specialising in rare gemstones, precious metals, international consultancy, and strategic investment opportunities.',
       'With over a decade of consultancy experience and five years in commodity trading, he brings a globally informed perspective shaped by leadership across Europe, the Middle East, the United States, Africa, and Asia. His background spans market expansion, high-value relationship management, strategic investment counsel, and asset management.',
       'Nasser is recognised for a discreet, relationship-led approach to business, combining insight, international reach, and a long-term view of value creation for investors and partners alike.',
     ],
@@ -83,7 +83,7 @@ export const team: TeamMember[] = [
     email: 'praveen@maihan-group.com',
     summary: '15+ years building platforms across fintech and digital ecosystems.',
     bio: [
-      "Praveen Loganathan is a technologist and entrepreneur who believes technology is the ultimate force multiplier for growth. With over 15 years of experience building high-performance platforms across fintech and digital ecosystems, he leads Maihan Holdings' digital strategy and long-term innovation roadmap — architecting a future-ready digital backbone to power diversified growth.",
+      "Praveen Loganathan is a technologist and entrepreneur who believes technology is the ultimate force multiplier for growth. With over 15 years of experience building high-performance platforms across fintech and digital ecosystems, he leads Maihan Capital's digital strategy and long-term innovation roadmap — architecting a future-ready digital backbone to power diversified growth.",
     ],
     quote: 'The companies that design their technology with intent today will define the markets of tomorrow.',
     photo: '/images/team/praveen-loganathan.webp',

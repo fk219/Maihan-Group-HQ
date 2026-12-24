@@ -1,7 +1,7 @@
 /**
  * Typed local news and perspectives for the News section.
  *
- * The first two cards link to official Maihan Group insights (titles, excerpts
+ * The first two cards link to official group insights (titles, excerpts
  * and dates as published on maihan-group.com/blog). The third is an original
  * group perspective authored for this site; it carries no date because it is
  * not a dated announcement. Replace or extend this array as updates are confirmed.

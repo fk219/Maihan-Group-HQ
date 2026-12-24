@@ -5,6 +5,8 @@ Date: 23 December 2026
 
 **Result in one line:** base structure, routing, build config and tested components kept; all seven AI Studio design touches implemented from the brief; the zip's genuinely better copy, layout ideas and gem geometry cherry-picked; production build and typecheck clean; Playwright QA **84/84**, axe-core **0 violations in 9 states**, Lighthouse **100/100/100/100 desktop** and **91/100/100/100 mobile**. Nothing deployed, no secrets added, sources and original zip untouched.
 
+> **24 Dec 2026 update — site renamed to Maihan Capital; production deploy blocked at the Vercel account check.** The rename and rebuild are complete (§13), but the Vercel CLI and MCP are signed in as **furqank219@gmail.com** — the account Furqan instructed NOT to deploy under — so **no Vercel project, deployment, domain or env change was made**. Deploy waits on Furqan signing in as **fkodelabs@gmail.com**. See §13 for the account evidence and runbook.
+
 ---
 
 ## 1. Sources
@@ -255,3 +257,73 @@ Mobile metrics: FCP 1.1 s, LCP 1.1 s, TBT 382 ms, Speed Index 1.46 s, CLS 0. Bas
 - No lint script is configured in `package.json` (scripts: dev/build/start/typecheck); no lint toolchain added.
 - Final typecheck/build evidence is §8 (clean, post-merge, pre-cleanup). Post-cleanup re-run pending OpenCode foreground access — scratch was excluded from tsconfig and not imported by the app, so removal cannot affect the build, but re-run `npm run typecheck && npm run build` before deploy to confirm.
 - **Production-ready verdict:** code/QA ready to deploy once Furqan supplies env vars (§7/§10) and approves copy/legal/Dr. K items. Not deployed.
+
+---
+
+## 13. Rename to Maihan Capital + Vercel deployment record — 24 December 2026
+
+### 13.1 Rename executed (site-facing brand → "Maihan Capital"; divisions kept)
+
+- **Site name / metadata:** `site.name = 'Maihan Capital'`; metadata title **"Maihan Capital | Dubai-Based Investment Group"** (also used for Open Graph, Twitter, `application-name` and title template); description rewritten around Maihan Capital and its two divisions; keywords updated. `site.parentOf` removed.
+- **JSON-LD (`app/layout.tsx`):** Organization `name` = Maihan Capital, description/logo/email updated via `site`; `subOrganization` is now the two divisions — **Maihan Gems** and **Maihan Metals** (no self-referencing parent/child).
+- **Wordmark (`public/images/logo-capital.webp`, 1215×516, transparent WebP, 126,372 bytes):** the official swirl emblem and MAIHAN lettering were kept; the HOLDINGS line was replaced in the same position, cap height and gold (#b69341) with **CAPITAL** set in Outfit 600, 10px tracking (matched to the original 389×50 HOLDINGS line). Superseded `public/images/logo.webp` removed. New filename also busts the Next.js image-optimizer cache (a local stale-cache render showed the old logo under the same URL until renamed). `site.logo.alt = 'Maihan Capital'`, Navbar/Footer/404 updated automatically via `site.logo`.
+- **Share card (`public/images/og-image-capital.jpg`, 1200×630, 133,715 bytes):** recomposed with the new wordmark, eyebrow "MAIHAN CAPITAL", top-right "DUBAI · BANGKOK", headline, tagline and "MAIHAN CAPITAL" brandline. `metadata.openGraph.images` / `twitter.images` point to the new filename. Superseded `og-image.jpg` removed.
+- **Copy (`content/site.ts`):** hero eyebrow "Dubai · Investment Group" and subtext "The Dubai-based group behind Maihan Gems and Maihan Metals — one standard across every enterprise."; About lead "Maihan Capital is a Dubai-based group. We hold, guide and grow a small family of businesses…"; Companies intro "Maihan Capital buys, sells and advises in tangible assets. Its two divisions, Maihan Gems and Maihan Metals, share one standard."; company block `id: 'maihan-capital'`, name Maihan Capital, role Principal operating company, description reframed; News intro "Recent insights on gemstones and precious metals…"; enquiry email intro "New enquiry from the Maihan Capital website"; footer blurb "The Dubai-based group behind Maihan Gems and Maihan Metals."; footer link label "Visit maihan-group.com". No "Maihan Holdings", "Maihan Group", "Maihna Group", "Maihan HQ" or "Maihan Parent Group" remains in site-facing copy.
+- **Team bios (`content/team.ts`):** Nasser Qayumi "founded Maihan Capital…" / "Maihan Capital, a founder-led enterprise…"; Praveen Loganathan "leads Maihan Capital's digital strategy…". Portraits/roles/order unchanged; Dr. K pending state unchanged.
+- **Kept as-is (per instruction / real channels):** division names **Maihan Gems** and **Maihan Metals**; real contact channels that still live on the group's existing domain — `info@maihan-group.com`, team mailboxes, `https://www.maihan-group.com` (+ `/blog` insight links and `/privacy`, `/terms`, `/compliance`), LinkedIn `linkedin.com/company/maihan-group/`; addresses, phones, hero headline, news items, legal link labels. These are domains/addresses, not the site-facing brand; replace only when Maihan Capital's own domain and mailboxes exist.
+- **Project metadata:** `package.json` name `maihan-capital`; `package-lock.json` top-level and root package names updated to match. `.env.example` sender placeholder now `Maihan Capital <website@your-verified-domain.com>` (still a placeholder; no secrets).
+- **README.md:** rewritten for Maihan Capital (current brand, new logo/OG filenames, design materials, env, QA pointer, deployment status). No old brand names remain in README (only `maihan-group.com` domains).
+- **Screenshots:** all 14 `docs/merge-*.png` regenerated from the renamed production build (new wordmark/copy visible). The older `docs/preview-*.png` and `docs/QA-REPORT.md` are untouched historical base-build artifacts and still show the previous brand; they are no longer referenced from README.
+- **Unchanged:** icons `app/icon.png` and `app/apple-icon.png` are emblem-only (no wordmark) and remain valid. Routing, build config, dependencies, middleware/headers, security config untouched.
+
+### 13.2 Verification (renamed build)
+
+- `npm run typecheck` — **clean** (exit 0).
+- `npm run build` (Next.js 16.5.3, Turbopack) — **clean**; 7 static routes: `/`, `/_not-found`, `/apple-icon.png`, `/icon.png`, `/robots.txt`, `/sitemap.xml`. Package reported as `maihan-capital@1.0.0`.
+- Browser verification against `next start` (Playwright, system Chrome): **21/21 checks passed** — title `Maihan Capital | Dubai-Based Investment Group`; description/OG/Twitter/application-name all "Maihan Capital"; OG/Twitter image `/images/og-image-capital.jpg`; JSON-LD parses with `name: Maihan Capital`, `subOrganization: [Maihan Gems, Maihan Metals]`, logo `/images/logo-capital.webp`; **zero old-brand strings anywhere in rendered HTML/body**; section order and single `h1` intact; header + footer logo images loaded (1215×516, alt "Maihan Capital"); all 16 images loaded; folio masthead "Maihan Capital · Contact"; footer blurb; Companies block "Maihan Capital" + Gems/Metals divisions + live `maihan-group.com` link; Nasser and Praveen bios in the dialog say Maihan Capital; hero eyebrow/subtext and About lead; 404 status 404 with title `Page not found | Maihan Capital` and updated logo alt; axe-core 4.14.1 **0 violations** on desktop default; no console errors; no failed requests. New share card and logo served 200 with new byte sizes.
+
+### 13.3 Vercel account check — deploy STOPPED (blocked, not attempted)
+
+Evidence gathered before any Vercel write:
+
+| Check | Result |
+| --- | --- |
+| Vercel CLI | v65.15.0 installed |
+| `vercel whoami` | `fk219` |
+| Vercel API `/v2/user` using the CLI's stored credential (token not printed) | **email `furqank219@gmail.com`**, username `fk219`, name Furqan Khan, user id `eqQt2m0U3v8TcSKGqNrGTR0S` |
+| `vercel teams ls` / API `/v2/teams/{id}` + members | only team `fk219s-projects` ("fk219's projects", team id `team_WaOUc3Nag0xGIDAltqbiJkFe`), sole OWNER `furqank219@gmail.com` |
+| Vercel MCP | sees the same single team `fk219s-projects` and its existing projects (e.g. `maihan`, `maihan-gems`, `fkodelabs-portal`); no `maihan-capital` project found |
+
+**Outcome:** the only available Vercel session belongs to **`furqank219@gmail.com`** — the account explicitly marked do-not-deploy. No other account token is stored (no `VERCEL_TOKEN` in the environment, one CLI auth entry, same single team in MCP), so switching accounts is not possible without an interactive login that only Furqan can complete. Per instruction:
+
+- **Deployment STOPPED.** No Vercel project was created or linked, no `vercel deploy`/`--prod` was run, no domain/alias/env var was changed, no other Vercel project was touched.
+- **`maihan-capital` project name** is the intended name; `https://maihan-capital.vercel.app` returned HTTP 404 on a read-only probe (no live project; final availability is decided by Vercel on creation — accept the closest available name if taken).
+- **Git:** rename changes are committed locally only. **Not pushed to GitHub**, to avoid any chance that a connected Vercel Git integration triggers an unintended deployment under an unverified account. Push after deployment is verified.
+
+### 13.4 Required next step for Furqan (deploy runbook)
+
+1. Log in at https://vercel.com as **`fkodelabs@gmail.com`** and confirm the dashboard account email is fkodelabs@gmail.com (not furqank219@gmail.com).
+2. In a terminal on this machine, log the Vercel CLI into that account **yourself** — e.g. `vercel login` and complete the email/browser confirmation. Never share the password or OTP. Confirm the active CLI account email/team before deploying (the CLI username and team list under the right account will differ from `fk219` / `fk219s-projects`).
+3. From `E:\FKodeLabs\Clients\maihan-group-parent-final`:
+
+```bash
+vercel whoami                  # must correspond to the fkodelabs@gmail.com account/team
+vercel --prod                  # project name: maihan-capital (accept closest available if taken)
+# once the production URL is known, e.g. https://maihan-capital.vercel.app:
+vercel env add NEXT_PUBLIC_SITE_URL production   # value: the exact production URL (https://...)
+vercel --prod                  # redeploy so canonical / OG / sitemap / robots use it
+```
+
+4. Add the real secret values from §13.5 in the Vercel project settings (production), redeploy if needed, then verify live: `GET /` → 200, title contains "Maihan Capital", sections render, `/images/logo-capital.webp` and `/images/og-image-capital.jpg` resolve. Send a live test enquiry once Resend is configured.
+5. Only after that, `git push origin main` (the local commit is otherwise ready).
+
+### 13.5 Environment variables still needed (placeholders only in repo)
+
+| Variable | Status | Needed from Furqan |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Not set in Vercel | Set to the production deployment URL after first deploy, then redeploy. |
+| `RESEND_API_KEY` | Not set; no real key anywhere | Real Resend API key, server-side secret; contact form stays on its error state + pre-filled `info@maihan-group.com` mailto until supplied. |
+| `CONTACT_FROM_EMAIL` | Placeholder in `.env.example` only | Verified sender on a domain authenticated in Resend, e.g. `Maihan Capital <website@your-verified-domain.com>`. |
+| `CONTACT_TO_EMAIL` | Optional (defaults to `info@maihan-group.com`) | Confirm if enquiries should go elsewhere. |
+
+**Status of this task:** rename complete and verified; production deployment **blocked ONLY by the Vercel account check** — awaiting Furqan's login as fkodelabs@gmail.com. No production URL exists yet.

@@ -49,20 +49,19 @@ export type Office = {
 export type LegalLink = { label: string; href: string };
 
 export const site = {
-  name: 'Maihan Holdings',
-  parentOf: 'Maihan Group',
+  name: 'Maihan Capital',
   meta: {
-    title: 'Maihan Holdings | Parent Company of Maihan Group — Dubai',
+    title: 'Maihan Capital | Dubai-Based Investment Group',
     description:
-      'Maihan Holdings is the Dubai-based parent company of Maihan Group. One standard of stewardship, discipline and discretion across gemstones, precious metals and beyond.',
+      'Maihan Capital is a Dubai-based investment group working in gemstones and precious metals through Maihan Gems and Maihan Metals — one standard of stewardship, discipline and discretion.',
     keywords: [
-      'Maihan Holdings',
-      'Maihan Group',
-      'parent company Dubai',
+      'Maihan Capital',
       'Maihan Gems',
       'Maihan Metals',
+      'Dubai investment group',
       'gemstones Dubai',
       'precious metals Dubai',
+      'tangible assets',
     ],
   },
 
@@ -89,17 +88,17 @@ export const site = {
   ] satisfies NavItem[],
 
   logo: {
-    src: '/images/logo.webp',
-    alt: 'Maihan Holdings',
+    src: '/images/logo-capital.webp',
+    alt: 'Maihan Capital',
     width: 1215,
     height: 516,
   },
 
   hero: {
-    eyebrow: 'Dubai · Parent Company',
+    eyebrow: 'Dubai · Investment Group',
     headlineTop: 'A house built',
     headlineAccent: 'for the long view.',
-    subtext: 'The parent company of Maihan Group — one standard across every enterprise.',
+    subtext: 'The Dubai-based group behind Maihan Gems and Maihan Metals — one standard across every enterprise.',
     scrollLabel: 'Scroll',
     image: {
       src: '/images/editorial/hero-dubai-night.jpg',
@@ -121,7 +120,7 @@ export const site = {
     },
     imageCaption: 'Care in every detail',
     paragraphs: [
-      'Maihan Holdings is the parent company of Maihan Group. We hold, guide and grow a small family of businesses from Dubai, with a founding conviction that patient ownership builds more than rapid expansion.',
+      'Maihan Capital is a Dubai-based group. We hold, guide and grow a small family of businesses, with a founding conviction that patient ownership builds more than rapid expansion.',
       'Our companies work in real assets and specialist markets. Each one receives the same things from us: clear governance, long-term capital and the freedom to do its work properly.',
     ],
     visionLabel: 'Our vision',
@@ -168,7 +167,7 @@ export const site = {
     title: 'One group,',
     titleAccent: 'two disciplines.',
     intro:
-      'Our principal company, Maihan Group, buys, sells and advises in tangible assets. Its two divisions share one standard.',
+      'Maihan Capital buys, sells and advises in tangible assets. Its two divisions, Maihan Gems and Maihan Metals, share one standard.',
     divisionsLabel: 'Divisions',
   },
 
@@ -178,11 +177,11 @@ export const site = {
    */
   companies: [
     {
-      id: 'maihan-group',
-      name: 'Maihan Group',
+      id: 'maihan-capital',
+      name: 'Maihan Capital',
       role: 'Principal operating company',
       description:
-        'From Dubai and Bangkok, Maihan Group serves collectors, jewellers, families and institutions in gemstones and precious metals.',
+        'From Dubai and Bangkok, Maihan Capital serves collectors, jewellers, families and institutions in gemstones and precious metals.',
       url: 'https://www.maihan-group.com',
       urlLabel: 'Visit maihan-group.com',
       divisions: [
@@ -259,7 +258,7 @@ export const site = {
     eyebrow: 'News',
     title: 'Notes from',
     titleAccent: 'the group.',
-    intro: 'Recent insights from Maihan Group, and a perspective on how we think about ownership.',
+    intro: 'Recent insights on gemstones and precious metals, and a perspective on how we think about ownership.',
     insightCta: 'Read the insight',
     approachCta: 'Explore our approach',
   },
@@ -315,7 +314,7 @@ export const site = {
     email: {
       subject: 'Website enquiry from',
       heading: 'New enquiry',
-      intro: 'New enquiry from the Maihan Holdings website',
+      intro: 'New enquiry from the Maihan Capital website',
       nameLabel: 'Name',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
@@ -366,12 +365,12 @@ export const site = {
   ] satisfies LegalLink[],
 
   footer: {
-    blurb: 'The Dubai-based parent company of Maihan Group.',
+    blurb: 'The Dubai-based group behind Maihan Gems and Maihan Metals.',
     officesHeading: 'Offices',
     contactHeading: 'Contact',
     legalHeading: 'Legal',
     companyHeading: 'Our company',
-    groupLinkLabel: 'Maihan Group — maihan-group.com',
+    groupLinkLabel: 'Visit maihan-group.com',
     rights: 'All rights reserved.',
   },
 

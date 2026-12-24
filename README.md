@@ -1,99 +1,98 @@
-# Maihan (Parent Group) — Maihan Holdings
+# Maihan Capital
 
-> **Merged final — 23 December 2026.** This folder is the three-source merge: the DeepSeek base (structure, routing, build config, tested components) + Google AI Studio design touches (parallax hero, editorial About, museum-matte Gems/Metals spreads, velvet-onyx Approach, obsidian-and-brass Leadership frames, Journal News cards, private-client Contact folio) + cherry-picks from `_scratch-zip.zip`. Read **[MERGE-NOTES.md](MERGE-NOTES.md)** for provenance, env vars, QA results and open questions. Merged screenshots start with `docs/merge-*.png`; the previews and QA record below are the original base build's history.
+> **Merged final, renamed to Maihan Capital — 24 December 2026.** This folder merges the DeepSeek base build (structure, routing, build config, tested components) with the Google AI Studio design touches (parallax hero, editorial About, museum-matte Maihan Gems / Maihan Metals spreads, velvet-onyx Approach, obsidian-and-brass Leadership frames, Journal News cards, private-client Contact folio) and selected zip cherry-picks. Full provenance, QA and deployment record: **[MERGE-NOTES.md](MERGE-NOTES.md)**.
 
-Single-page website for **Maihan Holdings**, the Dubai-based parent company of Maihan Group.
-Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, React Hook Form + Zod and a Resend Server Action.
+Single-page website for **Maihan Capital**, a Dubai-based investment group working in gemstones and precious metals through its two divisions, **Maihan Gems** and **Maihan Metals**.
 
-> Portal record: **Clients → Maihan Group → Maihan (Parent Group)** (id `prj_mah_parent`).
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Framer Motion (lazy mobile menu only), React Hook Form + Zod, and a Resend Server Action.
 
-![Maihan Holdings website — desktop preview](docs/preview-desktop.png)
+![Maihan Capital — desktop hero](docs/merge-hero.png)
 
-| Editorial About | Offices and contact |
+| Museum-matte divisions | Velvet-onyx Approach |
 | --- | --- |
-| ![About section with layered jewellery imagery](docs/preview-about.png) | ![Contact section with Dubai and Bangkok office imagery](docs/preview-contact.png) |
+| ![Maihan Gems division spread](docs/merge-companies-gems.png) | ![Approach section with engraved drawings](docs/merge-approach.png) |
 
-More previews: [leadership pending-profile card](docs/preview-leadership.png) · [mobile](docs/preview-mobile.png) · [mobile menu](docs/preview-mobile-menu.png).
+| Obsidian-and-brass Leadership | Private-client Contact folio |
+| --- | --- |
+| ![Leadership frames](docs/merge-leadership.png) | ![Contact folio](docs/merge-contact-folio.png) |
+
+More: [About](docs/merge-about.png) · [Maihan Metals](docs/merge-companies-metals.png) · [pending profile](docs/merge-leadership-pending.png) · [profile dialog](docs/merge-dialog.png) · [News](docs/merge-news.png) · [mobile hero](docs/merge-mobile-hero.png) · [mobile folio](docs/merge-mobile-folio.png) · [mobile menu](docs/merge-mobile-menu.png) · [404](docs/merge-404.png).
 
 ## Folder structure
 
 ```
-Clients/Maihan-Parent-Group/
-├─ app/
-│  ├─ globals.css            design tokens, base styles, focus + motion rules
-│  ├─ layout.tsx             fonts, metadata, Open Graph, Organization JSON-LD
-│  ├─ page.tsx               section order
-│  ├─ sitemap.ts
-│  ├─ robots.ts
-│  ├─ icon.png / apple-icon.png
-├─ components/
-│  ├─ Navbar.tsx             transparent → solid header, full-screen mobile menu
-│  ├─ MobileMenu.tsx         lazy-loaded full-screen menu (Framer Motion)
-│  ├─ Hero.tsx               full-viewport hero + scroll cue
-│  ├─ About.tsx
-│  ├─ Companies.tsx          Maihan Group + Gems / Metals (data-driven)
-│  ├─ Approach.tsx           Source · Assess · Partner
-│  ├─ Leadership.tsx         1 / 2 / 3 centered grid + native <dialog> profile
-│  ├─ News.tsx               3 cards from content/news.ts
-│  ├─ Contact.tsx            contact details, image-topped office cards, form shell
-│  ├─ DeferredContactForm.tsx loads the form JavaScript near the viewport
-│  ├─ ContactForm.tsx        RHF + Zod form, honeypot, loading / success / error
-│  ├─ Footer.tsx             wordmark, offices, contacts, legal links
-│  ├─ SectionHeading.tsx     shared eyebrow / title / gold rule
-│  └─ Reveal.tsx             progressive scroll reveal
-├─ content/
-│  ├─ site.ts                all section copy, contact details, image metadata
-│  ├─ team.ts                leadership profiles, full bios + portraits
-│  └─ news.ts                3 typed news / perspective cards
-├─ lib/
-│  ├─ actions/contact.ts     Server Action → Resend
-│  ├─ validation.ts          shared Zod schema + typed action result
-│  └─ site-url.ts            canonical URL resolution
-├─ docs/
-│  ├─ QA-REPORT.md           build, axe, Lighthouse and functional QA record
-│  └─ preview-*.png          desktop, About, contact, leadership and mobile previews
-├─ public/images/
-│  ├─ logo.webp              Maihan Holdings wordmark (from Maihan codebase)
-│  ├─ team/*.webp            4 leadership portraits (from Maihan codebase)
-│  ├─ editorial/*.jpg        hero, About pair, divisions, Approach, News, office imagery
-│  └─ og-image.jpg           1200×630 share card
-├─ .env.example
-├─ next.config.ts            security headers + image settings
-├─ postcss.config.mjs
-├─ tsconfig.json
-└─ package.json
+app/
+├─ globals.css            design tokens, velvet/obsidian/brass/matte/folio materials, motion
+├─ layout.tsx             fonts, metadata, Open Graph, Organization JSON-LD
+├─ page.tsx               section order
+├─ not-found.tsx          branded 404
+├─ sitemap.ts / robots.ts
+├─ icon.png / apple-icon.png
+components/
+├─ Navbar.tsx             transparent → solid header, active-section underline, lazy mobile menu
+├─ MobileMenu.tsx         full-screen menu (Framer Motion, loaded on intent)
+├─ Hero.tsx               full-viewport hero, CSS parallax backdrop + scroll cue
+├─ About.tsx              editorial About, drop cap, audience list, principles
+├─ Companies.tsx          Maihan Capital + Maihan Gems / Maihan Metals matte spreads
+├─ Approach.tsx           Source · Assess · Partner on velvet-onyx
+├─ StepDrawing.tsx        engraved SVG drawings (rough / plan / pair)
+├─ Leadership.tsx         1 / 2 / 3 centred grid + native <dialog> profile
+├─ GemMark.tsx            small step-cut emblem ornament
+├─ News.tsx               3 journal cards from content/news.ts
+├─ Contact.tsx            letterhead, office cards, folio shell
+├─ DeferredContactForm.tsx loads the form JavaScript near the viewport
+├─ ContactForm.tsx        RHF + Zod form, honeypot, loading / success / error
+├─ Footer.tsx             wordmark, offices, contacts, legal links
+├─ SectionHeading.tsx / Reveal.tsx
+content/
+├─ site.ts                all section copy, contact details, image metadata
+├─ team.ts                leadership profiles, full bios + portraits
+└─ news.ts                2 dated insights + 1 undated perspective
+lib/
+├─ actions/contact.ts     Server Action → Resend
+├─ validation.ts          shared Zod schema + typed action result
+├─ use-active-section.ts  rAF-throttled active nav tracking
+├─ gem-geometry.ts        step-cut geometry + drawing data
+└─ site-url.ts            canonical URL resolution
+public/images/
+├─ logo-capital.webp      Maihan Capital wordmark (1215×516, transparent WebP)
+├─ og-image-capital.jpg   1200×630 share card (Maihan Capital)
+├─ team/*.webp            4 leadership portraits
+└─ editorial/*.jpg        hero, About pair, divisions, News, office imagery
+docs/                     merge notes screenshots, QA history
+MERGE-NOTES.md            provenance, QA results, rename + deployment record
 ```
 
 ## Design tokens
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--color-navy` | `#0D1B2A` | main dark sections |
-| `--color-navy-deep` | `#08121E` | hero edges, leadership, footer |
-| `--color-navy-mid` | `#132234` | cards, dialog |
+| `--color-navy` | `#0D1B2A` | main dark sections, Company spreads |
+| `--color-navy-deep` | `#08121E` | hero edges, footer |
+| `--color-navy-mid` | `#132234` | raised cards |
 | `--color-gold` | `#C9A84C` | accents, rules, buttons |
 | `--color-gold-light` | `#E8C96A` | italic accents on navy |
-| `--color-gold-dark` | `#8B6914` | italic accents on ivory |
+| `--color-gold-dark` | `#8B6914` | italic accents / rules on ivory |
 | `--color-gold-deep` | `#6F5310` | small gold text on ivory (AA) |
-| `--color-ivory` | `#F7F4EC` | light sections, primary text on navy |
-| `--color-ivory-soft` | `#FBFAF6` | alternate light section, news cards |
+| `--color-ivory` | `#F7F4EC` | light sections, folio paper |
+| `--color-ivory-soft` | `#FBFAF6` | alternate light surfaces, news cards |
 | `--color-slate` | `#8A94A6` | muted text on navy |
 | `--color-ink` | `#26313F` | headings on ivory |
 | `--color-ink-soft` | `#4A5565` | body text on ivory (AA) |
+| `--color-alert` | `#9A2C22` | error text on the ivory folio (AA) |
 
-**Typography** — from the Maihan codebase rather than the brief's suggested Inter body:
+**Typography** — self-hosted via `next/font`:
 
-- Headings: **Cormorant Garamond** (`--font-cormorant`), weights 300 / 400, normal + italic, self-hosted through `next/font`.
-- Body and labels: **Outfit** (`--font-outfit`), weights 400 / 500.
+- Headings: **Cormorant Garamond** (`--font-cormorant`), weights 300 / 400, normal + italic.
+- Body, labels and UI: **Outfit** (`--font-outfit`), weights 400 / 500.
 
-**Layout** — max content width `72rem`, 24 px gutters on mobile, a 12-column About split, a data-driven company card, and Source → Assess → Partner steps. Leadership uses a flex-wrap grid that resolves to 1 column on mobile, 2 on tablet and 3 on desktop, with the final row centred.
+**Layout** — max content width `72rem`; 12-column About and Company rows; data-driven `companies` list; Leadership is a flex-wrap grid resolving to 1 / 2 / 3 columns with the final row centred.
 
-**Motion** — CSS scroll-driven reveals (`opacity` + 20 px `y`) are the progressive default, with no hidden content before JavaScript loads. Framer Motion handles the mobile-menu entrance and is code-split so it downloads only when the visitor shows intent to open the menu. The contact form is hydrated when its column approaches the viewport, keeping React Hook Form, Zod and Framer Motion out of the initial bundle. `prefers-reduced-motion: reduce` disables decorative motion; focus moves to the chosen section after mobile navigation.
+**Motion** — CSS scroll-driven reveals, hero parallax, copy drift, gold-rule draw and Approach step drawings (draw-in via normalized `pathLength`). All guarded by `@supports` and `prefers-reduced-motion`, with complete static fallbacks and no hidden content. Framer Motion is code-split to the mobile menu only. The contact form JavaScript loads when the contact section approaches the viewport.
 
 ## Run locally
 
 ```bash
-cd "Clients/Maihan-Parent-Group"
 npm install
 cp .env.example .env.local   # optional for preview; required for form delivery
 npm run dev                  # http://localhost:3000
@@ -109,46 +108,44 @@ npm run start
 
 ## Environment
 
+All values in `.env.example` are placeholders; no secrets are committed. Live email delivery needs Furqan to add real values in Vercel (never in git):
+
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | production | Canonical / OG / sitemap / robots base, e.g. `https://example.com`. If omitted on Vercel, preview uses `VERCEL_URL` and production uses `VERCEL_PROJECT_PRODUCTION_URL`; local development uses `http://localhost:3000`. |
-| `RESEND_API_KEY` | for contact form | Without it the form shows a clear error and asks the visitor to email directly. |
-| `CONTACT_FROM_EMAIL` | yes with Resend | Must be on a domain verified in Resend. |
+| `NEXT_PUBLIC_SITE_URL` | production | Canonical / Open Graph / sitemap / robots base. Locally defaults to `http://localhost:3000`; on Vercel falls back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`. Set to the production URL. |
+| `RESEND_API_KEY` | for contact form | Server-side secret. Without it the form shows a clear error and a pre-filled email fallback to `info@maihan-group.com`. |
+| `CONTACT_FROM_EMAIL` | with Resend | Sender on a domain verified in Resend, e.g. `Maihan Capital <website@your-verified-domain.com>`. |
 | `CONTACT_TO_EMAIL` | optional | Defaults to `info@maihan-group.com`; comma-separate multiple recipients. |
 
 ## Verification
 
-Checked against a clean production build (`next build` + `next start`) on 22 December 2026:
+See [MERGE-NOTES.md](MERGE-NOTES.md) §8 and §13 for the full record. In brief:
 
-- **Build** — `npm run typecheck` and `npm run build` pass; all routes are static except the contact Server Action.
-- **Functional QA** — 24 Playwright check groups pass on the premium build: section order, navigation, transparent → solid header, mobile overlay, focus trap/escape/focus return, inert background, leadership dialog and new pending-profile card, 1 / 2 / 3-column grids, the About image pair, city office cards, news cards, contact validation, error with pre-filled email fallback, honeypot success and reduced-motion behaviour. No horizontal overflow at 320, 360, 390, 768, 1024, 1280, 1440 or 1920 px.
-- **Accessibility** — axe-core 4.14 reports **0 violations** on the default desktop/mobile page, with the mobile menu open, a leadership profile open, the contact form in validation, and the contact delivery-error state with email fallback. Manual pixel analysis of the photo-backed hero measured a worst-case text contrast of **6.62:1** across 320–1920 px widths (AA requires 4.5:1 for this copy). Text overlays on the office photographs use a navy gradient to keep the gold labels legible.
-- **Lighthouse 13.9.1** — mobile Performance was **92–99 across three final runs** (typical 99), with **Accessibility 100, Best Practices 100, SEO 100**; desktop scored **100 / 100 / 100 / 100**. On the best mobile run FCP/LCP were 0.9 s, TBT 110 ms, Speed Index 0.9 s and CLS 0 on mobile throttling.
-- **External services** — link destinations (`maihan-group.com` and its policy pages, both official insight links, LinkedIn) were checked and resolve. Resend delivery was not exercised because no API key or verified sender was supplied; the no-credentials error path and the honeypot success path were tested end to end.
-
-The full record is in [docs/QA-REPORT.md](docs/QA-REPORT.md).
+- `npm run typecheck` and `npm run build` pass clean (7 static routes; contact Server Action on the server).
+- Playwright QA: 84/84 checks; axe-core 4.14.1: 0 violations in 9 states; Lighthouse desktop 100/100/100/100, mobile 91/100/100/100 (pre-rename build).
+- After the rename to Maihan Capital: typecheck/build and a browser pass confirm the new title, metadata, JSON-LD, wordmark, share card and copy with no old brand names in the rendered page.
 
 ## Contact form
 
 - React Hook Form + shared Zod schema validate on the client; the Server Action re-validates every field and constrains lengths, phone digits and control characters.
 - A clipped `website` honeypot silently accepts bots without sending mail. User values are HTML-escaped before the email template is built, and the subject strips control characters.
-- The button shows a loading state while pending, the action announces success or error in a live region, and the error still gives a direct fallback email if Resend is unavailable.
-- Resend is only called on the server. No provider key is exposed to the browser.
+- The button shows a loading state while pending; success replaces the form with a focused `role="status"` confirmation and a "Send another message" action. The error state keeps a working, pre-filled `mailto:` fallback.
+- Resend is only called on the server. No provider key is exposed to the browser. Without credentials the form shows its error state.
 
-## Content and launch notes
+## Content notes
 
-- **Client-facing name** — the parent brand is **Maihan Holdings**, taken from the existing Maihan codebase, live wordmark and site copy for the brief's `[NAME] Group` placeholder. The portal project / folder name used for delivery is **Maihan (Parent Group)**.
-- **Dr. K** — no profile, bio or photograph for Dr. K exists in the available Maihan codebases or on the live Maihan Holdings leadership page (four founders). Raw placeholder values remain in [content/team.ts](content/team.ts), but the public card is intentionally finished as **“Dr. K — Profile to follow”** with a gold `DK` monogram and a link to the contact section — no brackets appear in the UI and no fake title, bio, email or photo is shown. When details arrive, replace the fields, add the portrait and remove `pending: true`.
-- **Leadership** — the first four people, order, roles, full bios and portraits come from the Maihan codebase and match the live Maihan Holdings leadership order (Nasser Qayumi, Basir Qayumi, Gavin Opaswongkarn, Praveen Loganathan). The surname typo in the source bio for Gavin ("Opaswongkan") is corrected to match his published name.
-- **News** — `content/news.ts` is the single typed source. The two dated cards link to the official Maihan Group insights published on `maihan-group.com/blog` (30 April 2026 and 15 April 2026), with their original titles, excerpts and dates. The third card is an undated original perspective on patient ownership, not a claimed announcement. Add or replace items in that file as updates are confirmed.
-- **Companies** — `content/site.ts → companies` drives the section. Add another company object to show a future company; the section renders the whole list.
-- **Legal links** — point to the group's existing Privacy Policy, Terms of Use and Compliance pages on `maihan-group.com` (they redirect to the current `maihanholdings.com` pages). Replace with parent-company pages if the client publishes separate policies.
-- **Images** — team portraits and the wordmark are from the Maihan codebase and were re-encoded to real WebP. The About section uses a layered pair (craft in progress plus an emerald-ring macro); Dubai and Bangkok each have a city photograph in the contact section; the share card is a custom 1200×630 composition using the brand typography and hero photograph. Replace stock imagery with Maihan's own photography when it is available.
-- **Contact delivery** — add `RESEND_API_KEY` and a verified `CONTACT_FROM_EMAIL` in Vercel before expecting live email delivery. Until then the form follows its error state and shows the direct email fallback.
+- **Brand** — the site is **Maihan Capital** throughout (title/meta/OG, wordmark, JSON-LD, hero, About, company block, News intro, Contact and footer). The two divisions **Maihan Gems** and **Maihan Metals** keep their names.
+- **Existing contact channels** — `info@maihan-group.com`, team email addresses, the `maihan-group.com` site/insight/policy links and the LinkedIn URL remain the live, verified channels. Replace them only when Maihan Capital's own domain/mailboxes are live.
+- **Dr. K** — no profile, bio or photograph has been supplied. The public card is finished as **“Dr. K — Profile to follow”** with a gold `DK` monogram and a link to Contact; raw bracketed fields in `content/team.ts` are never rendered. When details arrive, fill the fields, add the portrait and remove `pending: true`.
+- **Leadership** — Nasser Qayumi, Basir Qayumi, Gavin Opaswongkarn and Praveen Loganathan, in that order, with portraits and full bios (bios updated to Maihan Capital).
+- **News** — `content/news.ts` is the single typed source. Two dated cards (30 April 2026, 15 April 2026) link to the published group insights; the third is an undated original perspective on patient ownership.
+- **Companies** — `content/site.ts → companies` drives the division spreads. Maihan Capital is shown as the principal operating company with two divisions.
+- **Legal links** — point to the live Privacy Policy, Terms of Use and Compliance pages on `maihan-group.com`. Replace with Maihan Capital pages if the client publishes its own.
+- **Images** — portraits and emblem come from the Maihan codebase. The Maihan Capital wordmark and the 1200×630 share card were composed for this rename (emblem + original MAIHAN lettering retained; HOLDINGS replaced by CAPITAL in Outfit 600 with matching gold). Replace stock editorial photography with Maihan Capital's own when available.
 
 ## Photography and artwork
 
-Pexels images are used under the Pexels License (free for commercial use, no attribution required; credits are recorded for provenance). The gold-fold artwork is original procedural artwork made for this project, so it carries no third-party brand marks.
+Pexels images are used under the Pexels License (free for commercial use, no attribution required; credits recorded for provenance). The gold-fold artwork is original procedural artwork made for this project.
 
 | File | Source | Credit / note |
 | --- | --- | --- |
@@ -156,24 +153,30 @@ Pexels images are used under the Pexels License (free for commercial use, no att
 | `about-loupe.jpg` | Pexels 1050321 | Andrea Piacquadio — cropped to remove visible third-party lettering |
 | `about-emerald.jpg` | Pexels 36536888 | Pexels License — cropped to a 3:4 portrait detail |
 | `gems-rubies.jpg` | Pexels 13307186 | Abdul Matloob |
-| `approach-source.jpg` | Pexels 35451978 | Mr. Pugo |
-| `approach-assess.jpg` | Pexels 5362404 | Arjivexports |
-| `approach-partner.jpg` | Pexels 41675884 | thehalifa |
+| `approach-source.jpg` | Pexels 35451978 | Mr. Pugo (base asset; no longer rendered) |
+| `approach-assess.jpg` | Pexels 5362404 | Arjivexports (base asset; no longer rendered) |
+| `approach-partner.jpg` | Pexels 41675884 | thehalifa (base asset; no longer rendered) |
 | `news-gemstones.jpg` | Pexels 39017189 | NEOSiAM 18+ |
 | `news-perspective.jpg` | Pexels 36738857 | Sudarson Alwin |
 | `office-dubai.jpg` | Pexels 13398528 | Pexels License |
 | `office-bangkok.jpg` | Pexels 30161763 | Pexels License — cropped to 16:10 |
 | `metals-gold-folds.jpg` / `news-metals-gold.jpg` | Original artwork | Procedural gold-fold abstract, created for this site |
-| `og-image.jpg` | Original composition | Hero photograph + brand emblem/typography, rendered at 1200×630 |
+| `og-image-capital.jpg` | Original composition | Hero photograph + Maihan Capital wordmark/typography, 1200×630 |
+| `logo-capital.webp` | Original brand edit | Swirl emblem + MAIHAN lettering retained; CAPITAL line composed for this site |
 
 ## Deployment
 
-Publicly deployed to **Vercel** under the `fk219s-projects` team:
+**Not deployed yet.** On 24 December 2026 the Vercel CLI was found logged in as `furqank219@gmail.com` (username `fk219`, team `fk219s-projects`), which is **not** the approved deploy account. Per instruction the deploy was stopped before creating any project or changing any Vercel setting.
 
-- **Public production URL:** https://maihan-parent-group.vercel.app
-- **Vercel project:** `fk219s-projects/maihan-parent-group` (`prj_UArhLbKBev2RWgRR5zpHoAOYWBLU`)
-- **Latest production deployment:** `dpl_97ySjkvnLkZVczC7GJUoiEtxpNG6` — target Production, **Ready**, build duration 12 s (22 Dec 2026, 16:20 IST). Vercel assigned the first deployment to Production automatically.
-- **Sharing:** SSO deployment protection was disabled for this project (`ssoProtection: null`), so the URL is publicly shareable. Git fork protection remains enabled.
-- **Client inputs still worth adding in Vercel:** `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` for live Resend delivery; until then the contact form shows its error state with a clickable, pre-filled email fallback. Optionally add a custom domain, set `NEXT_PUBLIC_SITE_URL`, and redeploy.
+To deploy (after logging in as **`fkodelabs@gmail.com`**):
 
-Local production checks use `npm run build` then `npm run start`. Future deploys: `vercel --prod --scope fk219s-projects`.
+```bash
+vercel login            # Furqan must complete this himself (email/OTP); never share credentials
+vercel whoami           # confirm username, then confirm the account email in the Vercel dashboard
+vercel --prod           # from this folder; accept the project name maihan-capital (or closest available)
+# set NEXT_PUBLIC_SITE_URL to the production URL and redeploy:
+vercel env add NEXT_PUBLIC_SITE_URL production
+vercel --prod
+```
+
+Full deployment record and outstanding env vars: [MERGE-NOTES.md](MERGE-NOTES.md) §13.

@@ -24,7 +24,7 @@ const outfit = Outfit({
 
 const siteUrl = getSiteUrl();
 const shareImage = {
-  url: '/images/og-image.jpg',
+  url: '/images/og-image-capital.jpg',
   width: 1200,
   height: 630,
   alt: `${site.name} — ${site.hero.headlineTop} ${site.hero.headlineAccent}`,
@@ -104,11 +104,10 @@ const jsonLd = {
     areaServed: office.countryCode,
     availableLanguage: ['en'],
   })),
-  subOrganization: {
+  subOrganization: site.companies[0].divisions.map((division) => ({
     '@type': 'Organization',
-    name: site.parentOf,
-    url: site.companies[0].url,
-  },
+    name: division.name,
+  })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

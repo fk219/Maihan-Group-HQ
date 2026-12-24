@@ -344,6 +344,7 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 - Vercel login page → **Continue with Google** → Google account chooser listed four accounts → selected **Furqan Khan `fkodelabs@gmail.com`**. Google returned straight to the Vercel device authorization page — **no password, OTP, or extra consent screen was shown**. The device page now showed team **FKodeLabs**.
 - Verified via `/api/v2/user` in the tab: `email: fkodelabs@gmail.com`, `username: fkodelabs`, `id: ZZk0EpgU1C9pN48WdZa5fbuj`; team `{ id: team_qayi5diuutOrrd1ulwhQ1B3o, slug: fkodelabs, name: FKodeLabs, plan: pro }`. Clicked **Allow Access** on the CLI device page for that account/team.
 - CLI completion: `✓ Logged in as fkodelabs`; `vercel whoami` → `fkodelabs`. CLI token checked read-only against `https://api.vercel.com/v2/user` → **`email: fkodelabs@gmail.com`**, `username: fkodelabs`, `id: ZZk0EpgU1C9pN48WdZa5fbuj`, `defaultTeamId: team_qayi5diuutOrrd1ulwhQ1B3o`. The wrong `fk219` account was never used for any Vercel write.
+- **MCP caveat:** the separately authorized Vercel MCP connector still reports the old `fk219's projects` team after the CLI switch (its own token is separate). It was **not** used for any write; every deployment/env call went through the CLI token verified as `fkodelabs@gmail.com`. Reconnect the MCP connector to FKodeLabs before using it for Vercel changes.
 
 ### 14.2 Deployments (Vercel CLI, scope `fkodelabs`)
 

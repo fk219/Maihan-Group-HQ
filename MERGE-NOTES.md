@@ -5,7 +5,7 @@ Date: 23 December 2026
 
 **Result in one line:** base structure, routing, build config and tested components kept; all seven AI Studio design touches implemented from the brief; the zip's genuinely better copy, layout ideas and gem geometry cherry-picked; production build and typecheck clean; Playwright QA **84/84**, axe-core **0 violations in 9 states**, Lighthouse **100/100/100/100 desktop** and **91/100/100/100 mobile**. Nothing deployed, no secrets added, sources and original zip untouched.
 
-> **24 Dec 2026 update — site renamed to Maihan Capital; production deploy blocked at the Vercel account check.** The rename and rebuild are complete (§13), but the Vercel CLI and MCP are signed in as **furqank219@gmail.com** — the account Furqan instructed NOT to deploy under — so **no Vercel project, deployment, domain or env change was made**. Deploy waits on Furqan signing in as **fkodelabs@gmail.com**. See §13 for the account evidence and runbook.
+> **24 Dec 2026 update — renamed to Maihan Capital and deployed to production.** Rename/rebuild record: §13. After Furqan switched the Vercel login to **fkodelabs@gmail.com** (via Google account selection in Chrome), project **`fkodelabs/maihan-capital`** (team FKodeLabs) was created and deployed; production URL **https://maihan-capital.vercel.app**. `NEXT_PUBLIC_SITE_URL` is set in Production; Resend env vars are still needed. Full record: §14.
 
 ---
 
@@ -262,6 +262,8 @@ Mobile metrics: FCP 1.1 s, LCP 1.1 s, TBT 382 ms, Speed Index 1.46 s, CLS 0. Bas
 
 ## 13. Rename to Maihan Capital + Vercel deployment record — 24 December 2026
 
+> **Status note:** §13.3–§13.5 record the first account check, where deployment was blocked because the CLI/browser Vercel session belonged to `furqank219@gmail.com`. That block was resolved the same day after Furqan authorized switching via the Chrome `fkodelabs@gmail.com` Google session — see **§14** for the completed deployment and live verification.
+
 ### 13.1 Rename executed (site-facing brand → "Maihan Capital"; divisions kept)
 
 - **Site name / metadata:** `site.name = 'Maihan Capital'`; metadata title **"Maihan Capital | Dubai-Based Investment Group"** (also used for Open Graph, Twitter, `application-name` and title template); description rewritten around Maihan Capital and its two divisions; keywords updated. `site.parentOf` removed.
@@ -327,3 +329,57 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 | `CONTACT_TO_EMAIL` | Optional (defaults to `info@maihan-group.com`) | Confirm if enquiries should go elsewhere. |
 
 **Status of this task:** rename complete and verified; production deployment **blocked ONLY by the Vercel account check** — awaiting Furqan's login as fkodelabs@gmail.com. No production URL exists yet.
+
+*(Resolved in §14 — the account switch was completed via the Chrome `fkodelabs@gmail.com` Google session and the site is live at https://maihan-capital.vercel.app.)*
+
+---
+
+## 14. Production deployment completed — 24 December 2026
+
+### 14.1 Account switch & verification (CLI + web)
+
+- `vercel logout` removed the old `furqank219@gmail.com` CLI token.
+- `vercel login` (CLI 65.15.0) started the device flow: `https://vercel.com/oauth/device?user_code=MJVC-WHFP`.
+- Opening that URL in the user's Chrome showed an existing **Vercel web session** for `furqank219@gmail.com` (verified via `/api/v2/user` in the tab; it listed team `fk219's projects`). Per the do-not-deploy rule, **Allow Access was not clicked**; the Vercel web session was signed out (no account data changed).
+- Vercel login page → **Continue with Google** → Google account chooser listed four accounts → selected **Furqan Khan `fkodelabs@gmail.com`**. Google returned straight to the Vercel device authorization page — **no password, OTP, or extra consent screen was shown**. The device page now showed team **FKodeLabs**.
+- Verified via `/api/v2/user` in the tab: `email: fkodelabs@gmail.com`, `username: fkodelabs`, `id: ZZk0EpgU1C9pN48WdZa5fbuj`; team `{ id: team_qayi5diuutOrrd1ulwhQ1B3o, slug: fkodelabs, name: FKodeLabs, plan: pro }`. Clicked **Allow Access** on the CLI device page for that account/team.
+- CLI completion: `✓ Logged in as fkodelabs`; `vercel whoami` → `fkodelabs`. CLI token checked read-only against `https://api.vercel.com/v2/user` → **`email: fkodelabs@gmail.com`**, `username: fkodelabs`, `id: ZZk0EpgU1C9pN48WdZa5fbuj`, `defaultTeamId: team_qayi5diuutOrrd1ulwhQ1B3o`. The wrong `fk219` account was never used for any Vercel write.
+
+### 14.2 Deployments (Vercel CLI, scope `fkodelabs`)
+
+- **Project:** `fkodelabs/maihan-capital` — id `prj_3A72YKaBqC7cvYGdRYPVmgwMOFbi`, name `maihan-capital`, framework Next.js, Node 26.x, created 24 Dec 2026 18:23 IST.
+- **Production URL:** **https://maihan-capital.vercel.app** (alias assigned by Vercel; matches the intended name).
+
+| # | Command | Deployment | Ready state | Result |
+| --- | --- | --- | --- | --- |
+| 1 | `vercel deploy --prod --yes --scope fkodelabs --project maihan-capital --create-if-missing` | `dpl_7zixRkWfHNxAURLJg9NC5gX8kQSr` → https://maihan-capital-14lh80jei-fkodelabs.vercel.app | READY (20 s build) | Created project `fkodelabs/maihan-capital`, deployed Next.js production, aliased https://maihan-capital.vercel.app |
+| 2 | `vercel env add NEXT_PUBLIC_SITE_URL --environment production --value "https://maihan-capital.vercel.app" --yes --scope fkodelabs --project maihan-capital` | — | — | Environment variable added: `NEXT_PUBLIC_SITE_URL`, type Config, environment Production |
+| 3 | `vercel deploy --prod --yes --scope fkodelabs --project maihan-capital` | `dpl_J1yzoU81JD4UT35jXin2pjJBSsLp` → https://maihan-capital-560m62lsu-fkodelabs.vercel.app | READY (11 s build) | **Current production**; aliased https://maihan-capital.vercel.app; metadata now built with the production URL |
+
+- No plan purchase/upgrade, no other Vercel project or domain touched, no Git connection created (`vercel git connect` not run), no `.vercel` link directory created locally (deploys used `--scope`/`--project` flags).
+- Deploy log metadata lists `deploymentProtection: ["vercel_authentication"]`; the public production URL nevertheless returned HTTP 200 to unauthenticated requests during verification, so no sharing setting was changed.
+
+### 14.3 Environment variables (placeholders only; no secrets added)
+
+| Variable | State | Notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | **Set** (Production) = `https://maihan-capital.vercel.app` | Verified live: canonical, `og:url`, JSON-LD `url`/`@id`/logo, sitemap `<loc>`, robots `Host`/`Sitemap` all use the production URL. |
+| `RESEND_API_KEY` | **Not set — still needed** | No key was invented or stored. Contact form stays on its error state + pre-filled `mailto:info@maihan-group.com` fallback. |
+| `CONTACT_FROM_EMAIL` | **Not set — still needed** | Placeholder only (`Maihan Capital <website@your-verified-domain.com>` in `.env.example`); needs a Resend-verified sender. |
+| `CONTACT_TO_EMAIL` | Not set (optional) | Defaults to `info@maihan-group.com`; add/confirm if enquiries should go elsewhere. |
+
+### 14.4 Live verification (https://maihan-capital.vercel.app)
+
+- `GET /` → **HTTP 200**, 161,108 bytes, `X-Matched-Path: /`, prerendered from `bom1`; title **`Maihan Capital | Dubai-Based Investment Group`**.
+- HTML: canonical `https://maihan-capital.vercel.app`; `og:url` production URL; `og:image` and `twitter:image` `https://maihan-capital.vercel.app/images/og-image-capital.jpg`; JSON-LD `{ name: Maihan Capital, url: production URL, logo: .../images/logo-capital.webp, subOrganization: [Maihan Gems, Maihan Metals] }`; **no old-brand strings**; all 7 sections in DOM.
+- `sitemap.xml` → `<loc>https://maihan-capital.vercel.app</loc>`; `robots.txt` → `Host: maihan-capital.vercel.app`, `Sitemap: https://maihan-capital.vercel.app/sitemap.xml`.
+- Assets: `/images/logo-capital.webp` 200 (126,372 B), `/images/og-image-capital.jpg` 200 (133,715 B), hero image, icon and apple-icon 200.
+- Playwright on live URL (system Chrome): all 7 sections (`top, about, companies, approach, leadership, news, contact`), single `h1` “A house built for the long view.”, 16/16 images loaded, both logos alt “Maihan Capital”, masthead “Maihan Capital · Contact”, Companies “Maihan Gems / Maihan Metals”, contact form hydrated; submitting a valid enquiry with no Resend env produced the `role="alert"` fallback with `mailto:info@maihan-group.com?subject=...`; axe-core 4.14.1 **0 violations**; zero console errors; zero failed requests.
+- **Screenshots saved:** `docs/maihan-capital-live.png` (full-page homepage, 1440×11,620 PNG, 10,294,728 bytes, captured with reduced-motion so every scroll-driven section is complete) and `docs/maihan-capital-live-hero.png` (1440×900 live hero viewport).
+
+### 14.5 Remaining items
+
+1. **Resend delivery:** add `RESEND_API_KEY` and a verified `CONTACT_FROM_EMAIL` in the Vercel project (Production), redeploy if needed, and send a live test enquiry. Until then the form uses the `mailto:` fallback (tested live).
+2. **Optional:** confirm `CONTACT_TO_EMAIL`; connect the GitHub repo for auto-deploys (`vercel git connect --scope fkodelabs --project maihan-capital`) if wanted; replace `info@maihan-group.com` / `maihan-group.com` channels when Maihan Capital's own domain/mailboxes are live.
+3. **Git:** local commits for the rename, docs and live screenshots are pushed to `origin/main` (`fk219/Maihan-Group-HQ`) after deployment verification. The Vercel project is not Git-connected, so pushes do not trigger deployments.
+4. **Content unchanged from §10:** Dr. K profile details, legal-page confirmation and copy sign-off still await client input.

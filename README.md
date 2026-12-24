@@ -1,6 +1,8 @@
 # Maihan Capital
 
-> **Merged final, renamed to Maihan Capital — 24 December 2026.** This folder merges the DeepSeek base build (structure, routing, build config, tested components) with the Google AI Studio design touches (parallax hero, editorial About, museum-matte Maihan Gems / Maihan Metals spreads, velvet-onyx Approach, obsidian-and-brass Leadership frames, Journal News cards, private-client Contact folio) and selected zip cherry-picks. Full provenance, QA and deployment record: **[MERGE-NOTES.md](MERGE-NOTES.md)**.
+> **Merged final, renamed to Maihan Capital and live — 24 December 2026.** This folder merges the DeepSeek base build (structure, routing, build config, tested components) with the Google AI Studio design touches (parallax hero, editorial About, museum-matte Maihan Gems / Maihan Metals spreads, velvet-onyx Approach, obsidian-and-brass Leadership frames, Journal News cards, private-client Contact folio) and selected zip cherry-picks. Full provenance, QA and deployment record: **[MERGE-NOTES.md](MERGE-NOTES.md)**.
+
+**Live production:** https://maihan-capital.vercel.app — Vercel project `fkodelabs/maihan-capital` under the **FKodeLabs** team (`fkodelabs@gmail.com` account), deployed 24 December 2026. Live screenshot: [`docs/maihan-capital-live.png`](docs/maihan-capital-live.png).
 
 Single-page website for **Maihan Capital**, a Dubai-based investment group working in gemstones and precious metals through its two divisions, **Maihan Gems** and **Maihan Metals**.
 
@@ -119,11 +121,12 @@ All values in `.env.example` are placeholders; no secrets are committed. Live em
 
 ## Verification
 
-See [MERGE-NOTES.md](MERGE-NOTES.md) §8 and §13 for the full record. In brief:
+See [MERGE-NOTES.md](MERGE-NOTES.md) §8, §13 and §14 for the full record. In brief:
 
 - `npm run typecheck` and `npm run build` pass clean (7 static routes; contact Server Action on the server).
 - Playwright QA: 84/84 checks; axe-core 4.14.1: 0 violations in 9 states; Lighthouse desktop 100/100/100/100, mobile 91/100/100/100 (pre-rename build).
-- After the rename to Maihan Capital: typecheck/build and a browser pass confirm the new title, metadata, JSON-LD, wordmark, share card and copy with no old brand names in the rendered page.
+- After the rename to Maihan Capital: typecheck/build clean and a 21/21 browser pass confirmed title, metadata, JSON-LD, wordmark, share card and copy with no old brand names in the rendered page.
+- **Live production (24 Dec 2026):** https://maihan-capital.vercel.app returned HTTP 200 with title “Maihan Capital | Dubai-Based Investment Group”, all 7 sections, 16/16 images loaded, zero old-brand strings, canonical/OG/JSON-LD/sitemap/robots on the production URL, axe-core 0 violations, no console errors or failed requests, and a working contact-form `mailto:` fallback (Resend env vars still pending). Screenshot: [`docs/maihan-capital-live.png`](docs/maihan-capital-live.png).
 
 ## Contact form
 
@@ -166,17 +169,21 @@ Pexels images are used under the Pexels License (free for commercial use, no att
 
 ## Deployment
 
-**Not deployed yet.** On 24 December 2026 the Vercel CLI was found logged in as `furqank219@gmail.com` (username `fk219`, team `fk219s-projects`), which is **not** the approved deploy account. Per instruction the deploy was stopped before creating any project or changing any Vercel setting.
+**Live in production:** https://maihan-capital.vercel.app
 
-To deploy (after logging in as **`fkodelabs@gmail.com`**):
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`, account id `ZZk0EpgU1C9pN48WdZa5fbuj`)
+- **Team / scope:** FKodeLabs (`fkodelabs`, `team_qayi5diuutOrrd1ulwhQ1B3o`, Pro)
+- **Project:** `fkodelabs/maihan-capital` (`prj_3A72YKaBqC7cvYGdRYPVmgwMOFbi`, Next.js, Node 26.x)
+- **Production deployments (24 Dec 2026):**
+  - `dpl_J1yzoU81JD4UT35jXin2pjJBSsLp` — current production, built after setting `NEXT_PUBLIC_SITE_URL`; alias `https://maihan-capital.vercel.app`
+  - `dpl_7zixRkWfHNxAURLJg9NC5gX8kQSr` — first production deployment that created and aliased the project
+- **Production env set:** `NEXT_PUBLIC_SITE_URL=https://maihan-capital.vercel.app` (Config). Canonical, Open Graph, JSON-LD, sitemap and robots use it.
+- **Still needed for live email delivery:** `RESEND_API_KEY` + `CONTACT_FROM_EMAIL` (sender verified in Resend); `CONTACT_TO_EMAIL` optional (defaults to `info@maihan-group.com`). Until added, the deployed contact form shows its error state with a working pre-filled `mailto:` fallback. Never commit secrets.
+
+Future deploys (CLI must be logged in as `fkodelabs@gmail.com`; verify with `vercel whoami` and the dashboard email first):
 
 ```bash
-vercel login            # Furqan must complete this himself (email/OTP); never share credentials
-vercel whoami           # confirm username, then confirm the account email in the Vercel dashboard
-vercel --prod           # from this folder; accept the project name maihan-capital (or closest available)
-# set NEXT_PUBLIC_SITE_URL to the production URL and redeploy:
-vercel env add NEXT_PUBLIC_SITE_URL production
-vercel --prod
+vercel deploy --prod --yes --scope fkodelabs --project maihan-capital
 ```
 
-Full deployment record and outstanding env vars: [MERGE-NOTES.md](MERGE-NOTES.md) §13.
+The project is **not** Git-connected yet (deploys are manual CLI); connect with `vercel git connect --scope fkodelabs --project maihan-capital` only if automatic deploys are wanted. See [MERGE-NOTES.md](MERGE-NOTES.md) §13–§14 for the account-verification evidence and full deployment record.

@@ -11,7 +11,7 @@ export default function Companies() {
       id="companies"
       tabIndex={-1}
       aria-labelledby="companies-heading"
-      className="section-y bg-obsidian text-ivory"
+      className="section-y surface-dark text-ivory"
     >
       <div className="container-x">
         <Reveal>

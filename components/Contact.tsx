@@ -12,7 +12,7 @@ export default function Contact() {
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      className="section-y bg-obsidian text-ivory"
+      className="section-y surface-dark text-ivory"
     >
       <div className="container-x grid gap-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">

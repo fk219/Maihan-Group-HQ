@@ -208,12 +208,40 @@
   filter: saturate(0.82) contrast(1.04) brightness(0.94);
 }
 
-/* Functional shading only, so the headline holds up over the photograph. */
+/* Functional shading so the headline holds up: a navy cast at the top, a brass
+   glow in the upper right, and a deep obsidian base under the copy. */
 .hero-shade {
   background:
-    linear-gradient(180deg, rgba(12, 26, 46, 0.32) 0%, rgba(12, 26, 46, 0) 26%),
-    linear-gradient(0deg, rgba(11, 14, 18, 0.96) 0%, rgba(11, 14, 18, 0.52) 38%, rgba(11, 14, 18, 0.22) 72%, rgba(11, 14, 18, 0.45) 100%),
-    linear-gradient(90deg, rgba(11, 14, 18, 0.72) 0%, rgba(11, 14, 18, 0.2) 52%, rgba(11, 14, 18, 0) 75%);
+    radial-gradient(ellipse 60% 50% at 80% 28%, rgba(201, 169, 107, 0.16) 0%, rgba(201, 169, 107, 0) 60%),
+    linear-gradient(180deg, rgba(12, 26, 46, 0.55) 0%, rgba(12, 26, 46, 0) 28%),
+    linear-gradient(0deg, rgba(11, 14, 18, 0.97) 0%, rgba(11, 14, 18, 0.62) 36%, rgba(14, 22, 34, 0.26) 70%, rgba(11, 14, 18, 0.5) 100%),
+    linear-gradient(90deg, rgba(11, 14, 18, 0.82) 0%, rgba(11, 14, 18, 0.3) 50%, rgba(11, 14, 18, 0) 78%);
+}
+
+/* Film grain over the hero, kept very quiet. */
+.hero-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Section surfaces: multi-stop gradients in place of flat colour. */
+.surface-dark {
+  background:
+    radial-gradient(ellipse 70% 55% at 88% 0%, rgba(201, 169, 107, 0.07) 0%, rgba(201, 169, 107, 0) 62%),
+    linear-gradient(165deg, #0b0e12 0%, #0e1826 42%, #0b0e12 72%, #12110d 100%);
+}
+.surface-light {
+  background:
+    radial-gradient(ellipse 70% 55% at 6% 0%, rgba(201, 169, 107, 0.1) 0%, rgba(201, 169, 107, 0) 62%),
+    linear-gradient(170deg, #faf8f3 0%, #f1ece0 55%, #f5f2ea 100%);
+}
+.surface-deep {
+  background: linear-gradient(180deg, #07090c 0%, #0b0e12 60%, #0d0f12 100%);
 }
 
 @keyframes hero-rise {

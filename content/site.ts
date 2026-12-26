@@ -101,8 +101,8 @@ export const site = {
     subtext: 'The Dubai-based group behind Maihan Gems and Maihan Metals — one standard across every enterprise.',
     scrollLabel: 'Scroll',
     image: {
-      src: '/images/editorial/hero-dubai-night.jpg',
-      alt: 'The Dubai skyline at night, towers lit under a dark sky',
+      src: '/images/editorial/hero-capital-abstract.jpg',
+      alt: 'Abstract composition of a rising capital-markets curve over a dark navy field, with a brass light',
     },
   },
 

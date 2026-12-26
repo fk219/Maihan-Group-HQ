@@ -11,7 +11,7 @@ export default function About() {
       id="about"
       tabIndex={-1}
       aria-labelledby="about-heading"
-      className="focus-on-light section-y bg-ivory text-ink"
+      className="focus-on-light section-y surface-light text-ink"
     >
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">

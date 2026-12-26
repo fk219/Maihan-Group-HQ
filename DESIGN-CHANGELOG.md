@@ -175,3 +175,31 @@ Evidence: `design-review/logo-arrow-fix/source-vs-new.png` (source crop and new 
 - Gate 16/16. The Dr. K dialog has axe 0 violations on desktop and mobile.
 - Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 98 / 100 / 100 / 100.
 - Zero console or page errors on the after-captures.
+
+---
+
+## Hero image and gradient pass (v6)
+
+Status: built, verified on a production build, committed, and deployed after the gates passed.
+
+Evidence: `design-review/hero-gradient/` (before and after, desktop and mobile; the source render is `hero-abstract-source.png`).
+
+### Hero image
+- Replaced the Dubai night photograph, which read as a property brochure, with an original abstract image: `public/images/editorial/hero-capital-abstract.jpg`. It is generated in code, so there is no third-party photograph and no licence to track. It has a rising capital-markets curve, a brass light bloom, fine architectural lines and film grain.
+- The old photograph is removed from the repository working tree. It remains in git history.
+- The OG share image uses the same artwork.
+- No photograph of any person is used. Dr. K keeps the monogram.
+
+### Gradients
+- Hero: multi-stop shading with a navy cast at the top, a brass glow in the upper right, a deep obsidian base under the copy, and a quiet grain layer.
+- Section surfaces are named gradients instead of flat colour: `surface-dark` (obsidian to navy to brass-tinted obsidian) for Companies, Leadership, Contact and the hero; `surface-light` (ivory with a warm brass cast) for About, Approach and News; `surface-deep` for the footer.
+
+### Unchanged
+- Logo geometry (straight arrow), copy, headline, routes, contact fallback and Dr. K entry.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36, with axe 0 violations across nine states.
+- Gate 16/16, using the new hero image in place of the removed photograph.
+- Lighthouse (production): desktop 100 / 100 / 100 / 100. Mobile 97 on the first run and 100 on a second run; the first result was run-to-run variance.
+- Zero console or page errors.

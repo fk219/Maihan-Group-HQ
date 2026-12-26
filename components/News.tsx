@@ -25,7 +25,7 @@ export default function News() {
       id="news"
       tabIndex={-1}
       aria-labelledby="news-heading"
-      className="focus-on-light section-y bg-ivory text-ink"
+      className="focus-on-light section-y surface-light text-ink"
     >
       <div className="container-x">
         <Reveal>

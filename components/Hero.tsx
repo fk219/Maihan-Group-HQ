@@ -13,7 +13,7 @@ export default function Hero() {
       id="top"
       tabIndex={-1}
       aria-labelledby="hero-heading"
-      className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-obsidian"
+      className="relative flex min-h-svh flex-col justify-end overflow-hidden surface-dark"
     >
       <div className="hero-media">
         <Image

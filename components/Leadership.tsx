@@ -48,7 +48,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
       id="leadership"
       tabIndex={-1}
       aria-labelledby="leadership-heading"
-      className="section-y bg-obsidian text-ivory"
+      className="section-y surface-dark text-ivory"
     >
       <div className="container-x">
         <Reveal>

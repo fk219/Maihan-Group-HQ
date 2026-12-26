@@ -11,7 +11,7 @@ export default function Approach() {
       id="approach"
       tabIndex={-1}
       aria-labelledby="approach-heading"
-      className="focus-on-light section-y bg-ivory text-ink"
+      className="focus-on-light section-y surface-light text-ink"
     >
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">

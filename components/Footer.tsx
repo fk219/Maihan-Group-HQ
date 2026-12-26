@@ -14,7 +14,7 @@ export default function Footer() {
             <Logo id="logo-footer" layout="stacked" className="h-auto w-44" />
             <p className="t-small mt-8 max-w-xs text-slate">{footer.blurb}</p>
             <a
-              href={site.companies[0].url}
+              href={site.groupUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="eyebrow group mt-8 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory transition-colors duration-500 hover:text-brass"

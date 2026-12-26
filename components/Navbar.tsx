@@ -152,6 +152,13 @@ export default function Navbar() {
             })}
           </nav>
 
+          <a
+            href={site.investorAccess.href}
+            className="cta-outline hidden shrink-0 items-center px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.24em] lg:inline-flex"
+          >
+            {site.investorAccess.label}
+          </a>
+
           <button
             ref={toggleRef}
             type="button"

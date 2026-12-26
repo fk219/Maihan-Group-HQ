@@ -47,19 +47,7 @@ export default function About() {
       </figure>
 
       <div className="container-x mt-20 grid gap-16 lg:mt-32 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-4">
-          <Image
-            src={about.detailImage.src}
-            alt={about.detailImage.alt}
-            width={0}
-            height={0}
-            sizes="(min-width: 1024px) 28vw, 80vw"
-            quality={82}
-            className="h-auto w-full max-w-sm"
-          />
-        </Reveal>
-
-        <Reveal className="lg:col-start-7 lg:col-span-6">
+        <Reveal className="lg:col-start-5 lg:col-span-7">
           <p className="t-body text-ink">{body}</p>
 
           <div className="mt-16">

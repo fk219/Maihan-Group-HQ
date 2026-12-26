@@ -1,10 +1,9 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
-import Companies from '@/components/Companies';
+import Strategies from '@/components/Strategies';
 import Approach from '@/components/Approach';
 import Leadership from '@/components/Leadership';
-import News from '@/components/News';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { site } from '@/content/site';
@@ -20,10 +19,9 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
-        <Companies />
+        <Strategies />
         <Approach />
         <Leadership team={team} />
-        <News />
         <Contact />
       </main>
       <Footer />

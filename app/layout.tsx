@@ -27,7 +27,7 @@ const shareImage = {
   url: '/images/og-image-capital.jpg',
   width: 1200,
   height: 630,
-  alt: `${site.name} — ${site.hero.headlineTop} ${site.hero.headlineAccent}`,
+  alt: `${site.name} — ${site.hero.tagline}`,
 };
 
 export const metadata: Metadata = {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b0e12',
+  themeColor: '#0a1426',
 };
 
 const jsonLd = {
@@ -104,10 +104,7 @@ const jsonLd = {
     areaServed: office.countryCode,
     availableLanguage: ['en'],
   })),
-  subOrganization: site.companies[0].divisions.map((division) => ({
-    '@type': 'Organization',
-    name: division.name,
-  })),
+  knowsAbout: site.strategies.items.map((item) => item.title),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

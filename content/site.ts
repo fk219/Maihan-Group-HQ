@@ -7,21 +7,9 @@ export type NavItem = { label: string; href: string };
 
 export type SiteImage = { src: string; alt: string };
 
-export type CompanyDivision = {
-  name: string;
+export type Service = {
+  title: string;
   description: string;
-  materials: string[];
-  image?: SiteImage;
-};
-
-export type Company = {
-  id: string;
-  name: string;
-  role: string;
-  description: string;
-  url: string;
-  urlLabel: string;
-  divisions: CompanyDivision[];
 };
 
 export type ApproachStep = {
@@ -43,25 +31,25 @@ export type Office = {
   phoneDisplay: string;
   phoneHref: string;
   countryCode: 'AE' | 'TH';
-  image: SiteImage;
 };
 
 export type LegalLink = { label: string; href: string };
 
 export const site = {
   name: 'Maihan Capital',
+  groupUrl: 'https://www.maihan-group.com',
   meta: {
     title: 'Maihan Capital | Dubai-Based Investment Group',
     description:
-      'Maihan Capital is a Dubai-based investment group working in gemstones and precious metals through Maihan Gems and Maihan Metals — one standard of stewardship, discipline and discretion.',
+      'Maihan Capital is a Dubai-based investment group. Disciplined investing for long-term growth, with strategies for private clients, family offices, institutions and corporates.',
     keywords: [
       'Maihan Capital',
-      'Maihan Gems',
-      'Maihan Metals',
       'Dubai investment group',
-      'gemstones Dubai',
-      'precious metals Dubai',
-      'tangible assets',
+      'long-term investing',
+      'outsourced investment office',
+      'Sharia-compliant investing',
+      'wealth management Dubai',
+      'capital introduction',
     ],
   },
 
@@ -80,12 +68,12 @@ export const site = {
 
   nav: [
     { label: 'About', href: '#about' },
-    { label: 'Our Companies', href: '#companies' },
-    { label: 'Approach', href: '#approach' },
-    { label: 'Leadership', href: '#leadership' },
-    { label: 'News', href: '#news' },
+    { label: 'Strategies', href: '#strategies' },
+    { label: 'Team', href: '#leadership' },
     { label: 'Contact', href: '#contact' },
   ] satisfies NavItem[],
+
+  investorAccess: { label: 'Investor access', href: '#contact' },
 
   logo: {
     src: '/images/logo-capital.svg',
@@ -95,61 +83,51 @@ export const site = {
   },
 
   hero: {
-    eyebrow: 'Dubai · Investment Group',
-    headlineTop: 'Capital, composed',
-    headlineAccent: 'for generations.',
-    subtext: 'The Dubai-based group behind Maihan Gems and Maihan Metals — one standard across every enterprise.',
-    scrollLabel: 'Scroll',
-    image: {
-      src: '/images/editorial/hero-capital-abstract.jpg',
-      alt: 'Abstract composition of a rising capital-markets curve over a dark navy field, with a brass light',
-    },
+    // Client sample: centred mark, wordmark, tagline, outlined call to action.
+    tagline: 'Disciplined investing for long-term growth',
+    cta: 'Our approach',
+    ctaHref: '#approach',
   },
 
   about: {
-    eyebrow: 'About the Group',
-    title: 'One standard,',
-    titleAccent: 'across every enterprise.',
+    eyebrow: 'About',
+    title: 'A Dubai-based investment group',
+    titleAccent: 'built for patient capital.',
     image: {
-      src: '/images/editorial/about-loupe.jpg',
-      alt: 'Hands inspecting a jewellery piece with a loupe over design sketches',
+      src: '/images/editorial/hero-capital-abstract.jpg',
+      alt: 'Abstract composition of a rising line over a dark navy field, with a silver light',
     },
-    detailImage: {
-      src: '/images/editorial/about-emerald.jpg',
-      alt: 'Close-up of an emerald set in a diamond and gold ring',
-    },
-    imageCaption: 'Care in every detail',
+    imageCaption: 'Patience, applied with discipline',
     paragraphs: [
-      'Maihan Capital is a Dubai-based group. We hold, guide and grow a small family of businesses, with a founding conviction that patient ownership builds more than rapid expansion.',
-      'Our companies work in real assets and specialist markets. Each one receives the same things from us: clear governance, long-term capital and the freedom to do its work properly.',
+      'Maihan Capital is a Dubai-based investment group. We work with private clients, family offices, institutions and corporates, and we aim to grow their capital steadily over the long term.',
+      'Our approach is deliberate. We favour a small number of well-understood opportunities, a clear process from first review to final decision, and a long view of what each investment can contribute.',
     ],
     visionLabel: 'Our vision',
     vision:
-      'To build a group whose companies are known for judgement as much as for growth — and to hold what we build for generations, not quarters.',
+      'To be a trusted steward of capital, known for sound judgement and for the long-term growth of the people who place their trust in us.',
     servesLabel: 'Who we serve',
-    // Copy from the zip's four-segment audience list (layout/word choices adapted).
     audiences: [
       {
         name: 'Private clients',
-        text: 'People buying stones or metals to keep, to wear or to pass on.',
+        text: 'Individuals who want a disciplined plan for their wealth, built around their goals and time horizon.',
       },
       {
-        name: 'Collectors and jewellers',
-        text: 'Specialists who need a particular stone and clear evidence of what it is.',
+        name: 'Family offices',
+        text: 'Families who need long-term stewardship, clear reporting and a partner who thinks across generations.',
       },
       {
         name: 'Institutions',
-        text: 'Organisations that expect complete documentation at every stage.',
+        text: 'Organisations that expect a structured process, transparent governance and disciplined risk control.',
       },
       {
-        name: 'Investors and partners',
-        text: 'People who share our time frame and want to build alongside us.',
+        name: 'Corporates',
+        text: 'Businesses looking to put surplus capital to work with the same care they give their own operations.',
       },
     ] satisfies Audience[],
     principles: [
       {
         title: 'Stewardship',
-        description: 'We treat capital, reputation and people as things held in trust.',
+        description: 'We treat capital and trust as things held on behalf of others.',
       },
       {
         title: 'Discipline',
@@ -162,79 +140,71 @@ export const site = {
     ],
   },
 
-  companiesSection: {
-    eyebrow: 'Our Companies',
-    title: 'One group,',
-    titleAccent: 'two disciplines.',
+  strategies: {
+    eyebrow: 'Strategies',
+    title: 'Services for every',
+    titleAccent: 'stage of the portfolio.',
     intro:
-      'Maihan Capital buys, sells and advises in tangible assets. Its two divisions, Maihan Gems and Maihan Metals, share one standard.',
-    divisionsLabel: 'Divisions',
+      'From the design of an investment policy to access to specialist markets, our services are built around one question: what does this capital need to achieve over the long term?',
+    items: [
+      {
+        title: 'Outsourced Investment Office',
+        description:
+          'Investment policy, asset allocation, manager selection and performance reporting, run as one disciplined process.',
+      },
+      {
+        title: 'Curated Fund Access',
+        description:
+          'Access to funds selected through a rigorous, repeatable review of strategy, people and process.',
+      },
+      {
+        title: 'Private and Public Markets',
+        description:
+          'Private equity, private credit, infrastructure and real estate as asset classes, alongside listed equities and fixed income.',
+      },
+      {
+        title: 'Wealth Management',
+        description:
+          'Financial planning, tailored portfolio management, estate planning and risk management for individuals and families.',
+      },
+      {
+        title: 'Sharia-Compliant Solutions',
+        description:
+          'Investment solutions designed to align with Islamic principles and ethical values, with their compliance reviewed.',
+      },
+      {
+        title: 'Capital Introduction',
+        description:
+          'Connecting capital with opportunities across the region and beyond, with care for both sides of each introduction.',
+      },
+    ] satisfies Service[],
   },
-
-  /**
-   * The Companies section renders this list. Add another entry to show
-   * another company — the layout adapts to the number of entries.
-   */
-  companies: [
-    {
-      id: 'maihan-capital',
-      name: 'Maihan Capital',
-      role: 'Principal operating company',
-      description:
-        'From Dubai and Bangkok, Maihan Capital serves collectors, jewellers, families and institutions in gemstones and precious metals.',
-      url: 'https://www.maihan-group.com',
-      urlLabel: 'Visit maihan-group.com',
-      divisions: [
-        {
-          name: 'Maihan Gems',
-          description:
-            'Rare coloured gemstones and diamonds, chosen for origin, colour and character — supplied with a record of where they came from.',
-          materials: ['Rubies', 'Sapphires', 'Emeralds', 'Diamonds'],
-          image: {
-            src: '/images/editorial/gems-rubies.jpg',
-            alt: 'Cut rubies arranged on a dark surface',
-          },
-        },
-        {
-          name: 'Maihan Metals',
-          description:
-            'Precious metals of verified purity for private and institutional holdings, supplied with full documentation and secure delivery.',
-          materials: ['Gold', 'Silver', 'Platinum', 'Palladium'],
-          image: {
-            src: '/images/editorial/metals-gold-folds.jpg',
-            alt: 'Abstract folds of gold-toned metal',
-          },
-        },
-      ],
-    },
-  ] satisfies Company[],
 
   approach: {
     eyebrow: 'Our Approach',
-    title: 'How we work,',
+    title: 'How we invest,',
     titleAccent: 'step by step.',
-    intro: 'Every company we own follows the same three movements.',
-    // Step copy cherry-picked from the zip: concrete provenance language.
+    intro: 'Every mandate follows the same three movements.',
     steps: [
       {
         number: '01',
-        title: 'Source',
+        title: 'Curate',
         description:
-          'We start at the origin, working with mines, dealers and refineries we know. It means we can say where something came from.',
+          'We bring forward a small number of exclusive opportunities rather than chasing every idea that appears.',
         drawing: 'rough',
       },
       {
         number: '02',
         title: 'Assess',
         description:
-          'We look closely before we commit. Quality, provenance, price and risk are each examined, with independent opinion wherever it counts.',
+          'Each opportunity is examined for its structure, its risks, its historical performance and its future potential.',
         drawing: 'plan',
       },
       {
         number: '03',
-        title: 'Partner',
+        title: 'Select',
         description:
-          'We stay involved. Clients and partners deal directly with the people who make the decisions, before a transaction and long after it.',
+          'We choose with discipline, and we stay engaged with the people who make the decisions after the investment is made.',
         drawing: 'pair',
       },
     ] satisfies ApproachStep[],
@@ -253,15 +223,6 @@ export const site = {
     pendingNote: 'Full biography, portrait and contact details will be published here.',
     pendingCta: 'Contact the group',
     sourcesLabel: 'Sources',
-  },
-
-  news: {
-    eyebrow: 'News',
-    title: 'Notes from',
-    titleAccent: 'the group.',
-    intro: 'Recent insights on gemstones and precious metals, and a perspective on how we think about ownership.',
-    insightCta: 'Read the insight',
-    approachCta: 'Explore our approach',
   },
 
   contact: {
@@ -331,10 +292,6 @@ export const site = {
       phoneDisplay: '+971 56 409 0505',
       phoneHref: 'tel:+971564090505',
       countryCode: 'AE',
-      image: {
-        src: '/images/editorial/office-dubai.jpg',
-        alt: 'Dubai Marina skyline and waterfront at night',
-      },
     },
     {
       city: 'Bangkok',
@@ -343,10 +300,6 @@ export const site = {
       phoneDisplay: '+66 61 503 3944',
       phoneHref: 'tel:+66615033944',
       countryCode: 'TH',
-      image: {
-        src: '/images/editorial/office-bangkok.jpg',
-        alt: 'Bangkok skyline along the Chao Phraya River at night',
-      },
     },
   ] satisfies Office[],
 
@@ -366,7 +319,7 @@ export const site = {
   ] satisfies LegalLink[],
 
   footer: {
-    blurb: 'The Dubai-based group behind Maihan Gems and Maihan Metals.',
+    blurb: 'Disciplined investing for long-term growth.',
     officesHeading: 'Offices',
     contactHeading: 'Contact',
     legalHeading: 'Legal',

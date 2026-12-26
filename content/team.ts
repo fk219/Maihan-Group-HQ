@@ -43,7 +43,7 @@ export const team: TeamMember[] = [
     email: 'nasser@maihan-group.com',
     summary: 'Consultancy and commodity trading background with international reach.',
     bio: [
-      'With a visionary approach that has redefined luxury, Nasser Qayumi founded Maihan Capital on a singular conviction. Maihan Capital, a founder-led enterprise specialising in rare gemstones, precious metals, international consultancy, and strategic investment opportunities.',
+      'Nasser Qayumi founded Maihan Capital on a single conviction: that capital is best grown with patience, discipline and discretion. Maihan Capital is a founder-led investment group that brings consultancy and strategic investment counsel to clients across the region.',
       'With over a decade of consultancy experience and five years in commodity trading, he brings a globally informed perspective shaped by leadership across Europe, the Middle East, the United States, Africa, and Asia. His background spans market expansion, high-value relationship management, strategic investment counsel, and asset management.',
       'Nasser is recognised for a discreet, relationship-led approach to business, combining insight, international reach, and a long-term view of value creation for investors and partners alike.',
     ],
@@ -58,11 +58,11 @@ export const team: TeamMember[] = [
     email: 'Basir@maihan-group.com',
     summary: 'Experience in banking, consulting and real estate.',
     bio: [
-      'Basir Qayumi is the COO & Co-Founder, bringing a multidisciplinary background across banking, consulting, and real estate to drive growth in the precious metals and commodities space.',
+      'Basir Qayumi is the COO & Co-Founder, bringing a multidisciplinary background across banking, consulting, and real estate to drive growth across commodities and real assets.',
       'He has built and led a consultancy firm focused on scaling businesses and improving operational efficiency, developed strong financial and risk expertise through his banking career, and previously served as CEO of a real estate company in Dubai, managing high-value assets and transactions.',
       'Today, he combines financial insight, operational execution, and asset-driven strategy to scale a modern investment and commodities business.',
     ],
-    quote: 'Every stone tells a story — our duty is to honour its truth.',
+    quote: 'Discipline is how we protect the trust placed in us.',
     photo: '/images/team/basir-qayumi.webp',
     photoAlt: 'Portrait of Basir Qayumi',
   },

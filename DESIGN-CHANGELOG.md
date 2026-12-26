@@ -235,3 +235,44 @@ Evidence: `design-review/luxury-hero-phrase/` (before and after, desktop and mob
 - Gate 16/16.
 - Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 98 / 100 / 100 / 100.
 - Zero console or page errors.
+
+---
+
+## Client feedback pass: investment-firm direction (v8)
+
+Status: built, verified on a production build, committed, and deployed after the gates passed.
+
+Evidence: `design-review/client-feedback-capitalam/` (desktop and mobile hero, header, footer, Dr. K card and dialog, and full-page and per-section captures).
+
+### Hero (client sample)
+- Centred composition on a deep navy gradient: the silver mark and MAIHAN CAPITAL wordmark (the existing logo component, geometry untouched), a hairline with a centre glow, the tagline "Disciplined investing for long-term growth", and an outlined "Our approach →" button.
+- A silver wave sweeps the foot of the hero, drifting very slowly. Motion stops under reduced motion.
+- The hero photograph is removed; the sample has none.
+
+### Navigation
+- About, Strategies, Team, Contact, and an outlined "Investor access" button (desktop). Investor access links to the contact section, since no investor portal exists yet.
+
+### Structure (mirrors the reference's section order, with original wording)
+- Intro (About), Strategies (services), Approach, Leadership, Contact.
+- Services: Outsourced Investment Office, Curated Fund Access, Private and Public Markets, Wealth Management, Sharia-Compliant Solutions, Capital Introduction. Service descriptions are original wording; each is a description of an offering, with no track-record, AUM, licence or regulatory claim.
+- Approach steps renamed Curate, Assess and Select.
+
+### Removed
+- All gemstone and metals content: the Gems and Metals sections, their photographs, the News section (which carried gemstone and metals articles), the office photographs, the jewellery photographs, and unused approach stock photos. Team bios no longer mention gemstones or precious metals.
+- The Bangkok office address still reads "Jewelry Trade Center", which is the building's name in the address, not imagery. Flagged for the client to confirm.
+
+### Palette
+- Navy, silver and ivory replace the obsidian and brass accents. Brass is no longer used.
+
+### Dr. Kongkiat Opaswongkarn
+- No photograph. The monogram remains.
+- Finding: the LDS Investments page does contain a portrait (`dr_edited…png`, hosted on that site). Its reuse rights are unconfirmed, and using it would imply an endorsement. Written permission is needed before it can be used.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36 (axe 0 across nine states); gate 16/16.
+- Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 97 / 100 / 100 / 100.
+- Zero console or page errors.
+
+### Logo
+- Unchanged. Straight arrow and geometry as in v5.

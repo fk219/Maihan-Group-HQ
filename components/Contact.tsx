@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { site } from '@/content/site';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
@@ -51,16 +50,6 @@ export default function Contact() {
             {offices.map((office) => (
               <Reveal key={office.city}>
                 <article className="border-t border-ivory/14 pt-8">
-                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-obsidian-raised">
-                    <Image
-                      src={office.image.src}
-                      alt={office.image.alt}
-                      fill
-                      quality={78}
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="image-hover object-cover"
-                    />
-                  </div>
                   <p className="eyebrow mt-6 text-[10px] text-slate">
                     {office.city} · {office.label}
                   </p>

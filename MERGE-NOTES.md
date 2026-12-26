@@ -460,3 +460,22 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 2. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
 3. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
 4. Legal pages (counsel review) and copy approval.
+
+---
+
+## 19. Hero image and gradient pass deployed — 26 December 2026
+
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`), verified before deploy. Project `fkodelabs/maihan-capital`.
+- **Deployment:** `dpl_FtmFEZkNCXw9sgYhoCmB3BbLdGaP`, production, READY, manual CLI deploy.
+- **Source commit:** `1e79baf`, pushed to `origin/main`. Previous: `80d0540`.
+- **Changes:** hero photograph replaced by an original generated abstract (capital-markets curve, brass light, architectural lines, grain). No third-party photograph, no person. Multi-stop navy, obsidian and brass gradients on the hero and section surfaces. The old Dubai photograph is removed from the working tree (still in git history). Logo geometry and copy unchanged. Detail in `DESIGN-CHANGELOG.md` (v6).
+- **Verification:** typecheck and build clean; design suite 36/36 (axe 0 across nine states); gate 16/16; Lighthouse desktop 100/100/100/100; mobile 97 then 100 (run-to-run variance); live console and page errors zero.
+- **Screenshots:** `design-review/hero-gradient/` (before and after, desktop and mobile); `design-review/live-hero-gradient/` (live).
+
+### Still open
+1. The hero image is an original abstract, not a photograph. If you want a photographic finance image, it needs a licensed source with a clear usage licence.
+2. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production. Until then the form falls back to the prefilled `mailto:info@maihan-group.com`.
+3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+4. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
+5. Legal pages (counsel review) and copy approval.

@@ -405,3 +405,22 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 3. **Dr. K profile:** name, title, email, bio and portrait, then remove `pending: true` in `content/team.ts`.
 4. **Legal pages:** the Privacy Notice and Terms of Use need counsel review. The footer links to the group's existing `maihan-group.com` policies until then.
 5. **Copy approval:** the wording taken from the source (audiences, Approach steps, division descriptions) needs sign-off.
+
+---
+
+## 16. Logo, hero and Dr. K pass deployed — 26 December 2026
+
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`), verified with `vercel whoami` and the Vercel API before deploy. Project `fkodelabs/maihan-capital`.
+- **Deployment:** `dpl_7FJ3KskgEuYDe2YmPjFuimoYYza3`, production, READY, manual CLI deploy (project is not Git-connected).
+- **Source commit:** `4919d1a` (pushed to `origin/main`; remote hash confirmed). Previous: `da5f8b3`.
+- **Changes:** inline SVG logo from the brand source (header, footer, hero mark, 404); favicon from the new mark (`app/icon.svg`, `app/apple-icon.png`); hero with the mark and a signature row; Dr. Kongkiat Opaswongkarn leadership profile from LDS Investments and Wikitia, with a note that it does not describe a Maihan role. Full detail in `DESIGN-CHANGELOG.md` (v3).
+- **Verification:** typecheck and build clean; design suite 36/36; gate 16/16 (Dr. K dialog axe 0 violations desktop and mobile; JSON-LD, favicon, sitemap, robots and assets 200); Lighthouse desktop 100/100/100/100, mobile 98/100/100/100; live console and page errors zero.
+- **Live screenshots:** `design-review/live-logo-drk/`. Before-hero: `design-review/live-deployed/`.
+
+### Still open
+1. Open Graph share image (`og-image-capital.jpg`) still shows the previous artwork; regenerate from the new logo.
+2. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production. Until then the form falls back to the prefilled `mailto:info@maihan-group.com`.
+3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+4. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
+5. Legal pages (counsel review) and copy approval.

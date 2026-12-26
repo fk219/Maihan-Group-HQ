@@ -174,7 +174,8 @@ Pexels images are used under the Pexels License (free for commercial use, no att
 - **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`, account id `ZZk0EpgU1C9pN48WdZa5fbuj`)
 - **Team / scope:** FKodeLabs (`fkodelabs`, `team_qayi5diuutOrrd1ulwhQ1B3o`, Pro)
 - **Project:** `fkodelabs/maihan-capital` (`prj_3A72YKaBqC7cvYGdRYPVmgwMOFbi`, Next.js, Node 26.x)
-- **Latest production deployment (26 Dec 2026):** `dpl_Hm5ghtf7Yo9iLmCuHv3KTKSX8xMj` — premium redesign and improvement pass, source commit `6047f15`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §15.
+- **Latest production deployment (26 Dec 2026):** `dpl_7FJ3KskgEuYDe2YmPjFuimoYYza3` — logo, hero and Dr. K pass, source commit `4919d1a`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §16.
+- **Previous production deployment (26 Dec 2026):** `dpl_Hm5ghtf7Yo9iLmCuHv3KTKSX8xMj` — premium redesign and improvement pass, source commit `6047f15`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §15.
 - **Production deployments (24 Dec 2026):**
   - `dpl_J1yzoU81JD4UT35jXin2pjJBSsLp` — current production, built after setting `NEXT_PUBLIC_SITE_URL`; alias `https://maihan-capital.vercel.app`
   - `dpl_7zixRkWfHNxAURLJg9NC5gX8kQSr` — first production deployment that created and aliased the project

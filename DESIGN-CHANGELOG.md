@@ -78,3 +78,46 @@ Screenshots: `design-review/improvement/` (desktop and mobile, all sections, dia
 ### Still open
 - Furqan's approval before commit, push or deploy.
 - The three base Approach photos remain unused in `public/`.
+
+---
+
+## Logo, hero and Dr. K pass (v3)
+
+Status: built and verified on a production build, committed, and deployed to production after the gates passed.
+
+Screenshots: `design-review/logo-drk/` (hero, header logo, Dr. K card and dialog, footer; desktop and mobile). Before-hero captures: `design-review/live-deployed/` (the previous live state).
+
+### Logo
+- Rebuilt from the brand source (`design-review/maihan-logo-source.jpg`) as an inline SVG component, `components/Logo.tsx`, using the source's own coordinates. Silver metallic mark and wordmark on dark surfaces, solid obsidian on light. The background is transparent.
+- Layouts: horizontal (header, 404), stacked (footer), mark only (hero).
+- The wordmark is set in the site serif, which only works inline. A standalone SVG at `public/images/logo-capital.svg` is used for structured data.
+- Favicon: `app/icon.svg` (mark on obsidian). The old `app/icon.png` was removed. `app/apple-icon.png` was rendered from the new SVG.
+- Not done: the Open Graph share image (`public/images/og-image-capital.jpg`) still carries the previous artwork. It needs regenerating from the new logo.
+
+### Hero
+- Same headline, subtext and eyebrow copy. Headline set in the new type scale.
+- The silver mark sits beside the headline on large screens, and is hidden on smaller screens.
+- A hairline signature row at the foot shows "Dubai · Bangkok" and the scroll cue.
+- Motion unchanged: CSS entrance, parallax and copy drift, all disabled under reduced motion.
+
+### Dr. Kongkiat Opaswongkarn (Leadership)
+- Biography limited to facts from the two public sources listed on the card: LDS Investments and Wikitia. Roles are stated as those sources state them.
+- The card and dialog show the note "Biography from public sources. It does not describe a role at Maihan Capital." This avoids implying a Maihan role inside the leadership grid.
+- No photograph and no quote. Monogram "KO". No email address published.
+- Dialog lists both sources as discreet external links.
+
+### Verification
+- `npm run typecheck`: clean. `npm run build`: clean.
+- No lint script exists in this project, so lint was not run.
+- Design suite: 36/36. The image-count floor moved from 16 to 14 because the two logos are now SVG, not `<img>`. Every remaining image loads.
+- Gate checks: 16/16. Dr. K dialog axe 0 violations (desktop and mobile). JSON-LD logo and favicon resolve. Sitemap, robots, the logo, the icon and the OG image return 200.
+- Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 98 / 100 / 100 / 100.
+
+### Copy
+- Copy outside the Dr. K entry and the sourced Sources label is unchanged.
+- Reference structure from capitalam.com was used for tone and layout only. No copy, facts or claims were taken from it.
+
+### Still open
+- Regenerate the Open Graph share image from the new logo.
+- Resend (`RESEND_API_KEY`, `CONTACT_FROM_EMAIL`), custom domain, legal copy review, and copy approval.
+- Confirm Dr. K's public title and whether he should appear in the Leadership grid at all, given the affiliation note.

@@ -88,10 +88,10 @@ export const site = {
   ] satisfies NavItem[],
 
   logo: {
-    src: '/images/logo-capital.webp',
-    alt: 'Maihan Capital',
-    width: 1215,
-    height: 516,
+    src: '/images/logo-capital.svg',
+    alt: 'Maihan Capital logo',
+    width: 655,
+    height: 255,
   },
 
   hero: {
@@ -252,6 +252,7 @@ export const site = {
     pendingLabel: 'Profile to follow',
     pendingNote: 'Full biography, portrait and contact details will be published here.',
     pendingCta: 'Contact the group',
+    sourcesLabel: 'Sources',
   },
 
   news: {

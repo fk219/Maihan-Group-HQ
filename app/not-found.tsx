@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -15,15 +15,8 @@ export default function NotFound() {
       className="relative flex min-h-svh flex-col bg-obsidian text-ivory"
     >
       <div className="container-x relative flex flex-1 flex-col py-10">
-        <Link href="/" aria-label={site.logo.alt} className="inline-flex w-fit">
-          <Image
-            src={site.logo.src}
-            alt={site.logo.alt}
-            width={site.logo.width}
-            height={site.logo.height}
-            priority
-            className="h-10 w-auto"
-          />
+        <Link href="/" className="inline-flex w-fit">
+          <Logo id="logo-404" layout="horizontal" className="h-10 w-auto" />
         </Link>
 
         <div className="flex flex-1 flex-col justify-center py-24">

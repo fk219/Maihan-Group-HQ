@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 
 export default function Footer() {
@@ -10,13 +10,7 @@ export default function Footer() {
       <div className="container-x py-20 md:py-28">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Image
-              src={site.logo.src}
-              alt={site.logo.alt}
-              width={site.logo.width}
-              height={site.logo.height}
-              className="h-10 w-auto"
-            />
+            <Logo id="logo-footer" layout="stacked" className="h-auto w-44" />
             <p className="t-small mt-8 max-w-xs text-slate">{footer.blurb}</p>
             <a
               href={site.companies[0].url}

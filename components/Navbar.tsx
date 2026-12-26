@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
+import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 import { useActiveSection } from '@/lib/use-active-section';
 
@@ -124,13 +124,10 @@ export default function Navbar() {
             onClick={() => closeMenu()}
             className="relative flex shrink-0 items-center"
           >
-            <Image
-              src={site.logo.src}
-              alt={site.logo.alt}
-              width={site.logo.width}
-              height={site.logo.height}
-              priority
-              className="h-10 w-auto md:h-11"
+            <Logo
+              id="logo-header"
+              layout="horizontal"
+              className="h-12 w-auto md:h-14"
             />
           </a>
 

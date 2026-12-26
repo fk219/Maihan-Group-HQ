@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 835 655 255" role="img" aria-label="Maihan Capital logo">
+  <defs>
+    <linearGradient id="logo-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f8f9"/>
+      <stop offset="0.48" stop-color="#aab2bb"/>
+      <stop offset="0.56" stop-color="#eceef1"/>
+      <stop offset="1" stop-color="#8a939d"/>
+    </linearGradient>
+  </defs>
+  <path d="M361.5 1008V862L445 972L526 898V1008" fill="none" stroke="url(#logo-silver)" stroke-width="13"/>
+  <path d="M526 898L550 856" fill="none" stroke="url(#logo-silver)" stroke-width="9"/>
+  <path d="M557 844L536 857L556 869Z" fill="url(#logo-silver)"/>
+  <text x="446.5" y="1078" text-anchor="middle" fill="url(#logo-silver)" font-family="Cormorant Garamond, Georgia, serif" font-size="58" textLength="631" lengthAdjust="spacing">MAIHAN CAPITAL</text>
+</svg>

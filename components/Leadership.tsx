@@ -131,20 +131,27 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                       <>
                         <p className="eyebrow mt-4 text-[10px] text-slate">{member.title}</p>
                         <p className="t-small mt-5 text-mist">{member.summary}</p>
+                        {member.affiliationNote ? (
+                          <p className="t-small mt-3 text-slate">{member.affiliationNote}</p>
+                        ) : null}
                         <div className="mt-auto pt-10">
                           <div className="rule-dark mb-5" aria-hidden="true" />
                           <div className="flex flex-wrap items-center justify-between gap-3">
-                            {member.emailIsPlaceholder ? (
-                              <span className="t-small inline-flex min-h-11 items-center text-slate">
-                                {member.email}
-                              </span>
+                            {member.email ? (
+                              member.emailIsPlaceholder ? (
+                                <span className="t-small inline-flex min-h-11 items-center text-slate">
+                                  {member.email}
+                                </span>
+                              ) : (
+                                <a
+                                  href={`mailto:${member.email}`}
+                                  className="t-small inline-flex min-h-11 items-center break-all text-slate transition-colors duration-500 hover:text-ivory"
+                                >
+                                  {member.email}
+                                </a>
+                              )
                             ) : (
-                              <a
-                                href={`mailto:${member.email}`}
-                                className="t-small inline-flex min-h-11 items-center break-all text-slate transition-colors duration-500 hover:text-ivory"
-                              >
-                                {member.email}
-                              </a>
+                              <span aria-hidden="true" />
                             )}
 
                             <button
@@ -208,7 +215,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
               </div>
             ) : null}
 
-            <div className="leader-dialog-panel relative">
+            <div className={`leader-dialog-panel relative ${active.photo ? '' : 'md:max-w-3xl md:mx-auto'}`}>
               {active.photo ? (
                 <div className="relative aspect-[4/3] overflow-hidden bg-obsidian-raised md:hidden">
                   <Image
@@ -230,18 +237,18 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                   {active.name}
                 </h2>
                 <p className="eyebrow mt-5 text-[10px] text-slate">{active.title}</p>
-                {!active.emailIsPlaceholder ? (
+                {active.email && !active.emailIsPlaceholder ? (
                   <a
                     href={`mailto:${active.email}`}
                     className="t-small mt-4 inline-flex min-h-11 items-center break-all text-slate transition-colors duration-500 hover:text-ivory"
                   >
                     {active.email}
                   </a>
-                ) : (
+                ) : active.email ? (
                   <span className="t-small mt-4 inline-flex min-h-11 items-center text-slate">
                     {active.email}
                   </span>
-                )}
+                ) : null}
 
                 <div className="rule-dark mt-8" aria-hidden="true" />
 
@@ -250,6 +257,29 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                     <p key={index}>{paragraph}</p>
                   ))}
                 </div>
+
+                {active.sources ? (
+                  <div className="t-small mt-10 text-slate">
+                    <p className="eyebrow text-[10px]">{site.leadership.sourcesLabel}</p>
+                    <ul className="mt-3 space-y-1">
+                      {active.sources.map((source) => (
+                        <li key={source.href}>
+                          <a
+                            href={source.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center gap-2 underline decoration-ivory/25 underline-offset-4 transition-colors duration-500 hover:text-ivory hover:decoration-brass"
+                          >
+                            {source.label}
+                            <span aria-hidden="true">↗</span>
+                            <span className="sr-only"> ({site.a11y.opensInNewTab})</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {active.affiliationNote ? <p className="mt-4">{active.affiliationNote}</p> : null}
+                  </div>
+                ) : null}
 
                 {active.quote ? (
                   <blockquote className="t-h3 mt-10 max-w-xl text-ivory/90">

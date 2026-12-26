@@ -3,8 +3,8 @@
  * Full bios and photos are taken from the existing Maihan codebase
  * (Clients/Maihan-Group/components/home/9_Leadership.tsx and public/images).
  *
- * Dr. K is not yet in the Maihan codebase, so those fields stay as
- * [PLACEHOLDER] values until the client confirms them.
+ * Dr. Kongkiat Opaswongkarn's biography is summarised from the public
+ * sources listed on his entry. It contains no claim of a Maihan role.
  */
 
 export type TeamMember = {
@@ -15,13 +15,18 @@ export type TeamMember = {
   /** True while the public card should show a graceful "Profile to follow" state. */
   pending?: boolean;
   title: string;
-  email: string;
+  /** Omit when no contact address is published for the person. */
+  email?: string;
   /** True when the email is still a [PLACEHOLDER] and must not be linked. */
   emailIsPlaceholder?: boolean;
   /** Short line shown on the card. */
   summary: string;
   /** Full bio, one entry per paragraph, shown in the Read more dialog. */
   bio: string[];
+  /** Public sources the biography was taken from. */
+  sources?: { label: string; href: string }[];
+  /** Shown on the card and in the dialog when the biography is from outside the group. */
+  affiliationNote?: string;
   quote?: string;
   /** Path under /public, or null when no photo is available yet. */
   photo: string | null;
@@ -91,16 +96,25 @@ export const team: TeamMember[] = [
   },
   {
     id: 'dr-k',
-    name: 'Dr. [FULL NAME]',
-    displayName: 'Dr. K',
-    pending: true,
-    title: '[TITLE]',
-    email: '[EMAIL]',
-    emailIsPlaceholder: true,
-    summary: '[SHORT BIO]',
-    bio: ['[BIO]'],
+    name: 'Dr. Kongkiat Opaswongkarn',
+    title: 'Founder & CEO, Asia Plus Group Holdings',
+    summary:
+      'Founder and CEO of Asia Plus Group Holdings, one of the largest investment firms in Thailand.',
+    affiliationNote:
+      'Biography from public sources. It does not describe a role at Maihan Capital.',
+    bio: [
+      'Dr. Kongkiat Opaswongkarn is the founder and CEO of Asia Plus Group Holdings Public Company Limited, one of the largest investment firms in Thailand. He has pioneered over 20 large-scale M&A transactions and advised more than 100 entrepreneurs on raising funds through IPOs and private equity.',
+      'He started his career at Kasikorn Bank in 1984. In 1989 he helped Baring Securities establish Baring Research (Thailand), serving as its first Managing Director until 1992, before founding Asset Plus. In 2003 he engineered the merger of Asset Plus and ABN AMRO Asia into Asia Plus Securities.',
+      'He has served as Chairman of the Federation of Thai Capital Market Organizations, Chairman of the Securities Analysts Association, and CEO of the Export-Import Bank of Thailand.',
+      'Recognition includes the World Economic Forum Global Leader of Tomorrow award (1995), the Euromoney Top 50 Financial Leaders ranking (1996), and Best CEO in the Listed Company category from the Stock Exchange of Thailand (2014).',
+      'He holds a Bachelor of Engineering with First Class Honours from Chulalongkorn University and studied at the Wharton School of the University of Pennsylvania, where he earned an MBA with Distinction, followed by an MS and a PhD.',
+    ],
+    sources: [
+      { label: 'LDS Investments profile', href: 'https://www.ldsinvestments.com/kongkiatopaswongkarn' },
+      { label: 'Wikitia biography', href: 'https://wikitia.com/wiki/Kongkiat_Opaswongkarn' },
+    ],
     photo: null,
-    photoAlt: 'Portrait of Dr. K to be confirmed',
-    initials: 'DK',
+    photoAlt: 'Monogram KO for Dr. Kongkiat Opaswongkarn. No portrait is published.',
+    initials: 'KO',
   },
 ];

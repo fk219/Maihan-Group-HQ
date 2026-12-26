@@ -442,3 +442,21 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 2. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
 3. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
 4. Legal pages (counsel review) and copy approval.
+
+---
+
+## 18. Logo arrow fix and hero refinement deployed — 26 December 2026
+
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`), verified before deploy. Project `fkodelabs/maihan-capital`.
+- **Deployment:** `dpl_F9XM5u7qr7gFQFgL5MdVdVET1eQV`, production, READY, manual CLI deploy.
+- **Source commit:** `4ad1d9d`, pushed to `origin/main`. Previous: `8f9b237`.
+- **Changes:** mark geometry measured from the brand source at full resolution (mitred left arm, straight right diagonal, source arrowhead wedge, separate right stem); applied to header, footer, favicon, Apple icon, OG image and structured data. Hero: restrained cinematic grade and a brass hairline before the eyebrow. Detail in `DESIGN-CHANGELOG.md` (v5).
+- **Verification:** typecheck and build clean; design suite 36/36 (axe 0 across nine states); gate 16/16; Lighthouse desktop 100/100/100/100, mobile 98/100/100/100; live console and page errors zero.
+- **Screenshots:** comparison `design-review/logo-arrow-fix/` (source vs new, header close-up); hero and logo before/after `design-review/logo-arrow-hero/` (before, after, live).
+
+### Still open
+1. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production. Until then the form falls back to the prefilled `mailto:info@maihan-group.com`.
+2. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+3. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
+4. Legal pages (counsel review) and copy approval.

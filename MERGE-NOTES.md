@@ -479,3 +479,22 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
 4. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
 5. Legal pages (counsel review) and copy approval.
+
+---
+
+## 20. Hero phrase and luxury UI pass deployed — 26 December 2026
+
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`), verified before deploy. Project `fkodelabs/maihan-capital`.
+- **Deployment:** `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`, production, READY, manual CLI deploy.
+- **Source commit:** `a2ff520`, pushed to `origin/main`. Previous: `edca5e6`.
+- **Changes:** hero headline changed from "A house built / for the long view." to "Capital, composed / for generations." (the old line read as construction). OG image regenerated with the new line. Luxury UI: scrolled header uses a navy-to-obsidian gradient; footer brass hairline; ivory gradient contact button with a warmer hover; section gradients on dark and light surfaces. Logo geometry, routes, contact fallback and Dr. K entry unchanged. Detail in `DESIGN-CHANGELOG.md` (v7).
+- **Verification:** typecheck and build clean; design suite 36/36 (axe 0 across nine states); gate 16/16; Lighthouse desktop 100/100/100/100; mobile 98/100/100/100; live console and page errors zero. Live: HTTP 200, new phrase present, old phrase absent, title, logo, OG image and Dr. K entry served.
+- **Screenshots:** `design-review/luxury-hero-phrase/` (before and after); `design-review/live-luxury-hero-phrase/` (live).
+
+### Still open
+1. The hero artwork is an original abstract, not a photograph. A photographic finance image would need a licensed source.
+2. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production. Until then the form falls back to the prefilled `mailto:info@maihan-group.com`.
+3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+4. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
+5. Legal pages (counsel review) and copy approval.

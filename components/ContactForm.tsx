@@ -14,10 +14,10 @@ import { sendContactMessage } from '@/lib/actions/contact';
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 const contactFields: ContactField[] = ['name', 'phone', 'email', 'message'];
-const labelClass = 'block text-[11px] font-medium uppercase tracking-[0.2em] text-gold-deep';
+const labelClass = 'eyebrow block text-[10px] text-slate';
 const fieldClass =
-  'field-input w-full border-0 border-b border-navy/25 bg-transparent px-0 py-3 text-[15px] text-navy transition-colors placeholder:text-[#5f6875] aria-[invalid=true]:border-alert';
-const errorClass = 'mt-2 text-[13px] leading-snug text-alert';
+  'field-input w-full border-0 border-b border-ivory/25 bg-transparent px-0 py-3.5 text-[15px] text-ivory transition-colors duration-500 placeholder:text-slate aria-[invalid=true]:border-alert hover:border-ivory/50';
+const errorClass = 'mt-3 text-[13px] leading-snug text-alert';
 
 export default function ContactForm() {
   const { contact } = site;
@@ -117,46 +117,30 @@ export default function ContactForm() {
 
   return (
     <>
-      <h3 className="font-serif text-[2rem] leading-tight text-navy sm:text-[2.3rem]">
-        {contact.formHeading}
-      </h3>
-      <p className="mt-2 text-[13px] text-ink-soft">{contact.requiredHint}</p>
+      <h3 className="t-h3">{contact.formHeading}</h3>
+      <p className="t-small mt-3 text-slate">{contact.requiredHint}</p>
 
       {status === 'success' ? (
-        <div role="status" className="mt-8 border-t border-gold-dark/40 pt-8">
-          <span
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-dark/50 bg-gold/10 text-gold-dark"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-              <path
-                d="M5 12.5l4.2 4.2L19 6.8"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+        <div role="status" className="mt-14 border-t border-ivory/14 pt-12">
           <h4
             ref={successRef}
             tabIndex={-1}
-            className="mt-5 font-serif text-[1.8rem] leading-tight text-navy outline-none sm:text-[2rem]"
+            className="t-h3 outline-none"
           >
             {contact.successTitle}
           </h4>
-          <p className="mt-3 max-w-md text-[15px] leading-[1.85] text-ink-soft">
+          <p className="t-body mt-5 max-w-md text-mist">
             {feedback || contact.successBody}
           </p>
           <button
             type="button"
             onClick={startAnother}
-            className="group mt-7 inline-flex min-h-12 items-center gap-3 border border-navy/70 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.24em] text-navy transition-colors duration-300 hover:bg-navy hover:text-ivory"
+            className="group mt-10 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 pb-1 text-sm text-ivory transition-colors duration-500 hover:border-brass hover:text-brass"
           >
             {contact.sendAnother}
             <span
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-0.5"
+              className="transition-transform duration-500 group-hover:translate-x-0.5"
             >
               →
             </span>
@@ -169,7 +153,7 @@ export default function ContactForm() {
           onChange={clearOldStatus}
           aria-busy={status === 'sending'}
           noValidate
-          className="relative mt-8"
+          className="relative mt-14"
         >
           {/* Honeypot: hidden from people, visible to bots. */}
           <div
@@ -186,7 +170,7 @@ export default function ContactForm() {
             />
           </div>
 
-          <div className="grid gap-7 sm:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="name" className={labelClass}>
                 {contact.labels.name}
@@ -284,38 +268,30 @@ export default function ContactForm() {
             </div>
           </div>
 
-          <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-14 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="inline-flex min-h-12 w-fit items-center justify-center gap-3 border border-navy bg-navy px-7 py-4 text-[11px] font-medium uppercase tracking-[0.26em] text-ivory transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-12 w-fit items-center justify-center gap-3 bg-ivory px-9 py-4 text-[11px] font-medium uppercase tracking-[0.26em] text-obsidian transition-colors duration-500 hover:bg-ivory/85 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {status === 'sending' ? (
-                <span
-                  className="h-3.5 w-3.5 animate-spin rounded-full border border-current border-t-transparent"
-                  aria-hidden="true"
-                />
-              ) : null}
               {status === 'sending' ? contact.sending : contact.submit}
             </button>
-            <p className="max-w-xs text-[12px] leading-relaxed text-ink-soft">
-              {contact.privacyNote}
-            </p>
+            <p className="t-small max-w-xs text-slate">{contact.privacyNote}</p>
           </div>
 
           {/* Live feedback for the delivery-error state, with a pre-filled email fallback. */}
-          <div aria-live="polite" className="mt-6">
+          <div aria-live="polite" className="mt-8">
             {status === 'error' ? (
-              <div role="alert" className="border border-alert/35 bg-alert/5 px-4 py-3.5">
-                <p className="text-sm leading-relaxed text-alert">{feedback}</p>
+              <div role="alert" className="border-l border-alert pl-5">
+                <p className="t-small text-alert">{feedback}</p>
                 <a
                   href={fallbackMailto}
-                  className="group mt-1 inline-flex min-h-11 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-gold-deep underline decoration-gold-dark/40 underline-offset-4 transition-colors hover:text-navy"
+                  className="group eyebrow mt-3 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory underline decoration-ivory/40 underline-offset-8 transition-colors duration-500 hover:text-brass hover:decoration-brass"
                 >
                   {contact.errorEmailCta}
                   <span
                     aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="transition-transform duration-500 group-hover:translate-x-0.5"
                   >
                     →
                   </span>

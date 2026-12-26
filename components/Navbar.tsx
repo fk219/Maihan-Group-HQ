@@ -114,10 +114,8 @@ export default function Navbar() {
   return (
     <div ref={wrapperRef}>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          solid
-            ? 'border-b border-gold/20 bg-navy/95 backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent'
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-700 ease-quiet ${
+          solid ? 'border-b border-ivory/10 bg-obsidian/95' : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6">
@@ -138,7 +136,7 @@ export default function Navbar() {
 
           <nav
             aria-label={site.a11y.primaryNav}
-            className="hidden items-center gap-6 lg:flex xl:gap-8"
+            className="hidden items-center gap-7 lg:flex xl:gap-9"
           >
             {site.nav.map((item) => {
               const current = activeSection === item.href.slice(1);
@@ -147,8 +145,8 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={current ? 'location' : undefined}
-                  className={`nav-link text-[12px] font-medium uppercase tracking-[0.2em] transition-colors hover:text-gold ${
-                    current ? 'is-active text-gold' : 'text-ivory/85'
+                  className={`nav-link eyebrow text-[11px] transition-colors duration-500 hover:text-ivory ${
+                    current ? 'is-active text-ivory' : 'text-ivory/70'
                   }`}
                 >
                   {item.label}
@@ -160,7 +158,7 @@ export default function Navbar() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center border border-gold/35 text-ivory transition-colors hover:border-gold hover:text-gold lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-ivory transition-opacity duration-500 hover:opacity-70 lg:hidden"
             aria-expanded={open}
             aria-controls={open ? 'mobile-menu' : undefined}
             aria-busy={isPending || undefined}
@@ -170,15 +168,15 @@ export default function Navbar() {
             onFocus={() => void loadMobileMenu()}
             onClick={toggleMenu}
           >
-            <span className="relative block h-3 w-5" aria-hidden="true">
+            <span className="relative block h-2.5 w-6" aria-hidden="true">
               <span
-                className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-300 ${
-                  open ? 'translate-y-[5.5px] rotate-45' : ''
+                className={`absolute left-0 top-0 h-px w-6 bg-current transition-transform duration-500 ease-quiet ${
+                  open ? 'translate-y-[4.5px] rotate-45' : ''
                 }`}
               />
               <span
-                className={`absolute bottom-0 left-0 h-px w-5 bg-current transition-transform duration-300 ${
-                  open ? '-translate-y-[5.5px] -rotate-45' : ''
+                className={`absolute bottom-0 left-0 h-px w-6 bg-current transition-transform duration-500 ease-quiet ${
+                  open ? '-translate-y-[4.5px] -rotate-45' : ''
                 }`}
               />
             </span>

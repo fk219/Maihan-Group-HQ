@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/content/site';
-import GemMark from '@/components/GemMark';
 
 export const metadata: Metadata = {
   title: site.notFound.title,
@@ -13,9 +12,9 @@ export default function NotFound() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="velvet-onyx relative flex min-h-svh flex-col overflow-hidden text-ivory"
+      className="relative flex min-h-svh flex-col bg-obsidian text-ivory"
     >
-      <div className="container-x relative flex flex-1 flex-col py-8">
+      <div className="container-x relative flex flex-1 flex-col py-10">
         <Link href="/" aria-label={site.logo.alt} className="inline-flex w-fit">
           <Image
             src={site.logo.src}
@@ -27,30 +26,25 @@ export default function NotFound() {
           />
         </Link>
 
-        <div className="flex flex-1 flex-col justify-center py-20">
-          <GemMark className="h-12 w-9 text-gold/70" />
-          <p className="eyebrow mt-8 text-gold">404</p>
-          <h1 className="mt-4 max-w-2xl font-serif text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-[0.98] tracking-[-0.015em] text-ivory">
-            {site.notFound.heading}
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-ivory/70">
-            {site.notFound.text}
-          </p>
+        <div className="flex flex-1 flex-col justify-center py-24">
+          <p className="eyebrow text-brass">404</p>
+          <h1 className="t-display mt-8 max-w-[14ch]">{site.notFound.heading}</h1>
+          <p className="t-lead mt-10 max-w-md text-mist">{site.notFound.text}</p>
           <Link
             href="/"
-            className="group mt-10 inline-flex w-fit items-center gap-3 border border-gold/60 px-6 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-gold transition-colors duration-300 hover:bg-gold hover:text-navy"
+            className="group mt-14 inline-flex w-fit items-center gap-3 border-b border-ivory/40 pb-1 text-sm text-ivory transition-colors duration-500 hover:border-brass hover:text-brass"
           >
             {site.notFound.action}
             <span
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-0.5"
+              className="transition-transform duration-500 group-hover:translate-x-0.5"
             >
               →
             </span>
           </Link>
         </div>
 
-        <p className="text-[11px] uppercase tracking-[0.2em] text-slate">{site.citiesLine}</p>
+        <p className="eyebrow text-[10px] text-slate">{site.citiesLine}</p>
       </div>
     </main>
   );

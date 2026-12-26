@@ -6,28 +6,28 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-gold/20 bg-navy-deep">
-      <div className="container-x py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+    <footer className="bg-obsidian-deep">
+      <div className="container-x py-20 md:py-28">
+        <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Image
               src={site.logo.src}
               alt={site.logo.alt}
               width={site.logo.width}
               height={site.logo.height}
-              className="h-11 w-auto"
+              className="h-10 w-auto"
             />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate">{footer.blurb}</p>
+            <p className="t-small mt-8 max-w-xs text-slate">{footer.blurb}</p>
             <a
               href={site.companies[0].url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 inline-flex min-h-11 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-colors hover:text-gold-light"
+              className="eyebrow group mt-8 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory transition-colors duration-500 hover:text-brass"
             >
               {footer.groupLinkLabel}
               <span
                 aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-0.5"
+                className="transition-transform duration-500 group-hover:translate-x-0.5"
               >
                 ↗
               </span>
@@ -35,15 +35,15 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
+          <div className="grid gap-12 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
             {/* Offices */}
             <div>
-              <h2 className="eyebrow text-[10px] text-gold">{footer.officesHeading}</h2>
-              <div className="mt-5 space-y-6">
+              <h2 className="eyebrow text-[10px] text-slate">{footer.officesHeading}</h2>
+              <div className="mt-6 space-y-8">
                 {site.offices.map((office) => (
                   <div key={office.city}>
-                    <p className="text-sm font-medium text-ivory">{office.city}</p>
-                    <address className="mt-1.5 text-[13.5px] not-italic leading-relaxed text-slate">
+                    <p className="t-small font-medium text-ivory">{office.city}</p>
+                    <address className="t-small mt-2 not-italic text-slate">
                       {office.addressLines.map((line) => (
                         <span key={line} className="block">
                           {line}
@@ -57,21 +57,21 @@ export default function Footer() {
 
             {/* Contact */}
             <div>
-              <h2 className="eyebrow text-[10px] text-gold">{footer.contactHeading}</h2>
-              <ul className="mt-5 space-y-3 text-[13.5px] text-slate">
+              <h2 className="eyebrow text-[10px] text-slate">{footer.contactHeading}</h2>
+              <ul className="t-small mt-6 space-y-3 text-slate">
                 <li>
                   <a
                     href={`mailto:${site.contactEmail}`}
-                    className="break-all transition-colors hover:text-gold"
+                    className="break-all transition-colors duration-500 hover:text-ivory"
                   >
                     {site.contactEmail}
                   </a>
                 </li>
                 {site.offices.map((office) => (
                   <li key={office.city}>
-                    <a href={office.phoneHref} className="transition-colors hover:text-gold">
+                    <a href={office.phoneHref} className="transition-colors duration-500 hover:text-ivory">
                       {office.phoneDisplay}{' '}
-                      <span className="text-ivory/60">({office.city})</span>
+                      <span className="text-slate">({office.city})</span>
                     </a>
                   </li>
                 ))}
@@ -80,7 +80,7 @@ export default function Footer() {
                     href={site.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-gold"
+                    className="transition-colors duration-500 hover:text-ivory"
                   >
                     {site.linkedinLabel}
                     <span className="sr-only"> ({site.a11y.opensInNewTab})</span>
@@ -91,15 +91,15 @@ export default function Footer() {
 
             {/* Legal */}
             <div>
-              <h2 className="eyebrow text-[10px] text-gold">{footer.legalHeading}</h2>
-              <ul className="mt-5 space-y-3 text-[13.5px] text-slate">
+              <h2 className="eyebrow text-[10px] text-slate">{footer.legalHeading}</h2>
+              <ul className="t-small mt-6 space-y-3 text-slate">
                 {site.legal.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-gold"
+                      className="transition-colors duration-500 hover:text-ivory"
                     >
                       {link.label}
                       <span className="sr-only"> ({site.a11y.opensInNewTab})</span>
@@ -111,15 +111,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="hairline-navy mt-14" aria-hidden="true" />
+        <div className="rule-dark mt-20" aria-hidden="true" />
 
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[12px] text-slate">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="t-small text-slate">
             © {year} {site.name}. {footer.rights}
           </p>
           <a
             href="#top"
-            className="inline-flex min-h-11 w-fit items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-slate transition-colors hover:text-gold"
+            className="eyebrow inline-flex min-h-11 w-fit items-center gap-2 text-[10px] text-slate transition-colors duration-500 hover:text-ivory"
           >
             <span aria-hidden="true">↑</span>
             {site.a11y.backToTop}

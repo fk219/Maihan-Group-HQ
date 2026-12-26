@@ -34,7 +34,7 @@ export default function MobileMenu({ menuRef, onNavigate }: MobileMenuProps) {
       initial={reduceMotion ? false : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-40 flex flex-col bg-navy pt-20 lg:hidden"
+      className="fixed inset-0 z-40 flex flex-col bg-obsidian pt-20 lg:hidden"
     >
       <nav
         aria-label={site.a11y.primaryNav}
@@ -46,12 +46,12 @@ export default function MobileMenu({ menuRef, onNavigate }: MobileMenuProps) {
               <a
                 href={item.href}
                 onClick={() => onNavigate(item.href)}
-                className="group flex items-center justify-between py-4 font-serif text-[2rem] leading-tight text-ivory transition-colors hover:text-gold-light"
+                className="group flex items-center justify-between py-4 font-serif text-[2rem] leading-tight text-ivory transition-colors hover:text-brass"
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className="font-sans text-base text-gold/70 transition-transform duration-300 group-hover:translate-x-1"
+                  className="font-sans text-base text-slate transition-transform duration-300 group-hover:translate-x-1"
                 >
                   →
                 </span>
@@ -62,7 +62,7 @@ export default function MobileMenu({ menuRef, onNavigate }: MobileMenuProps) {
 
         <div className="mt-auto space-y-2 pt-10 text-sm text-slate">
           <p>
-            <a href={`mailto:${site.contactEmail}`} className="transition-colors hover:text-gold">
+            <a href={`mailto:${site.contactEmail}`} className="transition-colors hover:text-brass">
               {site.contactEmail}
             </a>
           </p>

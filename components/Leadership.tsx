@@ -6,7 +6,6 @@ import { site } from '@/content/site';
 import type { TeamMember } from '@/content/team';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
-import GemMark from '@/components/GemMark';
 
 export default function Leadership({ team }: { team: TeamMember[] }) {
   const [active, setActive] = useState<TeamMember | null>(null);
@@ -49,9 +48,9 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
       id="leadership"
       tabIndex={-1}
       aria-labelledby="leadership-heading"
-      className="obsidian-field relative overflow-hidden py-24 text-ivory md:py-32 lg:py-40"
+      className="section-y bg-obsidian text-ivory"
     >
-      <div className="container-x relative">
+      <div className="container-x">
         <Reveal>
           <SectionHeading
             id="leadership-heading"
@@ -60,12 +59,11 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
             accent={site.leadership.titleAccent}
             intro={site.leadership.intro}
             tone="dark"
-            align="center"
           />
         </Reveal>
 
         {/* Flex-wrap keeps the last row centred at 1, 2 and 3 columns. */}
-        <div className="mt-16 flex flex-wrap justify-center gap-6 lg:mt-20 lg:gap-8">
+        <div className="mt-20 flex flex-wrap justify-center gap-x-8 gap-y-16 lg:mt-32 lg:gap-x-10 lg:gap-y-20">
           {team.map((member) => {
             const displayName = member.pending
               ? (member.displayName ?? member.name)
@@ -74,89 +72,76 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
             return (
               <Reveal
                 key={member.id}
-                className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.3333rem)]"
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.75rem)]"
               >
-                <article className="brass-frame group flex h-full flex-col transition-shadow duration-500">
-                  <div className="leader-plate relative m-2.5 mb-0 aspect-[3/4] overflow-hidden bg-[#0b0d12]">
+                <article className="group flex h-full flex-col">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-obsidian-raised">
                     {member.photo ? (
                       <Image
                         src={member.photo}
                         alt={member.photoAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
+                        className="image-hover object-cover object-top"
                       />
                     ) : (
                       <div
                         role="img"
                         aria-label={member.photoAlt}
-                        className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_100%_at_50%_0%,#141923_0%,#0a0d13_55%,#05070b_100%)]"
+                        className="flex h-full w-full flex-col items-center justify-center"
                       >
-                        <GemMark className="absolute h-[74%] w-auto text-gold/20" />
-                        <span className="relative flex h-24 w-24 items-center justify-center rounded-full border border-gold/45 bg-[#080a10]/85 font-serif text-4xl italic text-gold-light shadow-[0_0_0_8px_rgba(201,168,76,0.05)]">
+                        <span className="flex h-24 w-24 items-center justify-center rounded-full border border-ivory/25 font-serif text-3xl italic text-ivory/85">
                           {member.initials ?? 'DK'}
                         </span>
-                        <span className="eyebrow relative mt-6 text-[10px] text-gold/85">
+                        <span className="eyebrow mt-8 text-[10px] text-slate">
                           {site.leadership.photoPending}
                         </span>
                       </div>
                     )}
-                    <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#05070a]/85 to-transparent"
-                      aria-hidden="true"
-                    />
                   </div>
 
-                  <div className="flex flex-1 flex-col px-6 pb-6 pt-6 sm:px-7">
-                    <span className="brass-bar mb-5 block h-px w-full" aria-hidden="true" />
-
-                    <h3 className="font-serif text-[1.7rem] leading-tight text-ivory">
-                      {displayName}
-                    </h3>
+                  <div className="flex flex-1 flex-col pt-8">
+                    <h3 className="t-h3">{displayName}</h3>
 
                     {member.pending ? (
                       <>
-                        <p className="mt-2 text-[11px] font-medium uppercase leading-relaxed tracking-[0.16em] text-gold">
+                        <p className="eyebrow mt-4 text-[10px] text-slate">
                           {site.leadership.pendingLabel}
                         </p>
-                        <p className="mt-4 max-w-xs text-[14.5px] leading-relaxed text-ivory/70">
+                        <p className="t-small mt-5 max-w-xs text-mist">
                           {site.leadership.pendingNote}
                         </p>
-                        <div className="mt-auto pt-6">
-                          <div className="flex items-center border-t border-gold/20 pt-5">
-                            <a
-                              href="#contact"
-                              className="group/btn inline-flex min-h-11 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-colors hover:text-gold-light"
+                        <div className="mt-auto pt-10">
+                          <div className="rule-dark mb-5" aria-hidden="true" />
+                          <a
+                            href="#contact"
+                            className="group/btn inline-flex min-h-11 items-center gap-2 text-sm text-ivory transition-colors duration-500 hover:text-brass"
+                          >
+                            {site.leadership.pendingCta}
+                            <span
+                              aria-hidden="true"
+                              className="transition-transform duration-500 group-hover/btn:translate-x-0.5"
                             >
-                              {site.leadership.pendingCta}
-                              <span
-                                aria-hidden="true"
-                                className="transition-transform duration-300 group-hover/btn:translate-x-0.5"
-                              >
-                                →
-                              </span>
-                            </a>
-                          </div>
+                              →
+                            </span>
+                          </a>
                         </div>
                       </>
                     ) : (
                       <>
-                        <p className="mt-2 text-[11px] font-medium uppercase leading-relaxed tracking-[0.16em] text-gold">
-                          {member.title}
-                        </p>
-                        <p className="mt-4 text-[14.5px] leading-relaxed text-ivory/70">
-                          {member.summary}
-                        </p>
-                        <div className="mt-auto pt-6">
-                          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gold/20 pt-5">
+                        <p className="eyebrow mt-4 text-[10px] text-slate">{member.title}</p>
+                        <p className="t-small mt-5 text-mist">{member.summary}</p>
+                        <div className="mt-auto pt-10">
+                          <div className="rule-dark mb-5" aria-hidden="true" />
+                          <div className="flex flex-wrap items-center justify-between gap-3">
                             {member.emailIsPlaceholder ? (
-                              <span className="inline-flex min-h-11 items-center text-[12px] tracking-wide text-slate">
+                              <span className="t-small inline-flex min-h-11 items-center text-slate">
                                 {member.email}
                               </span>
                             ) : (
                               <a
                                 href={`mailto:${member.email}`}
-                                className="inline-flex min-h-11 items-center break-all text-[12px] tracking-wide text-slate transition-colors hover:text-gold"
+                                className="t-small inline-flex min-h-11 items-center break-all text-slate transition-colors duration-500 hover:text-ivory"
                               >
                                 {member.email}
                               </a>
@@ -167,12 +152,12 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                               onClick={(event) => openProfile(member, event.currentTarget)}
                               aria-haspopup="dialog"
                               aria-label={`${site.leadership.readMore} — ${member.name}`}
-                              className="group/btn inline-flex min-h-11 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-colors hover:text-gold-light"
+                              className="group/btn inline-flex min-h-11 items-center gap-2 text-sm text-ivory transition-colors duration-500 hover:text-brass"
                             >
                               {site.leadership.readMore}
                               <span
                                 aria-hidden="true"
-                                className="transition-transform duration-300 group-hover/btn:translate-x-0.5"
+                                className="transition-transform duration-500 group-hover/btn:translate-x-0.5"
                               >
                                 →
                               </span>
@@ -204,9 +189,9 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
               type="button"
               onClick={closeDialog}
               aria-label={site.leadership.close}
-              className="absolute right-3 top-3 z-30 inline-flex h-11 w-11 items-center justify-center border border-gold/35 bg-[#0a0d12]/85 text-ivory/85 backdrop-blur transition-colors hover:border-gold hover:text-gold"
+              className="absolute right-4 top-4 z-30 inline-flex h-11 w-11 items-center justify-center text-ivory/80 transition-colors duration-500 hover:text-ivory"
             >
-              <span aria-hidden="true" className="text-xl leading-none">
+              <span aria-hidden="true" className="text-2xl leading-none">
                 ×
               </span>
             </button>
@@ -220,20 +205,12 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                   sizes="(min-width: 768px) 40vw, 100vw"
                   className="object-cover object-top"
                 />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070a]/70 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-gold/20"
-                  aria-hidden="true"
-                />
               </div>
             ) : null}
 
             <div className="leader-dialog-panel relative">
               {active.photo ? (
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#0b0d12] md:hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-obsidian-raised md:hidden">
                   <Image
                     src={active.photo}
                     alt={active.photoAlt}
@@ -241,61 +218,52 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                     sizes="100vw"
                     className="object-cover object-top"
                   />
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070a]/60 to-transparent"
-                    aria-hidden="true"
-                  />
                 </div>
               ) : null}
 
-              <div className="relative px-6 pb-9 pt-8 sm:px-10 sm:pb-11 sm:pt-10 md:pt-14">
-                <p className="eyebrow text-[10px] text-gold">{site.leadership.eyebrow}</p>
+              <div className="relative px-6 pb-12 pt-10 sm:px-12 sm:pt-16">
+                <p className="eyebrow text-[10px] text-slate">{site.leadership.eyebrow}</p>
                 <h2
                   id="leader-dialog-title"
-                  className="mt-3 pr-14 font-serif text-[2rem] leading-[1.08] text-ivory sm:text-4xl"
+                  className="t-h2 mt-6 pr-12 text-[clamp(2rem,3vw,2.75rem)]"
                 >
                   {active.name}
                 </h2>
-                <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-gold/90">
-                  {active.title}
-                </p>
+                <p className="eyebrow mt-5 text-[10px] text-slate">{active.title}</p>
                 {!active.emailIsPlaceholder ? (
                   <a
                     href={`mailto:${active.email}`}
-                    className="mt-2 inline-flex min-h-11 items-center break-all text-sm text-slate transition-colors hover:text-gold"
+                    className="t-small mt-4 inline-flex min-h-11 items-center break-all text-slate transition-colors duration-500 hover:text-ivory"
                   >
                     {active.email}
                   </a>
                 ) : (
-                  <span className="mt-2 inline-flex min-h-11 items-center text-sm text-slate">
+                  <span className="t-small mt-4 inline-flex min-h-11 items-center text-slate">
                     {active.email}
                   </span>
                 )}
 
-                <span className="brass-bar mt-7 block h-px w-full" aria-hidden="true" />
+                <div className="rule-dark mt-8" aria-hidden="true" />
 
-                <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-ivory/80">
+                <div className="t-body mt-8 space-y-5 text-mist">
                   {active.bio.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
                 </div>
 
                 {active.quote ? (
-                  <blockquote className="mt-7 border-l border-gold pl-5">
-                    <p className="font-serif text-xl italic leading-relaxed text-gold-light">
-                      “{active.quote}”
-                    </p>
+                  <blockquote className="t-h3 mt-10 max-w-xl text-ivory/90">
+                    “{active.quote}”
                   </blockquote>
                 ) : null}
 
-                <div className="mt-9 border-t border-gold/15 pt-5">
+                <div className="mt-12">
                   <button
                     type="button"
                     onClick={closeDialog}
-                    className="inline-flex min-h-11 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-gold transition-colors hover:text-gold-light"
+                    className="eyebrow inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory transition-colors duration-500 hover:text-brass"
                   >
                     {site.leadership.close}
-                    <span aria-hidden="true">×</span>
                   </button>
                 </div>
               </div>

@@ -149,3 +149,29 @@ Evidence: `design-review/logo-hero-improve/` (before and after hero and header, 
 - Gate 16/16: Dr. K dialog axe 0 violations (desktop and mobile), JSON-LD, favicon, sitemap, robots and assets return 200.
 - Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 99 / 100 / 100 / 100.
 - Zero console or page errors on the after-captures.
+
+---
+
+## Logo arrow fix and hero refinement (v5)
+
+Status: built, verified on a production build, committed, and deployed after the gates passed.
+
+Evidence: `design-review/logo-arrow-fix/source-vs-new.png` (source crop and new mark at the same scale, dark background), `design-review/logo-arrow-fix/header-closeup.png`, and `design-review/logo-arrow-hero/` (before and after, desktop and mobile, header, footer, favicon).
+
+### Logo geometry
+- Measured from the brand source at full resolution (source pixels, not visual estimates): stem x 363–380, peak at about (363, 882), V tip at about (457, 999), arrowhead apex (571, 865), arrowhead base (521, 889)–(559, 916), right stem top cut at about (529–546, 917–934), stems end at y 1032, wordmark baseline 1104.
+- The left stem and the diagonal to the V are one mitred path. The right diagonal is one straight segment from the V through the arrowhead base midpoint, with no bend.
+- The arrowhead is the source's wedge, with its base across the shaft. The previous triangle sat on the wrong side, which made the arrow look crooked.
+- Applied to: header lockup, footer, hero mark (removed from the hero, see below), favicon (`app/icon.svg`), Apple icon, OG image, and structured data (`public/images/logo-capital.svg`).
+
+### Hero
+- Cinematic grade on the photograph: a little less saturation, a deeper navy cast at the top, and a stronger base shade.
+- Brass hairline leads into the eyebrow. Copy, headline hierarchy and scroll cue are unchanged.
+- The oversized mark stays removed; the header carries the logo.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36, with axe 0 violations across nine states.
+- Gate 16/16. The Dr. K dialog has axe 0 violations on desktop and mobile.
+- Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 98 / 100 / 100 / 100.
+- Zero console or page errors on the after-captures.

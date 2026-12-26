@@ -11,19 +11,19 @@ type LogoProps = {
 };
 
 const VIEWBOX = {
-  stacked: '120 830 655 260',
-  horizontal: '0 0 540 170',
-  mark: '348 834 218 178',
+  stacked: '128 858 656 252',
+  horizontal: '0 0 540 168',
+  mark: '355 856 223 184',
 } as const;
 
-const MARK_STROKE = 17;
 const SERIF = 'var(--font-cormorant), Georgia, serif';
 
 /**
- * The Maihan Capital mark and wordmark, drawn from the brand source at
- * design-review/maihan-logo-source.jpg. The mark uses a heavier stroke and a
- * larger arrowhead than the source so it holds up at header size. Inline SVG
- * keeps the background transparent and lets the site's serif set the wordmark.
+ * The Maihan Capital mark and wordmark. Coordinates are measured from the brand
+ * source at design-review/maihan-logo-source.jpg, in source pixels:
+ * - the left stem and diagonal form one mitred path with a sharp peak;
+ * - the right diagonal is one straight line from the V to the arrowhead base;
+ * - the arrowhead and the right stem are separate, with the source's gap.
  */
 export default function Logo({ id, variant = 'silver', layout = 'stacked', className }: LogoProps) {
   const gradientId = `${id}-silver`;
@@ -50,27 +50,20 @@ export default function Logo({ id, variant = 'silver', layout = 'stacked', class
         </defs>
       ) : null}
 
-      <g transform={horizontal ? 'translate(-353 -838)' : undefined}>
-        <path
-          d="M361.5 1008V862L445 972L526 898V1008"
-          fill="none"
-          stroke={ink}
-          strokeWidth={MARK_STROKE}
-          strokeLinejoin="miter"
-        />
-        <path d="M526 898L546 863" fill="none" stroke={ink} strokeWidth="12" />
-        <path d="M562 838L533.5 855.5L558.8 871.5Z" fill={ink} />
+      <g transform={horizontal ? 'translate(-363 -864)' : undefined}>
+        <path d="M371.5 1032V902L457 988L540 902" fill="none" stroke={ink} strokeWidth="16" />
+        <path d="M571 865L521 889L559 916Z" fill={ink} />
+        <path d="M529 1032V934L546 917V1032Z" fill={ink} />
       </g>
 
       {layout === 'stacked' ? (
         <text
-          x="446.5"
-          y="1078"
-          textAnchor="middle"
+          x="135"
+          y="1104"
           fill={ink}
-          fontSize="58"
+          fontSize="63"
           fontWeight="400"
-          textLength="631"
+          textLength="642"
           lengthAdjust="spacing"
           style={{ fontFamily: SERIF }}
         >
@@ -80,10 +73,10 @@ export default function Logo({ id, variant = 'silver', layout = 'stacked', class
 
       {horizontal ? (
         <g fill={ink} style={{ fontFamily: SERIF }} fontWeight="400">
-          <text x="236" y="118" fontSize="80" textLength="300" lengthAdjust="spacing">
+          <text x="236" y="120" fontSize="80" textLength="300" lengthAdjust="spacing">
             MAIHAN
           </text>
-          <text x="236" y="170" fontSize="40" textLength="300" lengthAdjust="spacing">
+          <text x="236" y="168" fontSize="40" textLength="300" lengthAdjust="spacing">
             CAPITAL
           </text>
         </g>

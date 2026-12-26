@@ -23,7 +23,7 @@ export default function Hero() {
           priority
           quality={82}
           sizes="100vw"
-          className="object-cover object-[50%_40%]"
+          className="hero-photo object-cover object-[50%_40%]"
         />
       </div>
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
@@ -31,7 +31,10 @@ export default function Hero() {
       <div className="container-x relative flex flex-col pb-10 pt-40 lg:pb-14">
         <div className="flex items-end justify-between gap-10">
           <div className="hero-copy max-w-3xl">
-            <p className="eyebrow hero-rise text-brass">{site.hero.eyebrow}</p>
+            <div className="hero-rise flex items-center gap-5">
+              <span className="h-px w-12 bg-brass" aria-hidden="true" />
+              <p className="eyebrow text-brass">{site.hero.eyebrow}</p>
+            </div>
 
             <h1
               id="hero-heading"

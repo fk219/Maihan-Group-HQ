@@ -203,11 +203,17 @@
   will-change: transform;
 }
 
+/* Restrained grade: a little less saturation and a deeper navy cast. */
+.hero-photo {
+  filter: saturate(0.82) contrast(1.04) brightness(0.94);
+}
+
 /* Functional shading only, so the headline holds up over the photograph. */
 .hero-shade {
   background:
-    linear-gradient(0deg, rgba(11, 14, 18, 0.95) 0%, rgba(11, 14, 18, 0.5) 38%, rgba(11, 14, 18, 0.22) 72%, rgba(11, 14, 18, 0.45) 100%),
-    linear-gradient(90deg, rgba(11, 14, 18, 0.7) 0%, rgba(11, 14, 18, 0.2) 52%, rgba(11, 14, 18, 0) 75%);
+    linear-gradient(180deg, rgba(12, 26, 46, 0.32) 0%, rgba(12, 26, 46, 0) 26%),
+    linear-gradient(0deg, rgba(11, 14, 18, 0.96) 0%, rgba(11, 14, 18, 0.52) 38%, rgba(11, 14, 18, 0.22) 72%, rgba(11, 14, 18, 0.45) 100%),
+    linear-gradient(90deg, rgba(11, 14, 18, 0.72) 0%, rgba(11, 14, 18, 0.2) 52%, rgba(11, 14, 18, 0) 75%);
 }
 
 @keyframes hero-rise {

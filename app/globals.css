@@ -206,8 +206,8 @@
 /* Functional shading only, so the headline holds up over the photograph. */
 .hero-shade {
   background:
-    linear-gradient(0deg, rgba(11, 14, 18, 0.92) 0%, rgba(11, 14, 18, 0.35) 42%, rgba(11, 14, 18, 0.15) 100%),
-    linear-gradient(90deg, rgba(11, 14, 18, 0.55) 0%, rgba(11, 14, 18, 0) 60%);
+    linear-gradient(0deg, rgba(11, 14, 18, 0.95) 0%, rgba(11, 14, 18, 0.5) 38%, rgba(11, 14, 18, 0.22) 72%, rgba(11, 14, 18, 0.45) 100%),
+    linear-gradient(90deg, rgba(11, 14, 18, 0.7) 0%, rgba(11, 14, 18, 0.2) 52%, rgba(11, 14, 18, 0) 75%);
 }
 
 @keyframes hero-rise {

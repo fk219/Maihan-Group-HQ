@@ -1,12 +1,11 @@
 import Image from 'next/image';
 import { site } from '@/content/site';
-import Logo from '@/components/Logo';
 
 /**
  * Full-bleed photograph with a functional shade so the headline reads cleanly.
- * The silver mark sits beside the headline on large screens; the city line and
- * scroll cue form a quiet signature row at the foot. Motion is CSS only, and
- * content is never hidden.
+ * The copy sits low and left on a darkened photograph; the city line and scroll
+ * cue form a quiet signature row at the foot. Motion is CSS only, and content
+ * is never hidden.
  */
 export default function Hero() {
   return (
@@ -51,12 +50,6 @@ export default function Hero() {
               {site.hero.subtext}
             </p>
           </div>
-
-          <Logo
-            id="logo-hero"
-            layout="mark"
-            className="hero-rise hidden h-24 w-auto shrink-0 opacity-85 lg:block xl:h-32"
-          />
         </div>
 
         <div

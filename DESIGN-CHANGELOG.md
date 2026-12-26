@@ -121,3 +121,31 @@ Screenshots: `design-review/logo-drk/` (hero, header logo, Dr. K card and dialog
 - Regenerate the Open Graph share image from the new logo.
 - Resend (`RESEND_API_KEY`, `CONTACT_FROM_EMAIL`), custom domain, legal copy review, and copy approval.
 - Confirm Dr. K's public title and whether he should appear in the Leadership grid at all, given the affiliation note.
+
+---
+
+## Logo and hero refinement (v4)
+
+Status: built, verified on a production build, committed, and deployed after the gates passed.
+
+Evidence: `design-review/logo-hero-improve/` (before and after hero and header, footer, OG image; the `after/` folder holds the full set).
+
+### Logo
+- Mark redrawn with a heavier stroke (17 units, up from 13) and a larger arrowhead, on the source's own geometry.
+- Header lockup is now two lines: MAIHAN over CAPITAL, set beside the mark, so the wordmark is legible at header size. The previous single-line wordmark was too small.
+- Stacked lockup (footer) keeps the single-line wordmark.
+- OG share image regenerated from the new lockup and the hero photograph (`public/images/og-image-capital.jpg`, 1200×630).
+- Favicon (`app/icon.svg`) and Apple icon (`app/apple-icon.png`) regenerated from the same mark.
+
+### Hero
+- The oversized bottom-right mark is removed. It competed with the headline and overlapped the highway and skyline.
+- Shading is heavier at the base and along the left, so the headline sits on a darker ground.
+- Hierarchy unchanged: brass eyebrow, large serif headline with an italic second line, a short subline, then a hairline signature row (cities and scroll cue).
+- Copy unchanged. Motion unchanged and respects reduced motion.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36, including axe 0 violations in all nine states.
+- Gate 16/16: Dr. K dialog axe 0 violations (desktop and mobile), JSON-LD, favicon, sitemap, robots and assets return 200.
+- Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 99 / 100 / 100 / 100.
+- Zero console or page errors on the after-captures.

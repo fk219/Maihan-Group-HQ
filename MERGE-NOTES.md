@@ -384,3 +384,24 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 2. **Optional:** confirm `CONTACT_TO_EMAIL`; connect the GitHub repo for auto-deploys (`vercel git connect --scope fkodelabs --project maihan-capital`) if wanted; replace `info@maihan-group.com` / `maihan-group.com` channels when Maihan Capital's own domain/mailboxes are live.
 3. **Git:** local commits for the rename, docs and live screenshots are pushed to `origin/main` (`fk219/Maihan-Group-HQ`) after deployment verification. The Vercel project is not Git-connected, so pushes do not trigger deployments.
 4. **Content unchanged from §10:** Dr. K profile details, legal-page confirmation and copy sign-off still await client input.
+
+---
+
+## 15. Premium redesign deployed to production — 26 December 2026
+
+- **Date:** 26 December 2026
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`), verified via `vercel whoami` and the Vercel API before deploying. Team `FKodeLabs` (`team_qayi5diuutOrrd1ulwhQ1B3o`), project `fkodelabs/maihan-capital` (`prj_3A72YKaBqC7cvYGdRYPVmgwMOFbi`).
+- **Deployment:** `dpl_Hm5ghtf7Yo9iLmCuHv3KTKSX8xMj`, target production, state READY, deployed with `vercel deploy --prod --yes --scope fkodelabs --project maihan-capital` (manual CLI; project is not Git-connected).
+- **Source commit:** `6047f15` — "Premium minimalist-luxury redesign and improvement pass" — pushed to `origin/main` (`fk219/Maihan-Group-HQ`). Remote hash confirmed as `6047f159d16809f0f905e946f067c9e62cef778c`.
+- **Pre-deploy checks:** `npm run typecheck` clean; `npm run build` clean (7 static routes). No deploy-blocking errors; no design or copy changes were made for the deploy.
+- **Live verification (HTTP 200):** title `Maihan Capital | Dubai-Based Investment Group`; hero `A house built for the long view.`; all 7 sections render in order; 16 of 16 images load; canonical, Open Graph image and sitemap point at the production URL; no old brand names in the HTML; zero console errors or warnings; zero uncaught page errors; zero failed network requests; axe-core 0 violations on the live desktop page, the profile dialog and the mobile page.
+- **Live screenshots:** `design-review/live-deployed/` — `desktop-viewport-hero.png`, `mobile-viewport-hero.png`, `desktop-full.jpg` (full page, reduced-motion final state), `live-verify.json`.
+- **Design record:** `DESIGN-CHANGELOG.md` (redesign and improvement pass).
+
+### Still needed before launch
+1. **Resend:** `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (sender on a Resend-verified domain) in the Vercel project's Production environment. `CONTACT_TO_EMAIL` is optional (defaults to `info@maihan-group.com`). Until then the contact form uses its prefilled `mailto:info@maihan-group.com` fallback. No secrets are stored in this repository.
+2. **Custom domain:** point a domain at the project and set `NEXT_PUBLIC_SITE_URL` to it, then redeploy so canonical, Open Graph and sitemap URLs update.
+3. **Dr. K profile:** name, title, email, bio and portrait, then remove `pending: true` in `content/team.ts`.
+4. **Legal pages:** the Privacy Notice and Terms of Use need counsel review. The footer links to the group's existing `maihan-group.com` policies until then.
+5. **Copy approval:** the wording taken from the source (audiences, Approach steps, division descriptions) needs sign-off.

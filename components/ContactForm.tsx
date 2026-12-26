@@ -272,7 +272,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="inline-flex min-h-12 w-fit items-center justify-center gap-3 bg-ivory px-9 py-4 text-[11px] font-medium uppercase tracking-[0.26em] text-obsidian transition-colors duration-500 hover:bg-ivory/85 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-12 w-fit items-center justify-center gap-3 btn-ivory px-9 py-4 text-[11px] font-medium uppercase tracking-[0.26em] text-obsidian transition-colors duration-500 hover:bg-ivory/85 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === 'sending' ? contact.sending : contact.submit}
             </button>

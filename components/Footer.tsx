@@ -6,7 +6,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="surface-deep">
+    <footer className="surface-deep relative">
+      <div className="rule-gradient absolute inset-x-0 top-0" aria-hidden="true" />
       <div className="container-x py-20 md:py-28">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">

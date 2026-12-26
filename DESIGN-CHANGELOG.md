@@ -203,3 +203,35 @@ Evidence: `design-review/hero-gradient/` (before and after, desktop and mobile; 
 - Gate 16/16, using the new hero image in place of the removed photograph.
 - Lighthouse (production): desktop 100 / 100 / 100 / 100. Mobile 97 on the first run and 100 on a second run; the first result was run-to-run variance.
 - Zero console or page errors.
+
+---
+
+## Hero phrase and luxury UI pass (v7)
+
+Status: built, verified on a production build, committed, and deployed after the gates passed.
+
+Evidence: `design-review/luxury-hero-phrase/` (before and after, desktop and mobile, header, footer, Dr. K card and dialog).
+
+### Hero phrase
+- Replaced "A house built / for the long view." with **"Capital, composed / for generations."**
+- Why: "A house built" reads as construction and property. The new line describes how capital is held, which fits an investment group. It also echoes the existing About copy ("hold what we build for generations"), so it adds no new claim.
+- The phrase is set in the site serif, with the second line in italic.
+- The OG image uses the same headline.
+
+### Luxury UI
+- **Header:** once scrolled, the bar uses a navy-to-obsidian gradient with a light blur, in place of a flat fill and a plain border.
+- **Footer:** a brass hairline fades in from both ends across the top edge, on a deep obsidian gradient.
+- **Primary button (contact):** an ivory gradient with a warmer hover, and a brass focus outline.
+- **Section surfaces:** dark sections (Companies, Leadership, Contact) use an obsidian-to-navy gradient with a faint brass cast. Light sections (About, Approach, News) use an ivory gradient with a warm brass tint.
+- **Hero:** multi-stop shading, a brass glow, and a quiet grain layer over the abstract artwork.
+- Motion, reduced-motion handling, and the Dr. K monogram entry are unchanged.
+
+### Unchanged
+- Logo geometry (straight arrow), routes, contact fallback, Dr. K entry, and the rest of the copy.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36, with axe 0 violations across nine states.
+- Gate 16/16.
+- Lighthouse (production): desktop 100 / 100 / 100 / 100; mobile 98 / 100 / 100 / 100.
+- Zero console or page errors.

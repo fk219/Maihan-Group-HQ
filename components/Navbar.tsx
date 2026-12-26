@@ -115,7 +115,7 @@ export default function Navbar() {
     <div ref={wrapperRef}>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-700 ease-quiet ${
-          solid ? 'border-b border-ivory/10 bg-obsidian/95' : 'border-b border-transparent bg-transparent'
+          solid ? 'header-solid' : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6">

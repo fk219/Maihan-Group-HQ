@@ -96,8 +96,8 @@ export const site = {
 
   hero: {
     eyebrow: 'Dubai · Investment Group',
-    headlineTop: 'A house built',
-    headlineAccent: 'for the long view.',
+    headlineTop: 'Capital, composed',
+    headlineAccent: 'for generations.',
     subtext: 'The Dubai-based group behind Maihan Gems and Maihan Metals — one standard across every enterprise.',
     scrollLabel: 'Scroll',
     image: {

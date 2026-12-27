@@ -498,3 +498,25 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
 4. Dr. K: confirm his public title and whether he belongs in the Leadership grid, given the affiliation note.
 5. Legal pages (counsel review) and copy approval.
+
+---
+
+## 21. Total redesign "Meridian" — built and QA'd, pending Furqan's review (NOT deployed) — 27 December 2026
+
+- **Status:** committed and pushed to `origin/main`; **not deployed**. The live site remains the previous deployment (`dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`).
+- **Model:** DeepSeek V4.1 Flash (the session was switched from Claude for this run).
+- **Direction:** deep navy `#050b16`–`#0c1c35`, silver `#c9d3e0`, ivory and platinum; a fresh "Meridian" visual system across header, hero, every section, footer and 404.
+- **Hero:** full-bleed generated abstract artwork (silver arcs, rising curve, grain), centred eyebrow, silver mark and MAIHAN CAPITAL wordmark, glowing hairline, large serif headline "Disciplined investing / for long-term growth", subline, outlined "Our approach →" button, silver SVG waves, city line and scroll cue. Reduced motion respected.
+- **Sections (capitalam-style order, original wording):** Intro/About (header, dark vision band, audiences, principles) → Strategies (six services: Outsourced Investment Office, Curated Fund Access, Private and Public Markets, Wealth Management, Sharia-Compliant Solutions, Capital Introduction) → Approach (Curate, Assess, Select with new finance-abstract line art) → Leadership (incl. Dr. Kongkiat Opaswongkarn, monogram only) → Contact (office details plus glass form panel).
+- **Removed:** all gemstone/metals/news/jewellery sections, imagery and copy; old gem-cut drawings; obsolete editorial photos. The only "Jewelry" string left is the Bangkok office building name in the address ("Jewelry Trade Center").
+- **Logo:** untouched (same straight-arrow geometry); favicon, Apple icon, structured data and OG unchanged in geometry; the OG share image was regenerated in the new hero style.
+- **QA:** typecheck and production build clean; design suite 36/36; gate 16/16; axe 0 violations across all states; zero console/page errors; Lighthouse desktop 100/100/100/100, mobile 97/100/100/100 on the final build. Mobile runs on this host sometimes showed unattributable main-thread stalls when other apps were busy.
+- **Screenshots:** `design-review/total-redesign-deepseek/` (desktop and mobile hero, every section, footer, menu, Dr. K dialog, 404, favicon, OG image, hero artwork).
+- **Flags for the client:** confirm that Maihan offers the six listed services; confirm whether Dr. K should sit in the Leadership grid; supply a portrait with written permission if one is to be used.
+
+### Still open
+1. Furqan's decision on whether to deploy this redesign; live site until then is unchanged.
+2. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production. Until then the form falls back to the prefilled `mailto:info@maihan-group.com`.
+3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+4. Dr. K: confirm his public title and whether he belongs in the Leadership grid; portrait requires written permission.
+5. Legal pages (counsel review) and copy approval; services wording confirmation.

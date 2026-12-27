@@ -6,26 +6,21 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="surface-deep relative">
+    <footer className="surface-abyss relative text-ivory">
       <div className="rule-gradient absolute inset-x-0 top-0" aria-hidden="true" />
-      <div className="container-x py-20 md:py-28">
-        <div className="grid gap-16 lg:grid-cols-12">
+      <div className="container-x py-16 md:py-24">
+        <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo id="logo-footer" layout="stacked" className="h-auto w-44" />
-            <p className="t-small mt-8 max-w-xs text-slate">{footer.blurb}</p>
+            <Logo id="logo-footer" layout="stacked" className="h-auto w-40" />
+            <p className="t-small mt-6 max-w-xs text-slate">{footer.blurb}</p>
             <a
               href={site.groupUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="eyebrow group mt-8 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory transition-colors duration-500 hover:text-brass"
+              className="link-arrow eyebrow mt-6 text-[10px] text-ivory transition-colors duration-500 hover:text-silver-bright"
             >
               {footer.groupLinkLabel}
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-500 group-hover:translate-x-0.5"
-              >
-                ↗
-              </span>
+              <span aria-hidden="true">↗</span>
               <span className="sr-only"> ({site.a11y.opensInNewTab})</span>
             </a>
           </div>
@@ -33,8 +28,8 @@ export default function Footer() {
           <div className="grid gap-12 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
             {/* Offices */}
             <div>
-              <h2 className="eyebrow text-[10px] text-slate">{footer.officesHeading}</h2>
-              <div className="mt-6 space-y-8">
+              <h2 className="eyebrow text-[10px] text-silver/80">{footer.officesHeading}</h2>
+              <div className="mt-5 space-y-7">
                 {site.offices.map((office) => (
                   <div key={office.city}>
                     <p className="t-small font-medium text-ivory">{office.city}</p>
@@ -52,8 +47,8 @@ export default function Footer() {
 
             {/* Contact */}
             <div>
-              <h2 className="eyebrow text-[10px] text-slate">{footer.contactHeading}</h2>
-              <ul className="t-small mt-6 space-y-3 text-slate">
+              <h2 className="eyebrow text-[10px] text-silver/80">{footer.contactHeading}</h2>
+              <ul className="t-small mt-5 space-y-3 text-slate">
                 <li>
                   <a
                     href={`mailto:${site.contactEmail}`}
@@ -86,8 +81,8 @@ export default function Footer() {
 
             {/* Legal */}
             <div>
-              <h2 className="eyebrow text-[10px] text-slate">{footer.legalHeading}</h2>
-              <ul className="t-small mt-6 space-y-3 text-slate">
+              <h2 className="eyebrow text-[10px] text-silver/80">{footer.legalHeading}</h2>
+              <ul className="t-small mt-5 space-y-3 text-slate">
                 {site.legal.map((link) => (
                   <li key={link.href}>
                     <a
@@ -106,9 +101,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="rule-dark mt-20" aria-hidden="true" />
+        <div className="rule-dark mt-16" aria-hidden="true" />
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="t-small text-slate">
             © {year} {site.name}. {footer.rights}
           </p>

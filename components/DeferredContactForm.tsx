@@ -89,7 +89,7 @@ export default function DeferredContactForm() {
           </div>
 
           <noscript>
-            <p className="t-small mt-8 border-t border-ivory/14 pt-6 text-mist">
+            <p className="t-small mt-8 border-t border-ivory/12 pt-6 text-mist">
               {contact.formFallback}
             </p>
           </noscript>

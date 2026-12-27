@@ -48,7 +48,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
       id="leadership"
       tabIndex={-1}
       aria-labelledby="leadership-heading"
-      className="section-y surface-dark text-ivory"
+      className="section-y surface-night relative text-ivory"
     >
       <div className="container-x">
         <Reveal>
@@ -63,7 +63,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
         </Reveal>
 
         {/* Flex-wrap keeps the last row centred at 1, 2 and 3 columns. */}
-        <div className="mt-20 flex flex-wrap justify-center gap-x-8 gap-y-16 lg:mt-32 lg:gap-x-10 lg:gap-y-20">
+        <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-14 lg:mt-24 lg:gap-y-16">
           {team.map((member) => {
             const displayName = member.pending
               ? (member.displayName ?? member.name)
@@ -72,35 +72,56 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
             return (
               <Reveal
                 key={member.id}
-                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.75rem)]"
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.333rem)]"
               >
                 <article className="group flex h-full flex-col">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-obsidian-raised">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-navy-2 ring-1 ring-inset ring-ivory/10 transition-[box-shadow] duration-700 group-hover:ring-silver/30">
                     {member.photo ? (
-                      <Image
-                        src={member.photo}
-                        alt={member.photoAlt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="image-hover object-cover object-top"
-                      />
+                      <>
+                        <Image
+                          src={member.photo}
+                          alt={member.photoAlt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="image-hover object-cover object-top"
+                        />
+                        <div
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3"
+                          style={{
+                            background:
+                              'linear-gradient(0deg, rgba(8,19,38,0.72) 0%, rgba(8,19,38,0) 100%)',
+                          }}
+                          aria-hidden="true"
+                        />
+                      </>
                     ) : (
                       <div
                         role="img"
                         aria-label={member.photoAlt}
-                        className="flex h-full w-full flex-col items-center justify-center"
+                        className="relative flex h-full w-full flex-col items-center justify-center"
                       >
-                        <span className="flex h-24 w-24 items-center justify-center rounded-full border border-ivory/25 font-serif text-3xl italic text-ivory/85">
+                        <svg
+                          className="pointer-events-none absolute inset-0 h-full w-full"
+                          viewBox="0 0 400 500"
+                          preserveAspectRatio="xMidYMid slice"
+                          aria-hidden="true"
+                        >
+                          <g fill="none" stroke="rgba(201,211,224,0.17)" strokeWidth="1">
+                            <circle cx="200" cy="232" r="118" />
+                            <circle cx="200" cy="232" r="168" />
+                          </g>
+                        </svg>
+                        <span className="relative font-serif text-[4.5rem] font-light italic leading-none tracking-tight text-silver-bright">
                           {member.initials ?? 'DK'}
                         </span>
-                        <span className="eyebrow mt-8 text-[10px] text-slate">
+                        <span className="eyebrow relative mt-5 text-[10px] text-slate">
                           {site.leadership.photoPending}
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col pt-8">
+                  <div className="flex flex-1 flex-col pt-7">
                     <h3 className="t-h3">{displayName}</h3>
 
                     {member.pending ? (
@@ -115,22 +136,17 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                           <div className="rule-dark mb-5" aria-hidden="true" />
                           <a
                             href="#contact"
-                            className="group/btn inline-flex min-h-11 items-center gap-2 text-sm text-ivory transition-colors duration-500 hover:text-brass"
+                            className="link-arrow text-sm text-ivory hover:text-silver-bright"
                           >
                             {site.leadership.pendingCta}
-                            <span
-                              aria-hidden="true"
-                              className="transition-transform duration-500 group-hover/btn:translate-x-0.5"
-                            >
-                              →
-                            </span>
+                            <span aria-hidden="true">→</span>
                           </a>
                         </div>
                       </>
                     ) : (
                       <>
-                        <p className="eyebrow mt-4 text-[10px] text-slate">{member.title}</p>
-                        <p className="t-small mt-5 text-mist">{member.summary}</p>
+                        <p className="eyebrow mt-4 text-[10px] text-silver/80">{member.title}</p>
+                        <p className="t-small mt-4 text-mist">{member.summary}</p>
                         {member.affiliationNote ? (
                           <p className="t-small mt-3 text-slate">{member.affiliationNote}</p>
                         ) : null}
@@ -159,15 +175,10 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                               onClick={(event) => openProfile(member, event.currentTarget)}
                               aria-haspopup="dialog"
                               aria-label={`${site.leadership.readMore} — ${member.name}`}
-                              className="group/btn inline-flex min-h-11 items-center gap-2 text-sm text-ivory transition-colors duration-500 hover:text-brass"
+                              className="link-arrow text-sm text-ivory transition-colors duration-500 hover:text-silver-bright"
                             >
                               {site.leadership.readMore}
-                              <span
-                                aria-hidden="true"
-                                className="transition-transform duration-500 group-hover/btn:translate-x-0.5"
-                              >
-                                →
-                              </span>
+                              <span aria-hidden="true">→</span>
                             </button>
                           </div>
                         </div>
@@ -217,7 +228,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
 
             <div className={`leader-dialog-panel relative ${active.photo ? '' : 'md:max-w-3xl md:mx-auto'}`}>
               {active.photo ? (
-                <div className="relative aspect-[4/3] overflow-hidden bg-obsidian-raised md:hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-navy-2 md:hidden">
                   <Image
                     src={active.photo}
                     alt={active.photoAlt}
@@ -229,10 +240,10 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
               ) : null}
 
               <div className="relative px-6 pb-12 pt-10 sm:px-12 sm:pt-16">
-                <p className="eyebrow text-[10px] text-slate">{site.leadership.eyebrow}</p>
+                <p className="eyebrow text-[10px] text-silver">{site.leadership.eyebrow}</p>
                 <h2
                   id="leader-dialog-title"
-                  className="t-h2 mt-6 pr-12 text-[clamp(2rem,3vw,2.75rem)]"
+                  className="t-h2 mt-5 pr-12 text-[clamp(2rem,3vw,2.75rem)]"
                 >
                   {active.name}
                 </h2>
@@ -260,7 +271,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
 
                 {active.sources ? (
                   <div className="t-small mt-10 text-slate">
-                    <p className="eyebrow text-[10px]">{site.leadership.sourcesLabel}</p>
+                    <p className="eyebrow text-[10px] text-silver">{site.leadership.sourcesLabel}</p>
                     <ul className="mt-3 space-y-1">
                       {active.sources.map((source) => (
                         <li key={source.href}>
@@ -268,7 +279,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                             href={source.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-11 items-center gap-2 underline decoration-ivory/25 underline-offset-4 transition-colors duration-500 hover:text-ivory hover:decoration-brass"
+                            className="inline-flex min-h-11 items-center gap-2 underline decoration-ivory/25 underline-offset-4 transition-colors duration-500 hover:text-ivory hover:decoration-silver"
                           >
                             {source.label}
                             <span aria-hidden="true">↗</span>
@@ -291,7 +302,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                   <button
                     type="button"
                     onClick={closeDialog}
-                    className="eyebrow inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory transition-colors duration-500 hover:text-brass"
+                    className="eyebrow inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory transition-colors duration-500 hover:text-silver-bright"
                   >
                     {site.leadership.close}
                   </button>

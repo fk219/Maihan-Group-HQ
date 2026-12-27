@@ -8,6 +8,7 @@ export type NavItem = { label: string; href: string };
 export type SiteImage = { src: string; alt: string };
 
 export type Service = {
+  tag: string;
   title: string;
   description: string;
 };
@@ -16,7 +17,7 @@ export type ApproachStep = {
   number: string;
   title: string;
   description: string;
-  drawing: 'rough' | 'plan' | 'pair';
+  drawing: 'converge' | 'matrix' | 'ascent';
 };
 
 export type Audience = {
@@ -41,14 +42,16 @@ export const site = {
   meta: {
     title: 'Maihan Capital | Dubai-Based Investment Group',
     description:
-      'Maihan Capital is a Dubai-based investment group. Disciplined investing for long-term growth, with strategies for private clients, family offices, institutions and corporates.',
+      'Maihan Capital is a Dubai-based investment group. Disciplined investing for long-term growth — strategies for private clients, family offices, institutions and corporates.',
     keywords: [
       'Maihan Capital',
       'Dubai investment group',
       'long-term investing',
       'outsourced investment office',
-      'Sharia-compliant investing',
+      'curated fund access',
+      'private and public markets',
       'wealth management Dubai',
+      'Sharia-compliant investing',
       'capital introduction',
     ],
   },
@@ -83,28 +86,33 @@ export const site = {
   },
 
   hero: {
-    // Client sample: centred mark, wordmark, tagline, outlined call to action.
+    eyebrow: 'Dubai · Investment Group',
+    titleTop: 'Disciplined investing',
+    titleAccent: 'for long-term growth',
     tagline: 'Disciplined investing for long-term growth',
+    subline:
+      'An investment group serving private clients, family offices, institutions and corporates — from Dubai and Bangkok.',
     cta: 'Our approach',
     ctaHref: '#approach',
+    scrollLabel: 'Scroll',
+    cities: 'Dubai · Bangkok',
+    image: {
+      src: '/images/editorial/hero-capital-abstract.jpg',
+      alt: 'Abstract deep-navy field crossed by fine silver arcs of light and a rising curve',
+    },
   },
 
   about: {
     eyebrow: 'About',
     title: 'A Dubai-based investment group',
     titleAccent: 'built for patient capital.',
-    image: {
-      src: '/images/editorial/hero-capital-abstract.jpg',
-      alt: 'Abstract composition of a rising line over a dark navy field, with a silver light',
-    },
-    imageCaption: 'Patience, applied with discipline',
     paragraphs: [
       'Maihan Capital is a Dubai-based investment group. We work with private clients, family offices, institutions and corporates, and we aim to grow their capital steadily over the long term.',
-      'Our approach is deliberate. We favour a small number of well-understood opportunities, a clear process from first review to final decision, and a long view of what each investment can contribute.',
+      'Our approach is deliberate. We favour a small number of well-understood opportunities, a clear process from first review to final decision, and a long-term view of what each investment can contribute.',
     ],
     visionLabel: 'Our vision',
     vision:
-      'To be a trusted steward of capital, known for sound judgement and for the long-term growth of the people who place their trust in us.',
+      'To be a trusted steward of capital — known for sound judgement, and for the long-term growth of the people who place their trust in us.',
     servesLabel: 'Who we serve',
     audiences: [
       {
@@ -146,33 +154,40 @@ export const site = {
     titleAccent: 'stage of the portfolio.',
     intro:
       'From the design of an investment policy to access to specialist markets, our services are built around one question: what does this capital need to achieve over the long term?',
+    note: 'Each mandate is shaped around the client’s objectives, time horizon and circumstances.',
     items: [
       {
+        tag: 'Governance & policy',
         title: 'Outsourced Investment Office',
         description:
           'Investment policy, asset allocation, manager selection and performance reporting, run as one disciplined process.',
       },
       {
+        tag: 'Manager selection',
         title: 'Curated Fund Access',
         description:
           'Access to funds selected through a rigorous, repeatable review of strategy, people and process.',
       },
       {
+        tag: 'Multi-asset',
         title: 'Private and Public Markets',
         description:
           'Private equity, private credit, infrastructure and real estate as asset classes, alongside listed equities and fixed income.',
       },
       {
+        tag: 'Private clients & families',
         title: 'Wealth Management',
         description:
           'Financial planning, tailored portfolio management, estate planning and risk management for individuals and families.',
       },
       {
+        tag: 'Values-aligned',
         title: 'Sharia-Compliant Solutions',
         description:
           'Investment solutions designed to align with Islamic principles and ethical values, with their compliance reviewed.',
       },
       {
+        tag: 'Network & access',
         title: 'Capital Introduction',
         description:
           'Connecting capital with opportunities across the region and beyond, with care for both sides of each introduction.',
@@ -191,21 +206,21 @@ export const site = {
         title: 'Curate',
         description:
           'We bring forward a small number of exclusive opportunities rather than chasing every idea that appears.',
-        drawing: 'rough',
+        drawing: 'converge',
       },
       {
         number: '02',
         title: 'Assess',
         description:
           'Each opportunity is examined for its structure, its risks, its historical performance and its future potential.',
-        drawing: 'plan',
+        drawing: 'matrix',
       },
       {
         number: '03',
         title: 'Select',
         description:
           'We choose with discipline, and we stay engaged with the people who make the decisions after the investment is made.',
-        drawing: 'pair',
+        drawing: 'ascent',
       },
     ] satisfies ApproachStep[],
   },

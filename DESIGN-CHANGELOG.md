@@ -276,3 +276,40 @@ Evidence: `design-review/client-feedback-capitalam/` (desktop and mobile hero, h
 
 ### Logo
 - Unchanged. Straight arrow and geometry as in v5.
+
+---
+
+## Total redesign "Meridian" (v9)
+
+Status: built, QA'd and committed. **Not deployed** — awaiting Furqan's review. Live site unchanged.
+
+Model: DeepSeek V4.1 Flash.
+
+Evidence: `design-review/total-redesign-deepseek/` (desktop and mobile: hero, header, every section, footer, mobile menu, Dr. K dialog, 404, favicon, OG image, hero artwork).
+
+### Visual system
+- **Palette:** deep navy (#050b16 to #0c1c35), silver (#c9d3e0), ivory (#f3f1ea) and platinum (#f3f2ee). Every section uses a multi-stop gradient surface (`surface-night`, `surface-platinum`, `surface-band`, `surface-abyss`, `panel-glass`) — no flat colour blocks.
+- **Typography:** Cormorant Garamond display and italic accents; Outfit for tracked uppercase labels and body. One type scale: `t-hero`, `t-display`, `t-h2`, `t-h3`, `t-statement`, `t-lead`, `t-body`, `t-small`, `eyebrow`.
+- **Header:** transparent over the hero; a navy gradient bar with a hairline fades in on scroll. Centred logo lockup left, centred nav (About, Strategies, Team, Contact), outlined Investor access button, restyled full-screen mobile menu.
+- **Hero:** full-bleed generated navy/silver abstract (rising arcs, grain, light bloom), centred eyebrow, stacked silver mark and MAIHAN CAPITAL wordmark, glowing hairline, serif headline "Disciplined investing / for long-term growth" (italic second line), subline, outlined "Our approach →" button, silver wave SVG with slow drift, city line and scroll cue. Reduced motion stops all motion.
+- **About:** platinum opening, a full-bleed navy vision statement band between hairlines, audiences and principles set as hairlines.
+- **Strategies:** six services in a two-column ledger with index, tag, serif title and description. No imagery.
+- **Approach:** three steps (Curate, Assess, Select) with new finance-abstract line drawings (converge, matrix, ascent). Old gem-cut drawings removed (`lib/gem-geometry.ts` deleted).
+- **Leadership:** portraits with hairline rings and quiet hover; Dr. Kongkiat Opaswongkarn keeps the KO monogram, public-source note and source links; no portrait.
+- **Contact:** deep navy with decorative silver arcs, hairline office entries, glass form panel, underline fields, silver submit button.
+- **Footer and 404:** deep abyss gradients, glowing top hairline, refined type.
+
+### Content
+- New hero copy (original): "Disciplined investing for long-term growth"; subline "An investment group serving private clients, family offices, institutions and corporates — from Dubai and Bangkok."
+- Service tags added (Governance & policy, Manager selection, Multi-asset, Private clients & families, Values-aligned, Network & access).
+- All gemstone, metals and News copy and imagery removed. The only remaining "Jewelry" string is the Bangkok office building name in its address.
+- Logo geometry, routes, contact fallback, env vars and the Dr. K profile are unchanged.
+
+### QA
+- `npm run typecheck`: clean. `npm run build`: clean.
+- Design suite: 36/36. Gate checks: 16/16. axe-core: 0 violations across all tested states (desktop, dialog, form validation, delivery error, mobile, menu, 404). Zero console errors, page errors or failed requests. No overflow 320–1920px.
+- Lighthouse (final build): desktop 100 / 100 / 100 / 100; mobile 97 / 100 / 100 / 100 (LCP 0.9 s, TBT 190 ms, CLS 0). Some repeated mobile runs on this host showed host-level main-thread stalls (unattributable long tasks) while other apps were busy.
+
+### Flags for the client
+- Confirm that Maihan offers all six listed services (wording drafted from the brief).
+- Confirm whether Dr. K should remain in the Leadership grid; a portrait needs written permission.

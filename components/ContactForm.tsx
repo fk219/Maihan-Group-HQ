@@ -121,7 +121,7 @@ export default function ContactForm() {
       <p className="t-small mt-3 text-slate">{contact.requiredHint}</p>
 
       {status === 'success' ? (
-        <div role="status" className="mt-14 border-t border-ivory/14 pt-12">
+        <div role="status" className="mt-10 border-t border-ivory/12 pt-10">
           <h4
             ref={successRef}
             tabIndex={-1}
@@ -135,7 +135,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={startAnother}
-            className="group mt-10 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 pb-1 text-sm text-ivory transition-colors duration-500 hover:border-brass hover:text-brass"
+            className="link-arrow mt-8 border-b border-ivory/30 pb-1 text-sm text-ivory transition-colors duration-500 hover:border-silver hover:text-silver-bright"
           >
             {contact.sendAnother}
             <span
@@ -153,7 +153,7 @@ export default function ContactForm() {
           onChange={clearOldStatus}
           aria-busy={status === 'sending'}
           noValidate
-          className="relative mt-14"
+          className="relative mt-10"
         >
           {/* Honeypot: hidden from people, visible to bots. */}
           <div
@@ -170,7 +170,7 @@ export default function ContactForm() {
             />
           </div>
 
-          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="name" className={labelClass}>
                 {contact.labels.name}
@@ -272,7 +272,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="inline-flex min-h-12 w-fit items-center justify-center gap-3 btn-ivory px-9 py-4 text-[11px] font-medium uppercase tracking-[0.26em] text-obsidian transition-colors duration-500 hover:bg-ivory/85 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-silver inline-flex min-h-12 w-fit items-center justify-center gap-3 whitespace-nowrap px-8 py-4 text-[11px] font-medium uppercase tracking-[0.26em] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === 'sending' ? contact.sending : contact.submit}
             </button>
@@ -286,7 +286,7 @@ export default function ContactForm() {
                 <p className="t-small text-alert">{feedback}</p>
                 <a
                   href={fallbackMailto}
-                  className="group eyebrow mt-3 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory underline decoration-ivory/40 underline-offset-8 transition-colors duration-500 hover:text-brass hover:decoration-brass"
+                  className="group eyebrow mt-3 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory underline decoration-ivory/40 underline-offset-8 transition-colors duration-500 hover:text-silver-bright hover:decoration-silver"
                 >
                   {contact.errorEmailCta}
                   <span

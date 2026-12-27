@@ -4,7 +4,9 @@
 
 **Live production:** https://maihan-capital.vercel.app — Vercel project `fkodelabs/maihan-capital` under the **FKodeLabs** team (`fkodelabs@gmail.com` account), deployed 24 December 2026. Live screenshot: [`docs/maihan-capital-live.png`](docs/maihan-capital-live.png).
 
-Single-page website for **Maihan Capital**, a Dubai-based investment group working in gemstones and precious metals through its two divisions, **Maihan Gems** and **Maihan Metals**.
+> **Pending review — not deployed (27 December 2026):** the working tree carries a total redesign ("Meridian": deep navy, silver and platinum; centred mark, serif headline and silver waves in the hero; Intro → Strategies → Approach → Leadership → Contact; gemstone and metals content removed). It has been built, QA'd and reviewed from local screenshots only. The live site has **not** been updated with it. See `DESIGN-CHANGELOG.md` (v9) and `MERGE-NOTES.md` §21.
+
+Single-page website for **Maihan Capital**, a Dubai-based investment group. Disciplined investing for long-term growth, with services for private clients, family offices, institutions and corporates.
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Framer Motion (lazy mobile menu only), React Hook Form + Zod, and a Resend Server Action.
 

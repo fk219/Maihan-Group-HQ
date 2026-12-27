@@ -113,27 +113,19 @@ export default function Navbar() {
 
   return (
     <div ref={wrapperRef}>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-700 ease-quiet ${
-          solid ? 'header-solid' : 'border-b border-transparent bg-transparent'
-        }`}
-      >
-        <div className="container-x flex h-20 items-center justify-between gap-6">
+      <header className={`site-header fixed inset-x-0 top-0 z-50 ${solid ? 'is-solid' : ''}`}>
+        <div className="container-x relative flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
           <a
             href="#top"
             onClick={() => closeMenu()}
             className="relative flex shrink-0 items-center"
           >
-            <Logo
-              id="logo-header"
-              layout="horizontal"
-              className="h-14 w-auto md:h-16"
-            />
+            <Logo id="logo-header" layout="horizontal" className="h-11 w-auto md:h-12" />
           </a>
 
           <nav
             aria-label={site.a11y.primaryNav}
-            className="hidden items-center gap-7 lg:flex xl:gap-9"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex xl:gap-10"
           >
             {site.nav.map((item) => {
               const current = activeSection === item.href.slice(1);
@@ -142,8 +134,8 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={current ? 'location' : undefined}
-                  className={`nav-link eyebrow text-[11px] transition-colors duration-500 hover:text-ivory ${
-                    current ? 'is-active text-ivory' : 'text-ivory/70'
+                  className={`nav-link eyebrow text-[11px] transition-colors duration-500 ${
+                    current ? 'is-active text-ivory' : 'text-ivory/70 hover:text-ivory'
                   }`}
                 >
                   {item.label}
@@ -154,7 +146,7 @@ export default function Navbar() {
 
           <a
             href={site.investorAccess.href}
-            className="cta-outline hidden shrink-0 items-center px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.24em] lg:inline-flex"
+            className="btn-outline hidden shrink-0 items-center justify-center px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.24em] lg:inline-flex"
           >
             {site.investorAccess.label}
           </a>

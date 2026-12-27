@@ -8,8 +8,8 @@ type SectionHeadingProps = {
 };
 
 /**
- * Shared section opening: a tracked eyebrow, a large quiet headline with an
- * italic accent, and an optional lead paragraph. Always left aligned.
+ * Shared section opening: a tracked eyebrow with a short silver rule, a large
+ * quiet serif headline with an italic accent, and an optional lead paragraph.
  */
 export default function SectionHeading({
   id,
@@ -23,12 +23,18 @@ export default function SectionHeading({
 
   return (
     <div className="max-w-3xl">
-      <p className={`eyebrow ${dark ? 'text-brass' : 'text-brass-ink'}`}>{eyebrow}</p>
-      <h2 id={id} className={`t-h2 mt-7 ${dark ? 'text-ivory' : 'text-ink'}`}>
+      <p className={`eyebrow flex items-center gap-4 ${dark ? 'text-silver' : 'text-silver-ink'}`}>
+        <span
+          className={`h-px w-8 ${dark ? 'bg-silver/50' : 'bg-silver-ink/45'}`}
+          aria-hidden="true"
+        />
+        {eyebrow}
+      </p>
+      <h2 id={id} className={`t-h2 mt-6 ${dark ? 'text-ivory' : 'text-ink'}`}>
         {title} <em className="italic">{accent}</em>
       </h2>
       {intro ? (
-        <p className={`t-lead mt-8 max-w-xl ${dark ? 'text-mist' : 'text-ink-soft'}`}>{intro}</p>
+        <p className={`t-lead mt-7 max-w-xl ${dark ? 'text-mist' : 'text-ink-soft'}`}>{intro}</p>
       ) : null}
     </div>
   );

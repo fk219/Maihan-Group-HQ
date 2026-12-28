@@ -1,14 +1,16 @@
 import Image from 'next/image';
+import Emblem from '@/components/Emblem';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 
 /**
- * Editorial split hero on a deep navy field of silver meridians. The copy
- * sits left: eyebrow, masked serif headline, subline, an outlined call to
- * action and a quiet secondary link. The brand lockup sits right above a
- * glowing hairline and the principles line (first on mobile). Silver waves
- * rest at the foot behind the city line and scroll cue. Motion is CSS only
- * and stops under reduced motion; content is never hidden.
+ * Editorial hero on a deep navy field of silver meridians. On desktop the
+ * copy sits left (eyebrow, masked serif headline, subline, outlined call to
+ * action and a quiet secondary link) and a silver medallion emblem sits
+ * right: the mark inside engraved rings, the wordmark beneath, a glowing
+ * hairline and the principles line. On mobile the emblem gives way to the
+ * typography alone. Silver waves rest at the foot behind the city line and
+ * scroll cue. Motion is CSS only and stops under reduced motion.
  */
 export default function Hero() {
   const { hero } = site;
@@ -34,24 +36,7 @@ export default function Hero() {
       <div className="hero-veil" aria-hidden="true" />
 
       <div className="container-x relative z-10 flex flex-1 items-center pb-24 pt-24 lg:pb-20 lg:pt-32">
-        <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Lockup: right column on desktop, first on mobile. */}
-          <div
-            className="hero-rise hero-lockup lg:col-span-4 lg:col-start-9 lg:row-start-1"
-            style={{ animationDelay: '0.38s' }}
-          >
-            <Logo
-              id="logo-hero"
-              layout="stacked"
-              className="h-auto w-[min(58vw,15.5rem)] lg:w-full lg:max-w-[20rem]"
-            />
-            <div
-              className="hairline-glow mt-7 w-full max-w-[15.5rem] lg:mt-8 lg:max-w-[18rem]"
-              aria-hidden="true"
-            />
-            <p className="eyebrow mt-5 text-[10px] text-slate">{hero.principles}</p>
-          </div>
-
+        <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-6">
           {/* Copy: left seven columns on desktop. */}
           <div className="hero-copy lg:col-span-7 lg:col-start-1 lg:row-start-1">
             <div className="hero-rise flex items-center gap-4" style={{ animationDelay: '0.04s' }}>
@@ -109,6 +94,29 @@ export default function Hero() {
                 <span aria-hidden="true">→</span>
               </a>
             </div>
+          </div>
+
+          {/* Medallion: right five columns on desktop only. */}
+          <div
+            className="hero-rise hidden flex-col items-center text-center lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:flex"
+            style={{ animationDelay: '0.34s' }}
+          >
+            <div className="relative aspect-square w-[min(31vw,25rem)]">
+              <div className="emblem-glow absolute inset-0 rounded-full" aria-hidden="true" />
+              <Emblem className="absolute inset-0 h-full w-full" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Logo id="logo-hero" layout="mark" className="emblem-mark h-auto w-[36%]" />
+              </div>
+            </div>
+
+            <p className="hero-wordmark mt-1 font-serif text-[clamp(1.55rem,2.1vw,2rem)] font-light uppercase text-ivory">
+              {site.name}
+            </p>
+            <div
+              className="hairline-glow mt-7 w-full max-w-[17rem]"
+              aria-hidden="true"
+            />
+            <p className="eyebrow mt-5 text-[10px] text-slate">{hero.principles}</p>
           </div>
         </div>
       </div>

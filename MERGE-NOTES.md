@@ -537,3 +537,9 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 - Hero: editorial split with copy left (eyebrow, serif headline at up to 5.2rem, subline, outlined CTA + "Speak with us" link) and silver lockup right with glowing hairline and the principles line. Mobile: lockup, principles, then copy, all left aligned.
 - QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 93/100/100/100 clean run.
 - Screenshots: `design-review/hero-editorial/`. Live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.
+
+### v13 homepage polish and hero medallion (27 Dec 2026, pending review, NOT deployed)
+- Hero right side rebuilt as an engraved silver medallion (Emblem component: guard circles, rotating tick ring, dotted ring, bright arcs, glow) with wordmark, hairline and principles; hidden on mobile so the lockup is not repeated.
+- Homepage: section indices 01–05; vision-band ring ornament; numbered audiences; serif-indexed Strategies entries; larger Approach drawings.
+- QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 94/100/100/100 clean run.
+- Screenshots: `design-review/hero-medallion/`. Live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.

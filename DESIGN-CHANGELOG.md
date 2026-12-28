@@ -385,3 +385,31 @@ Evidence: `design-review/hero-editorial/` (desktop, mobile and 320 px hero; full
 - Typecheck and production build clean.
 - Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors; no horizontal overflow 320–1920 px.
 - Lighthouse (final build): desktop 100 / 100 / 100 / 100 (LCP 0.3 s); mobile 93 / 100 / 100 / 100 on a clean run (LCP 0.9 s, TBT 320 ms, CLS 0). Further mobile runs on this busy host again showed the synthetic host pause and were discarded.
+
+---
+
+## Homepage polish and hero medallion (v13)
+
+Status: built, QA'd, committed and pushed. **Not deployed** — live site unchanged; awaiting Furqan's review.
+
+Model: DeepSeek V4.1 Flash.
+
+Evidence: `design-review/hero-medallion/` (desktop, mobile and 320 px hero; every section, header, footer, menu, Dr. K dialog, 404, favicon).
+
+### Hero right side, rebuilt
+- The floating right-hand lockup is replaced by an engraved silver medallion (`components/Emblem.tsx`): guard circles, a 72-tick ring that rotates very slowly, a dotted inner ring and two bright arcs around the M mark (same Logo geometry), with a soft radial glow behind.
+- Beneath the medallion: the MAIHAN CAPITAL wordmark in tracked serif, the glowing hairline and the principles line.
+- On mobile the medallion is hidden: the header carries the lockup, so the hero is pure typography (eyebrow, headline, subline, actions, waves) and no longer repeats the logo. Hero fits 900 desktop / 844 mobile; 320 px scrolls gently at 685 px.
+
+### Whole-homepage polish
+- Section eyebrows now carry editorial index numerals 01–05 (About, Strategies, Approach, Leadership, Contact).
+- About: the vision band gains a fine concentric-ring ornament on its right (echoing the medallion); audiences are numbered 01–04.
+- Strategies: each entry now uses a larger serif-italic index numeral on the left, title and description beside it.
+- Approach: drawings enlarged slightly; wider left column.
+- Motion unchanged (masked line reveal, draw-in rules, emblem tick rotation/glow/mark float on desktop, sheen and hover micro-interactions), with reduced motion respected.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors; no overflow 320–1920 px.
+- Lighthouse (final build): desktop 100 / 100 / 100 / 100 (LCP 0.3 s, TBT 10 ms); mobile 94 / 100 / 100 / 100 clean run (LCP 0.9 s, TBT 290 ms, CLS 0).
+- An axe issue caught during the pass (an index span wrapped inside a `dl` group) was fixed by moving the index into the `dt` (aria-hidden).

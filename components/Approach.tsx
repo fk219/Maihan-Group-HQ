@@ -19,6 +19,7 @@ export default function Approach() {
             <Reveal>
               <SectionHeading
                 id="approach-heading"
+                index="03"
                 eyebrow={approach.eyebrow}
                 title={approach.title}
                 accent={approach.titleAccent}
@@ -33,8 +34,8 @@ export default function Approach() {
           {approach.steps.map((step) => (
             <li key={step.number} className="border-t border-ink/12 first:border-t-0 first:pt-0">
               <Reveal>
-                <div className="grid gap-8 py-12 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-12 lg:py-16">
-                  <div className="w-36 sm:w-full sm:max-w-[12.5rem]">
+                <div className="grid gap-8 py-12 sm:grid-cols-[12.5rem_1fr] sm:items-center sm:gap-12 lg:py-16">
+                  <div className="w-36 sm:w-full sm:max-w-[13.5rem]">
                     <StepDrawing name={step.drawing} className="h-auto w-full" />
                   </div>
 

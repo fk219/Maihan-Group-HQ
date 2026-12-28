@@ -54,6 +54,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
         <Reveal>
           <SectionHeading
             id="leadership-heading"
+            index="04"
             eyebrow={site.leadership.eyebrow}
             title={site.leadership.title}
             accent={site.leadership.titleAccent}

@@ -32,6 +32,7 @@ export default function Contact() {
           <Reveal>
             <SectionHeading
               id="contact-heading"
+              index="05"
               eyebrow={contact.eyebrow}
               title={contact.title}
               accent={contact.titleAccent}

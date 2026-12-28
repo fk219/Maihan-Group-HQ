@@ -20,7 +20,7 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
             <p className="eyebrow flex items-center gap-4 text-silver-ink">
-              <span className="h-px w-8 bg-silver-ink/45" aria-hidden="true" />
+              <span className="draw-rule h-px w-8 origin-left bg-silver-ink/45" aria-hidden="true" />
               {about.eyebrow}
             </p>
             <h2 id="about-heading" className="t-h2 mt-6">
@@ -40,7 +40,7 @@ export default function About() {
           <div className="container-x grid gap-8 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
             <div className="lg:col-span-3">
               <p className="eyebrow flex items-center gap-4 text-silver">
-                <span className="h-px w-8 bg-silver/50" aria-hidden="true" />
+                <span className="draw-rule h-px w-8 origin-left bg-silver/50" aria-hidden="true" />
                 {about.visionLabel}
               </p>
             </div>
@@ -53,7 +53,7 @@ export default function About() {
       <div className="container-x mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow flex items-center gap-4 text-silver-ink">
-            <span className="h-px w-8 bg-silver-ink/45" aria-hidden="true" />
+            <span className="draw-rule h-px w-8 origin-left bg-silver-ink/45" aria-hidden="true" />
             {about.servesLabel}
           </p>
           <p className="t-body mt-7 max-w-sm text-ink-soft">{body}</p>

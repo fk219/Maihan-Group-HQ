@@ -91,7 +91,7 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                         className="relative flex h-full w-full flex-col items-center justify-center"
                       >
                         <svg
-                          className="pointer-events-none absolute inset-0 h-full w-full"
+                          className="monogram-rings pointer-events-none absolute inset-0 h-full w-full"
                           viewBox="0 0 400 500"
                           preserveAspectRatio="xMidYMid slice"
                           aria-hidden="true"

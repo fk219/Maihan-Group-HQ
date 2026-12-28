@@ -25,7 +25,7 @@ export default function SectionHeading({
     <div className="max-w-3xl">
       <p className={`eyebrow flex items-center gap-4 ${dark ? 'text-silver' : 'text-silver-ink'}`}>
         <span
-          className={`h-px w-8 ${dark ? 'bg-silver/50' : 'bg-silver-ink/45'}`}
+          className={`draw-rule h-px w-8 origin-left ${dark ? 'bg-silver/50' : 'bg-silver-ink/45'}`}
           aria-hidden="true"
         />
         {eyebrow}

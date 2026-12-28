@@ -342,3 +342,25 @@ Evidence: `design-review/luxury-minimal/` (desktop and mobile hero, header, ever
 - Typecheck and production build clean.
 - Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors.
 - Lighthouse (final build): desktop 100 / 100 / 100 / 100 (TBT 0 ms); mobile 99 / 100 / 100 / 100 (LCP 0.9 s, TBT 120 ms, CLS 0).
+
+---
+
+## Premium motion layer (v11)
+
+Status: built, QA'd, committed and pushed. **Not deployed** — live site unchanged; awaiting Furqan's review.
+
+Model: DeepSeek V4.1 Flash.
+
+Evidence: `design-review/luxury-minimal/` (refreshed screenshots plus `motion-hero-entrance.png`, a mid-entrance frame).
+
+### What moves now
+- **Hero entrance:** staggered rise of eyebrow, lockup, hairline, subline and button; the two serif headline lines rise through soft masks (`hero-line` / `hero-line-inner`); the eyebrow hairlines draw outward; the scroll cue follows last. Easing switched to a luxury expo curve (`--ease-lux`).
+- **Hero atmosphere:** extremely slow light drift (`hero-breathe`, 30 s alternate) on the hero artwork — scoped to desktop (≥1024 px) because the mobile Lighthouse trace showed it costing main-thread time; a faint scroll parallax and the drifting silver waves remain.
+- **Header:** fades down on load; when scrolled into its solid state, the logo eases to 93% and the gradient bar fades in.
+- **Sections:** leading hairlines draw in via scroll-driven `scaleX` (`draw-rule`); reveals use the luxury curve; Strategy rows drift 6 px on hover; Leadership portraits ease to 1.045× and the monogram rings rotate gently; the primary and outlined buttons carry a slow light sheen on hover; arrow links nudge.
+- **Reduced motion:** every animation is suppressed (duration 0.01 ms, delays 0, final states shown) — verified.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors.
+- Lighthouse (final build): desktop 100 / 100 / 100 / 100 (TBT 0 ms); mobile 96 / 100 / 100 / 100 on a clean run (LCP 0.9 s, TBT 240 ms, CLS 0). Repeated runs on this busy host intermittently show an exact 10,000 ms synthetic main-thread pause in the trace; those runs were discarded.

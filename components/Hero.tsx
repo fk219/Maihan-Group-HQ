@@ -37,9 +37,9 @@ export default function Hero() {
           className="hero-rise flex items-center gap-4"
           style={{ animationDelay: '0.04s' }}
         >
-          <span className="h-px w-8 bg-silver/40 sm:w-10" aria-hidden="true" />
+          <span className="hero-rule-r h-px w-8 origin-right bg-silver/40 sm:w-10" aria-hidden="true" />
           <p className="eyebrow text-[10px] text-silver/85">{hero.eyebrow}</p>
-          <span className="h-px w-8 bg-silver/40 sm:w-10" aria-hidden="true" />
+          <span className="hero-rule-l h-px w-8 origin-left bg-silver/40 sm:w-10" aria-hidden="true" />
         </div>
 
         <div
@@ -55,14 +55,20 @@ export default function Hero() {
           aria-hidden="true"
         />
 
-        <h1
-          id="hero-heading"
-          className="hero-rise t-hero mt-8 max-w-4xl text-ivory sm:mt-9 lg:mt-9"
-          style={{ animationDelay: '0.3s' }}
-        >
-          {hero.titleTop}{' '}
-          <br className="hidden sm:block" />
-          <em className="italic text-silver-bright">{hero.titleAccent}</em>
+        <h1 id="hero-heading" className="t-hero mt-8 max-w-4xl text-ivory sm:mt-9 lg:mt-9">
+          <span className="hero-line">
+            <span className="hero-line-inner" style={{ animationDelay: '0.28s' }}>
+              {hero.titleTop}
+            </span>
+          </span>{' '}
+          <span className="hero-line">
+            <em
+              className="hero-line-inner italic text-silver-bright"
+              style={{ animationDelay: '0.42s' }}
+            >
+              {hero.titleAccent}
+            </em>
+          </span>
         </h1>
 
         <p

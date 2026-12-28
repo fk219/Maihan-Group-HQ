@@ -120,7 +120,7 @@ export default function Navbar() {
             onClick={() => closeMenu()}
             className="relative flex shrink-0 items-center"
           >
-            <Logo id="logo-header" layout="horizontal" className="h-11 w-auto md:h-12" />
+            <Logo id="logo-header" layout="horizontal" className="header-logo h-11 w-auto md:h-12" />
           </a>
 
           <nav

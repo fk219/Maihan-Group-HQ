@@ -37,7 +37,7 @@ export default function Strategies() {
           {strategies.items.map((item, index) => (
             <li key={item.title}>
               <Reveal>
-                <div className="group border-t border-ivory/12 py-9 transition-colors duration-500 hover:border-silver/40 lg:py-11">
+                <div className="ledger-item group border-t border-ivory/12 py-9 transition-colors duration-500 hover:border-silver/40 lg:py-11">
                   <span className="eyebrow text-[10px] text-slate">
                     {String(index + 1).padStart(2, '0')}
                   </span>

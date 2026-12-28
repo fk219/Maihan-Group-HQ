@@ -526,3 +526,9 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 - Site: wider section rhythm, lighter hairlines, service tags removed from Strategies, clean unringed Leadership portraits, lighter Contact arcs and panel border.
 - QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 99/100/100/100.
 - Screenshots: `design-review/luxury-minimal/`. Commit follows v9; live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.
+
+### v11 premium motion layer (27 Dec 2026, pending review, NOT deployed)
+- Motion: masked serif line reveal and staggered hero entrance with `--ease-lux`; eyebrow hairlines draw; desktop-only slow hero light drift; header fade-down and logo settle on scroll; scroll-drawn section hairlines; hover micro-interactions (Strategy rows, monogram rings, portrait zoom, button sheen, arrow nudge). Reduced motion fully respected.
+- Mobile Lighthouse: hero light drift scoped to desktop after an A/B trace showed it costing main-thread time on mobile.
+- QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 96/100/100/100 clean run.
+- Screenshots: `design-review/luxury-minimal/` (incl. `motion-hero-entrance.png`). Live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.

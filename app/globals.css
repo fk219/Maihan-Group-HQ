@@ -107,10 +107,9 @@
 .t-hero {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(2.5rem, 1.05rem + 4.6vw, 4.7rem);
-  line-height: 1.02;
-  letter-spacing: -0.018em;
-  text-wrap: balance;
+  font-size: clamp(1.95rem, 0.9rem + 6vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .t-display {
@@ -277,8 +276,9 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 58% 42% at 50% 43%, rgba(165, 195, 230, 0.12) 0%, rgba(165, 195, 230, 0) 72%),
-    linear-gradient(180deg, rgba(4, 10, 20, 0.76) 0%, rgba(4, 10, 20, 0.22) 20%, rgba(4, 10, 20, 0) 44%, rgba(4, 10, 20, 0.3) 68%, rgba(3, 8, 17, 0.92) 94%, #040a13 100%);
+    radial-gradient(ellipse 42% 40% at 76% 47%, rgba(165, 195, 230, 0.16) 0%, rgba(165, 195, 230, 0) 70%),
+    linear-gradient(90deg, rgba(4, 10, 20, 0.86) 0%, rgba(4, 10, 20, 0.58) 40%, rgba(4, 10, 20, 0.16) 66%, rgba(4, 10, 20, 0) 82%),
+    linear-gradient(180deg, rgba(4, 10, 20, 0.74) 0%, rgba(4, 10, 20, 0.2) 20%, rgba(4, 10, 20, 0) 44%, rgba(4, 10, 20, 0.28) 68%, rgba(3, 8, 17, 0.92) 94%, #040a13 100%);
 }
 .hero-veil::after {
   content: "";

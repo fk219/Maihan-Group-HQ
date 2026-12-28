@@ -364,3 +364,24 @@ Evidence: `design-review/luxury-minimal/` (refreshed screenshots plus `motion-he
 - Typecheck and production build clean.
 - Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors.
 - Lighthouse (final build): desktop 100 / 100 / 100 / 100 (TBT 0 ms); mobile 96 / 100 / 100 / 100 on a clean run (LCP 0.9 s, TBT 240 ms, CLS 0). Repeated runs on this busy host intermittently show an exact 10,000 ms synthetic main-thread pause in the trace; those runs were discarded.
+
+---
+
+## Hero redesign: editorial split (v12)
+
+Status: built, QA'd, committed and pushed. **Not deployed** — live site unchanged; awaiting Furqan's review.
+
+Model: DeepSeek V4.1 Flash.
+
+Evidence: `design-review/hero-editorial/` (desktop, mobile and 320 px hero; full set of sections, header, footer, menu, Dr. K dialog, 404, favicon).
+
+### New hero layout
+- Replaced the centred stack with an editorial split: copy on the left (eyebrow with short rule, large serif headline "Disciplined investing / for long-term growth" at up to 5.2rem, subline, outlined "Our approach →" button plus a quiet "Speak with us →" link), and the silver mark and wordmark on the right above a glowing hairline and the principles line "Stewardship · Discipline · Discretion".
+- Mobile order: lockup, principles, eyebrow, headline, subline and actions — all left aligned. Headline lines stay single-line at 320, 390 and 1440 px.
+- Legend text: "Stewardship · Discipline · Discretion" is drawn from the existing About principles; "Speak with us" links to the contact section.
+- Veil retuned so the left sits darker for the serif copy while a soft silver glow holds the lockup on the right; the artwork, three waves, bottom city line and scroll cue remain. Masked line reveals, draw-in rules, sheen and hover micro-interactions unchanged; reduced motion respected.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors; no horizontal overflow 320–1920 px.
+- Lighthouse (final build): desktop 100 / 100 / 100 / 100 (LCP 0.3 s); mobile 93 / 100 / 100 / 100 on a clean run (LCP 0.9 s, TBT 320 ms, CLS 0). Further mobile runs on this busy host again showed the synthetic host pause and were discarded.

@@ -93,6 +93,8 @@ export const site = {
       'An investment group serving private clients, family offices, institutions and corporates — from Dubai and Bangkok.',
     cta: 'Our approach',
     ctaHref: '#approach',
+    secondaryCta: 'Speak with us',
+    principles: 'Stewardship · Discipline · Discretion',
     scrollLabel: 'Scroll',
     cities: 'Dubai · Bangkok',
     image: {

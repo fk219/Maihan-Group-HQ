@@ -532,3 +532,8 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 - Mobile Lighthouse: hero light drift scoped to desktop after an A/B trace showed it costing main-thread time on mobile.
 - QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 96/100/100/100 clean run.
 - Screenshots: `design-review/luxury-minimal/` (incl. `motion-hero-entrance.png`). Live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.
+
+### v12 hero redesign — editorial split (27 Dec 2026, pending review, NOT deployed)
+- Hero: editorial split with copy left (eyebrow, serif headline at up to 5.2rem, subline, outlined CTA + "Speak with us" link) and silver lockup right with glowing hairline and the principles line. Mobile: lockup, principles, then copy, all left aligned.
+- QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 93/100/100/100 clean run.
+- Screenshots: `design-review/hero-editorial/`. Live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.

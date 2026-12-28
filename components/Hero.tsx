@@ -3,11 +3,12 @@ import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 
 /**
- * Full-bleed navy hero. A quiet abstract field of silver meridians sits behind
- * a centred stack: eyebrow, the silver mark and wordmark, a fine glowing
- * hairline, the serif headline, a short subline and one outlined call to
- * action. Three silver waves rest at the foot around a single scroll cue.
- * Motion is CSS only and stops under reduced motion; content is never hidden.
+ * Editorial split hero on a deep navy field of silver meridians. The copy
+ * sits left: eyebrow, masked serif headline, subline, an outlined call to
+ * action and a quiet secondary link. The brand lockup sits right above a
+ * glowing hairline and the principles line (first on mobile). Silver waves
+ * rest at the foot behind the city line and scroll cue. Motion is CSS only
+ * and stops under reduced motion; content is never hidden.
  */
 export default function Hero() {
   const { hero } = site;
@@ -27,70 +28,89 @@ export default function Hero() {
           priority
           quality={84}
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[60%_45%]"
         />
       </div>
       <div className="hero-veil" aria-hidden="true" />
 
-      <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pb-24 pt-28 text-center lg:pb-28 lg:pt-32">
-        <div
-          className="hero-rise flex items-center gap-4"
-          style={{ animationDelay: '0.04s' }}
-        >
-          <span className="hero-rule-r h-px w-8 origin-right bg-silver/40 sm:w-10" aria-hidden="true" />
-          <p className="eyebrow text-[10px] text-silver/85">{hero.eyebrow}</p>
-          <span className="hero-rule-l h-px w-8 origin-left bg-silver/40 sm:w-10" aria-hidden="true" />
-        </div>
-
-        <div
-          className="hero-rise mt-8 w-[min(58vw,19rem)] sm:mt-9 sm:w-[min(40vw,20.5rem)] lg:mt-9 lg:w-[min(26vw,20.5rem)]"
-          style={{ animationDelay: '0.12s' }}
-        >
-          <Logo id="logo-hero" layout="stacked" className="h-auto w-full" />
-        </div>
-
-        <div
-          className="hairline-glow hero-rise mt-8 w-full max-w-xs lg:mt-8"
-          style={{ animationDelay: '0.22s' }}
-          aria-hidden="true"
-        />
-
-        <h1 id="hero-heading" className="t-hero mt-8 max-w-4xl text-ivory sm:mt-9 lg:mt-9">
-          <span className="hero-line">
-            <span className="hero-line-inner" style={{ animationDelay: '0.28s' }}>
-              {hero.titleTop}
-            </span>
-          </span>{' '}
-          <span className="hero-line">
-            <em
-              className="hero-line-inner italic text-silver-bright"
-              style={{ animationDelay: '0.42s' }}
-            >
-              {hero.titleAccent}
-            </em>
-          </span>
-        </h1>
-
-        <p
-          className="hero-rise t-lead mx-auto mt-6 max-w-xl text-mist"
-          style={{ animationDelay: '0.4s' }}
-        >
-          {hero.subline}
-        </p>
-
-        <a
-          href={hero.ctaHref}
-          className="btn-outline hero-rise group mt-8 inline-flex min-h-12 items-center justify-center gap-3 px-9 py-4 text-[10.5px] font-medium uppercase tracking-[0.3em] lg:mt-9"
-          style={{ animationDelay: '0.5s' }}
-        >
-          {hero.cta}
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-500 ease-quiet group-hover:translate-x-1"
+      <div className="container-x relative z-10 flex flex-1 items-center pb-24 pt-24 lg:pb-20 lg:pt-32">
+        <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Lockup: right column on desktop, first on mobile. */}
+          <div
+            className="hero-rise hero-lockup lg:col-span-4 lg:col-start-9 lg:row-start-1"
+            style={{ animationDelay: '0.38s' }}
           >
-            →
-          </span>
-        </a>
+            <Logo
+              id="logo-hero"
+              layout="stacked"
+              className="h-auto w-[min(58vw,15.5rem)] lg:w-full lg:max-w-[20rem]"
+            />
+            <div
+              className="hairline-glow mt-7 w-full max-w-[15.5rem] lg:mt-8 lg:max-w-[18rem]"
+              aria-hidden="true"
+            />
+            <p className="eyebrow mt-5 text-[10px] text-slate">{hero.principles}</p>
+          </div>
+
+          {/* Copy: left seven columns on desktop. */}
+          <div className="hero-copy lg:col-span-7 lg:col-start-1 lg:row-start-1">
+            <div className="hero-rise flex items-center gap-4" style={{ animationDelay: '0.04s' }}>
+              <span
+                className="hero-rule-l h-px w-10 origin-left bg-silver/50"
+                aria-hidden="true"
+              />
+              <p className="eyebrow text-[10px] text-silver/85">{hero.eyebrow}</p>
+            </div>
+
+            <h1 id="hero-heading" className="t-hero mt-7 text-ivory lg:mt-9">
+              <span className="hero-line">
+                <span className="hero-line-inner" style={{ animationDelay: '0.18s' }}>
+                  {hero.titleTop}
+                </span>
+              </span>{' '}
+              <span className="hero-line">
+                <em
+                  className="hero-line-inner italic text-silver-bright"
+                  style={{ animationDelay: '0.32s' }}
+                >
+                  {hero.titleAccent}
+                </em>
+              </span>
+            </h1>
+
+            <p
+              className="hero-rise t-lead mt-7 max-w-xl text-mist lg:mt-8"
+              style={{ animationDelay: '0.46s' }}
+            >
+              {hero.subline}
+            </p>
+
+            <div
+              className="hero-rise mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-10"
+              style={{ animationDelay: '0.58s' }}
+            >
+              <a
+                href={hero.ctaHref}
+                className="btn-outline group inline-flex min-h-12 items-center justify-center gap-3 px-9 py-4 text-[10.5px] font-medium uppercase tracking-[0.3em]"
+              >
+                {hero.cta}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-500 ease-quiet group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+              <a
+                href="#contact"
+                className="link-arrow eyebrow text-[10px] text-ivory/70 transition-colors duration-500 hover:text-ivory"
+              >
+                {hero.secondaryCta}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="hero-wave" aria-hidden="true">
@@ -137,20 +157,22 @@ export default function Hero() {
         </svg>
       </div>
 
-      <a
-        href="#about"
-        aria-label={site.a11y.scrollToAbout}
-        className="hero-rise absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2.5 text-slate transition-colors duration-500 hover:text-ivory lg:bottom-7"
-        style={{ animationDelay: '0.7s' }}
-      >
-        <span className="eyebrow text-[9px]">{hero.scrollLabel}</span>
-        <span
-          className="relative block h-9 w-px overflow-hidden bg-ivory/15"
-          aria-hidden="true"
+      <div className="container-x relative z-10 flex items-center justify-between gap-6 pb-6 pt-4 lg:pb-8">
+        <p className="eyebrow text-[10px] text-slate">{hero.cities}</p>
+        <a
+          href="#about"
+          aria-label={site.a11y.scrollToAbout}
+          className="group flex items-center gap-3 text-slate transition-colors duration-500 hover:text-ivory"
         >
-          <span className="scroll-line absolute inset-0 block bg-silver" />
-        </span>
-      </a>
+          <span className="eyebrow text-[10px]">{hero.scrollLabel}</span>
+          <span
+            className="relative block h-8 w-px overflow-hidden bg-ivory/15"
+            aria-hidden="true"
+          >
+            <span className="scroll-line absolute inset-0 block bg-silver" />
+          </span>
+        </a>
+      </div>
     </section>
   );
 }

@@ -313,3 +313,32 @@ Evidence: `design-review/total-redesign-deepseek/` (desktop and mobile: hero, he
 ### Flags for the client
 - Confirm that Maihan offers all six listed services (wording drafted from the brief).
 - Confirm whether Dr. K should remain in the Leadership grid; a portrait needs written permission.
+
+---
+
+## Luxury-minimal refinement (v10)
+
+Status: built, QA'd, committed and pushed. **Not deployed** — live site unchanged; awaiting Furqan's review.
+
+Model: DeepSeek V4.1 Flash.
+
+Evidence: `design-review/luxury-minimal/` (desktop and mobile hero, header, every section, footer, menu, Dr. K dialog, 404, favicon, OG image, hero artwork).
+
+### Hero
+- Quieter artwork: deeper navy field, fewer and finer silver meridians, softer light, smaller grain.
+- Calmer stack: eyebrow with short hairlines, slightly smaller silver mark and wordmark, softer glowing hairline, serif headline at a more restrained scale (`t-hero` max 4.7rem), two-line subline, outlined "Our approach →" button.
+- Bottom row removed. A single centred scroll cue (label plus drawing hairline) sits under the waves.
+- Waves reduced from four curves to three, lower and lighter.
+
+### Site-wide refinements
+- Section rhythm widened (`section-y` up to 11rem). Headings slightly smaller and set with more air; hairline alphas lightened.
+- Strategies: service tags removed; each entry now carries only its index, serif title and description.
+- Leadership: card rings and bottom image overlays removed for clean portraits; monogram plate unchanged in spirit.
+- Contact: decorative arcs lightened; form panel border softened.
+- Outlined buttons and links: lighter borders, softer hover glow.
+- Copy, logo geometry, routes and Dr. K profile unchanged.
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors.
+- Lighthouse (final build): desktop 100 / 100 / 100 / 100 (TBT 0 ms); mobile 99 / 100 / 100 / 100 (LCP 0.9 s, TBT 120 ms, CLS 0).

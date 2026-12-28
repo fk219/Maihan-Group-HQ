@@ -75,25 +75,15 @@ export default function Leadership({ team }: { team: TeamMember[] }) {
                 className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.333rem)]"
               >
                 <article className="group flex h-full flex-col">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-navy-2 ring-1 ring-inset ring-ivory/10 transition-[box-shadow] duration-700 group-hover:ring-silver/30">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-navy-2">
                     {member.photo ? (
-                      <>
-                        <Image
-                          src={member.photo}
-                          alt={member.photoAlt}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="image-hover object-cover object-top"
-                        />
-                        <div
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3"
-                          style={{
-                            background:
-                              'linear-gradient(0deg, rgba(8,19,38,0.72) 0%, rgba(8,19,38,0) 100%)',
-                          }}
-                          aria-hidden="true"
-                        />
-                      </>
+                      <Image
+                        src={member.photo}
+                        alt={member.photoAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="image-hover object-cover object-top"
+                      />
                     ) : (
                       <div
                         role="img"

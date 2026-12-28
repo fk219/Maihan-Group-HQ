@@ -520,3 +520,9 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 3. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
 4. Dr. K: confirm his public title and whether he belongs in the Leadership grid; portrait requires written permission.
 5. Legal pages (counsel review) and copy approval; services wording confirmation.
+
+### v10 luxury-minimal refinement (27 Dec 2026, pending review, NOT deployed)
+- Hero: quieter artwork, smaller lockup, softer hairline glow, restrained headline scale, three waves, centred scroll cue; bottom row removed.
+- Site: wider section rhythm, lighter hairlines, service tags removed from Strategies, clean unringed Leadership portraits, lighter Contact arcs and panel border.
+- QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 99/100/100/100.
+- Screenshots: `design-review/luxury-minimal/`. Commit follows v9; live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.

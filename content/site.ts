@@ -8,7 +8,6 @@ export type NavItem = { label: string; href: string };
 export type SiteImage = { src: string; alt: string };
 
 export type Service = {
-  tag: string;
   title: string;
   description: string;
 };
@@ -157,37 +156,31 @@ export const site = {
     note: 'Each mandate is shaped around the client’s objectives, time horizon and circumstances.',
     items: [
       {
-        tag: 'Governance & policy',
         title: 'Outsourced Investment Office',
         description:
           'Investment policy, asset allocation, manager selection and performance reporting, run as one disciplined process.',
       },
       {
-        tag: 'Manager selection',
         title: 'Curated Fund Access',
         description:
           'Access to funds selected through a rigorous, repeatable review of strategy, people and process.',
       },
       {
-        tag: 'Multi-asset',
         title: 'Private and Public Markets',
         description:
           'Private equity, private credit, infrastructure and real estate as asset classes, alongside listed equities and fixed income.',
       },
       {
-        tag: 'Private clients & families',
         title: 'Wealth Management',
         description:
           'Financial planning, tailored portfolio management, estate planning and risk management for individuals and families.',
       },
       {
-        tag: 'Values-aligned',
         title: 'Sharia-Compliant Solutions',
         description:
           'Investment solutions designed to align with Islamic principles and ethical values, with their compliance reviewed.',
       },
       {
-        tag: 'Network & access',
         title: 'Capital Introduction',
         description:
           'Connecting capital with opportunities across the region and beyond, with care for both sides of each introduction.',

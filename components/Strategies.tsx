@@ -38,12 +38,9 @@ export default function Strategies() {
             <li key={item.title}>
               <Reveal>
                 <div className="group border-t border-ivory/12 py-9 transition-colors duration-500 hover:border-silver/40 lg:py-11">
-                  <div className="flex items-baseline justify-between gap-6">
-                    <span className="eyebrow text-[10px] text-slate">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="eyebrow text-right text-[10px] text-silver/80">{item.tag}</span>
-                  </div>
+                  <span className="eyebrow text-[10px] text-slate">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <h3 className="t-h3 mt-6 transition-colors duration-500 group-hover:text-silver-bright">
                     {item.title}
                   </h3>

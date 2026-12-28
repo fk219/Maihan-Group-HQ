@@ -15,12 +15,12 @@ export default function Contact() {
     >
       {/* Quiet silver arcs, echoing the hero waves. */}
       <svg
-        className="pointer-events-none absolute -right-48 top-16 hidden h-[42rem] w-[42rem] opacity-70 lg:block"
+        className="pointer-events-none absolute -right-48 top-16 hidden h-[42rem] w-[42rem] opacity-60 lg:block"
         viewBox="0 0 600 600"
         fill="none"
         aria-hidden="true"
       >
-        <g stroke="rgba(201,211,224,0.13)" strokeWidth="1">
+        <g stroke="rgba(201,211,224,0.09)" strokeWidth="1">
           <circle cx="300" cy="300" r="299" />
           <circle cx="300" cy="300" r="236" />
           <circle cx="300" cy="300" r="172" />

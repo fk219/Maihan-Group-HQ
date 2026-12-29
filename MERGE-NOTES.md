@@ -565,3 +565,24 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 3. Dr. K: confirm his public title and whether he belongs in the Leadership grid; the LDS portrait needs written permission before use.
 4. Legal pages (counsel review) and copy approval.
 5. Confirmation that Maihan offers the six listed services.
+
+---
+
+## 23. Light Contact section deployed — 29 December 2026
+
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`), verified via the Vercel API and `vercel whoami` before deploy. Project `fkodelabs/maihan-capital`.
+- **Deployment:** `dpl_8cWMJy7LVZJBmDNtgBqUzBhYkMk3`, production, READY, aliased to https://maihan-capital.vercel.app; manual CLI deploy.
+- **Source commit:** `831f632` — "Move Contact section and form to light ivory surface".
+- **Change:** Contact section and form now sit on the light platinum surface with ink text, light-tuned hairlines/arcs, a white paper form panel, ink underline fields, dark-red validation errors and a deep navy submit button. All other sections, copy, logo geometry, Dr. K profile, routes and env are untouched.
+- **Full-page alternation (verified live from computed styles):** hero dark → About light → Strategies dark → Approach light → Leadership dark → Contact light → Footer dark.
+- **QA:** typecheck and production build clean; design suite 36/36; gate 16/16; axe 0 in every state; zero console/page errors; Lighthouse desktop 100/100/100/100 (TBT 0 ms), mobile 99/100/100/100 (LCP 0.9 s, TBT 120 ms, CLS 0).
+- **Live verification (14/14):** HTTP 200; title; hero headline; contact light; footer dark; full alternation; no gemstone/real-estate wording; axe 0 on desktop, contact validation, delivery error and mobile; zero console/page errors or failed requests.
+- **Screenshots:** local `design-review/contact-white/`; live `design-review/live-contact-white/`.
+
+### Still open
+1. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production (form falls back to `mailto:info@maihan-group.com`).
+2. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+3. Dr. K: confirm public title and whether he belongs in the Leadership grid; portrait needs written permission.
+4. Legal pages (counsel review) and copy approval.
+5. Confirmation that Maihan offers the six listed services.

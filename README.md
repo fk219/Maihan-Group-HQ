@@ -2,9 +2,7 @@
 
 > **Merged final, renamed to Maihan Capital and live — 24 December 2026.** This folder merges the DeepSeek base build (structure, routing, build config, tested components) with the Google AI Studio design touches (parallax hero, editorial About, museum-matte Maihan Gems / Maihan Metals spreads, velvet-onyx Approach, obsidian-and-brass Leadership frames, Journal News cards, private-client Contact folio) and selected zip cherry-picks. Full provenance, QA and deployment record: **[MERGE-NOTES.md](MERGE-NOTES.md)**.
 
-**Live production:** https://maihan-capital.vercel.app — Vercel project `fkodelabs/maihan-capital` under the **FKodeLabs** team (`fkodelabs@gmail.com` account), deployed 24 December 2026. Live screenshot: [`docs/maihan-capital-live.png`](docs/maihan-capital-live.png).
-
-> **Pending review — not deployed (27 December 2026):** the working tree carries a total redesign ("Meridian": deep navy, silver and platinum; centred mark, serif headline and silver waves in the hero; Intro → Strategies → Approach → Leadership → Contact; gemstone and metals content removed). It has been built, QA'd and reviewed from local screenshots only. The live site has **not** been updated with it. See `DESIGN-CHANGELOG.md` (v9) and `MERGE-NOTES.md` §21.
+**Live production:** https://maihan-capital.vercel.app — Vercel project `fkodelabs/maihan-capital` under the **FKodeLabs** team (`fkodelabs@gmail.com` account). Updated **29 December 2026** with the "Meridian" total redesign: deep navy, silver and platinum; editorial hero with a silver medallion; numbered sections; motion layer. Deployment `dpl_GMon4FEdQpBahL32fAPRx6RjriDQ`, source commit `c92a63d`; screenshots `design-review/live-latest/`. See `DESIGN-CHANGELOG.md` (v8–v13) and `MERGE-NOTES.md` §22.
 
 Single-page website for **Maihan Capital**, a Dubai-based investment group. Disciplined investing for long-term growth, with services for private clients, family offices, institutions and corporates.
 
@@ -176,8 +174,8 @@ Pexels images are used under the Pexels License (free for commercial use, no att
 - **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`, account id `ZZk0EpgU1C9pN48WdZa5fbuj`)
 - **Team / scope:** FKodeLabs (`fkodelabs`, `team_qayi5diuutOrrd1ulwhQ1B3o`, Pro)
 - **Project:** `fkodelabs/maihan-capital` (`prj_3A72YKaBqC7cvYGdRYPVmgwMOFbi`, Next.js, Node 26.x)
-- **Latest production deployment (26 Dec 2026):** `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v` — hero phrase "Capital, composed for generations." and luxury UI pass, source commit `a2ff520`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §20.
-- **Previous production deployments (26 Dec 2026):** `dpl_FtmFEZkNCXw9sgYhoCmB3BbLdGaP` (§19); `dpl_F9XM5u7qr7gFQFgL5MdVdVET1eQV` (§18); `dpl_13bWUqLyi5BhYQUU5CHo1jN9PdH2` (§17); `dpl_7FJ3KskgEuYDe2YmPjFuimoYYza3` (§16); `dpl_Hm5ghtf7Yo9iLmCuHv3KTKSX8xMj` (§15) — premium redesign and improvement pass, source commit `6047f15`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §15.
+- **Latest production deployment (29 Dec 2026):** `dpl_GMon4FEdQpBahL32fAPRx6RjriDQ` — total redesign "Meridian" (navy/silver/platinum, editorial hero with silver medallion, strategies ledger, motion layer, homepage polish), source commit `c92a63d`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §22.
+- **Previous production deployments (26 Dec 2026):** `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v` (§20); `dpl_FtmFEZkNCXw9sgYhoCmB3BbLdGaP` (§19); `dpl_F9XM5u7qr7gFQFgL5MdVdVET1eQV` (§18); `dpl_13bWUqLyi5BhYQUU5CHo1jN9PdH2` (§17); `dpl_7FJ3KskgEuYDe2YmPjFuimoYYza3` (§16); `dpl_Hm5ghtf7Yo9iLmCuHv3KTKSX8xMj` (§15) — premium redesign and improvement pass, source commit `6047f15`, account `fkodelabs@gmail.com`, live at https://maihan-capital.vercel.app. Full record: MERGE-NOTES.md §15.
 - **Production deployments (24 Dec 2026):**
   - `dpl_J1yzoU81JD4UT35jXin2pjJBSsLp` — current production, built after setting `NEXT_PUBLIC_SITE_URL`; alias `https://maihan-capital.vercel.app`
   - `dpl_7zixRkWfHNxAURLJg9NC5gX8kQSr` — first production deployment that created and aliased the project

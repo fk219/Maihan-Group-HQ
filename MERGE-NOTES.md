@@ -543,3 +543,25 @@ vercel --prod                  # redeploy so canonical / OG / sitemap / robots u
 - Homepage: section indices 01–05; vision-band ring ornament; numbered audiences; serif-indexed Strategies entries; larger Approach drawings.
 - QA: typecheck/build clean; design suite 36/36; gate 16/16; axe 0; console 0; Lighthouse desktop 100/100/100/100, mobile 94/100/100/100 clean run.
 - Screenshots: `design-review/hero-medallion/`. Live site still `dpl_8AyNosUDwf1VwbwArXRDFk8HAi7v`.
+
+---
+
+## 22. Total redesign "Meridian" deployed to production — 29 December 2026
+
+- **Production URL:** https://maihan-capital.vercel.app
+- **Vercel account:** `fkodelabs@gmail.com` (username `fkodelabs`, team FKodeLabs), verified via `vercel whoami` and the Vercel API before deploy. Project `fkodelabs/maihan-capital`.
+- **Deployment:** `dpl_GMon4FEdQpBahL32fAPRx6RjriDQ`, production, READY, aliased to https://maihan-capital.vercel.app; manual CLI deploy (project not Git-connected).
+- **Source commit:** `c92a63d` — "Rebuild hero right side as medallion; polish whole homepage" (includes v9 total redesign through v13 medallion and homepage polish). Pushed to `origin/main`.
+- **What shipped since the previous live version:** the full "Meridian" redesign — navy/silver/platinum palette and layered gradients; editorial hero (serif headline left; silver medallion with engraved rings around the mark, wordmark, hairline and principles right; mobile typographic hero); Intro → Strategies (six services) → Approach (Curate, Assess, Select) → Leadership → Contact; all gemstone, metals and news content and imagery removed; numbered section eyebrows; vision-band ornament; premium motion layer with reduced-motion support; regenerated OG image and favicon/Apple icon.
+- **Unchanged:** logo geometry (straight arrow), routes, contact form logic and `mailto:info@maihan-group.com` fallback, Dr. Kongkiat Opaswongkarn sourced profile with monogram (no photo, title or quote invented), env vars.
+- **Pre-deploy checks:** `npm run typecheck` clean; `npm run build` clean (static routes); design suite 36/36; gate 16/16.
+- **Live verification (20/20 checks):** HTTP 200; title `Maihan Capital | Dubai-Based Investment Group`; hero `Disciplined investing for long-term growth`; sections `top,about,strategies,approach,leadership,contact`; all 5 images load; 3 inline logos (header, hero medallion, footer); no gemstone/metals/news wording; old "A house built" phrase absent; contact fallback intact; Dr. K monogram card with public-source note; axe-core 0 violations on live desktop, Dr. K dialog, mobile and open mobile menu; zero console errors, page errors or failed requests.
+- **Live screenshots:** `design-review/live-latest/` (desktop and mobile hero, header, full page, sections, footer, menu, Dr. K dialog; `live-verify.json`).
+- **Model used:** DeepSeek V4.1 Flash.
+
+### Still open
+1. Resend: `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in Production. Until then the form falls back to the prefilled `mailto:info@maihan-group.com`.
+2. Custom domain, then `NEXT_PUBLIC_SITE_URL` and a redeploy.
+3. Dr. K: confirm his public title and whether he belongs in the Leadership grid; the LDS portrait needs written permission before use.
+4. Legal pages (counsel review) and copy approval.
+5. Confirmation that Maihan offers the six listed services.

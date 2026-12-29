@@ -14,10 +14,10 @@ import { sendContactMessage } from '@/lib/actions/contact';
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 const contactFields: ContactField[] = ['name', 'phone', 'email', 'message'];
-const labelClass = 'eyebrow block text-[10px] text-slate';
+const labelClass = 'eyebrow block text-[10px] text-ink-soft';
 const fieldClass =
-  'field-input w-full border-0 border-b border-ivory/25 bg-transparent px-0 py-3.5 text-[15px] text-ivory transition-colors duration-500 placeholder:text-slate aria-[invalid=true]:border-alert hover:border-ivory/50';
-const errorClass = 'mt-3 text-[13px] leading-snug text-alert';
+  'field-input w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3.5 text-[15px] text-ink transition-colors duration-500 placeholder:text-ink-soft aria-[invalid=true]:border-alert-ink hover:border-ink/50';
+const errorClass = 'mt-3 text-[13px] leading-snug text-alert-ink';
 
 export default function ContactForm() {
   const { contact } = site;
@@ -118,10 +118,10 @@ export default function ContactForm() {
   return (
     <>
       <h3 className="t-h3">{contact.formHeading}</h3>
-      <p className="t-small mt-3 text-slate">{contact.requiredHint}</p>
+      <p className="t-small mt-3 text-ink-soft">{contact.requiredHint}</p>
 
       {status === 'success' ? (
-        <div role="status" className="mt-10 border-t border-ivory/12 pt-10">
+        <div role="status" className="mt-10 border-t border-ink/12 pt-10">
           <h4
             ref={successRef}
             tabIndex={-1}
@@ -129,13 +129,13 @@ export default function ContactForm() {
           >
             {contact.successTitle}
           </h4>
-          <p className="t-body mt-5 max-w-md text-mist">
+          <p className="t-body mt-5 max-w-md text-ink-soft">
             {feedback || contact.successBody}
           </p>
           <button
             type="button"
             onClick={startAnother}
-            className="link-arrow mt-8 border-b border-ivory/30 pb-1 text-sm text-ivory transition-colors duration-500 hover:border-silver hover:text-silver-bright"
+            className="link-arrow mt-8 border-b border-ink/25 pb-1 text-sm text-ink transition-colors duration-500 hover:border-ink hover:text-silver-ink"
           >
             {contact.sendAnother}
             <span
@@ -272,21 +272,21 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="btn-silver inline-flex min-h-12 w-fit items-center justify-center gap-3 whitespace-nowrap px-8 py-4 text-[11px] font-medium uppercase tracking-[0.26em] disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-navy inline-flex min-h-12 w-fit items-center justify-center gap-3 whitespace-nowrap px-8 py-4 text-[11px] font-medium uppercase tracking-[0.26em] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === 'sending' ? contact.sending : contact.submit}
             </button>
-            <p className="t-small max-w-xs text-slate">{contact.privacyNote}</p>
+            <p className="t-small max-w-xs text-ink-soft">{contact.privacyNote}</p>
           </div>
 
           {/* Live feedback for the delivery-error state, with a pre-filled email fallback. */}
           <div aria-live="polite" className="mt-8">
             {status === 'error' ? (
-              <div role="alert" className="border-l border-alert pl-5">
-                <p className="t-small text-alert">{feedback}</p>
+              <div role="alert" className="border-l border-alert-ink pl-5">
+                <p className="t-small text-alert-ink">{feedback}</p>
                 <a
                   href={fallbackMailto}
-                  className="group eyebrow mt-3 inline-flex min-h-11 items-center gap-2 text-[10px] text-ivory underline decoration-ivory/40 underline-offset-8 transition-colors duration-500 hover:text-silver-bright hover:decoration-silver"
+                  className="group eyebrow mt-3 inline-flex min-h-11 items-center gap-2 text-[10px] text-ink underline decoration-ink/40 underline-offset-8 transition-colors duration-500 hover:text-silver-ink hover:decoration-silver-ink"
                 >
                   {contact.errorEmailCta}
                   <span

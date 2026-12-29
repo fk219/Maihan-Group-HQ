@@ -60,36 +60,36 @@ export default function DeferredContactForm() {
       ) : (
         <>
           <div aria-hidden="true" className="min-h-[520px]">
-            <div className="h-9 w-56 bg-ivory/10" />
-            <div className="mt-4 h-3 w-40 bg-ivory/10" />
+            <div className="h-9 w-56 bg-ink/10" />
+            <div className="mt-4 h-3 w-40 bg-ink/10" />
 
             <div className="mt-14 grid gap-10 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <div className="h-3 w-24 bg-ivory/10" />
-                <div className="mt-5 h-11 border-b border-ivory/20" />
+                <div className="h-3 w-24 bg-ink/10" />
+                <div className="mt-5 h-11 border-b border-ink/20" />
               </div>
               <div>
-                <div className="h-3 w-16 bg-ivory/10" />
-                <div className="mt-5 h-11 border-b border-ivory/20" />
+                <div className="h-3 w-16 bg-ink/10" />
+                <div className="mt-5 h-11 border-b border-ink/20" />
               </div>
               <div>
-                <div className="h-3 w-16 bg-ivory/10" />
-                <div className="mt-5 h-11 border-b border-ivory/20" />
+                <div className="h-3 w-16 bg-ink/10" />
+                <div className="mt-5 h-11 border-b border-ink/20" />
               </div>
               <div className="sm:col-span-2">
-                <div className="h-3 w-20 bg-ivory/10" />
-                <div className="mt-5 h-36 border-b border-ivory/20" />
+                <div className="h-3 w-20 bg-ink/10" />
+                <div className="mt-5 h-36 border-b border-ink/20" />
               </div>
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-6">
-              <div className="h-12 w-44 border border-ivory/25" />
-              <div className="h-3 w-40 bg-ivory/10" />
+              <div className="h-12 w-44 border border-ink/20" />
+              <div className="h-3 w-40 bg-ink/10" />
             </div>
           </div>
 
           <noscript>
-            <p className="t-small mt-8 border-t border-ivory/12 pt-6 text-mist">
+            <p className="t-small mt-8 border-t border-ink/12 pt-6 text-ink-soft">
               {contact.formFallback}
             </p>
           </noscript>

@@ -3,6 +3,12 @@ import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
 import DeferredContactForm from '@/components/DeferredContactForm';
 
+/**
+ * Contact on a light platinum surface, so the page alternates cleanly:
+ * navy hero, white About, navy Strategies, white Approach, navy Leadership,
+ * white Contact, then the navy footer. Text, arcs and the form panel are
+ * tuned for the light ground.
+ */
 export default function Contact() {
   const { contact, offices, contactEmail, linkedin, linkedinLabel } = site;
 
@@ -11,16 +17,16 @@ export default function Contact() {
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      className="section-y surface-abyss relative overflow-hidden text-ivory"
+      className="focus-on-light section-y surface-platinum relative overflow-hidden text-ink"
     >
-      {/* Quiet silver arcs, echoing the hero waves. */}
+      {/* Quiet engraved arcs, echoing the hero medallion. */}
       <svg
-        className="pointer-events-none absolute -right-48 top-16 hidden h-[42rem] w-[42rem] opacity-60 lg:block"
+        className="pointer-events-none absolute -right-48 top-16 hidden h-[42rem] w-[42rem] opacity-70 lg:block"
         viewBox="0 0 600 600"
         fill="none"
         aria-hidden="true"
       >
-        <g stroke="rgba(201,211,224,0.09)" strokeWidth="1">
+        <g stroke="rgba(12,24,40,0.09)" strokeWidth="1">
           <circle cx="300" cy="300" r="299" />
           <circle cx="300" cy="300" r="236" />
           <circle cx="300" cy="300" r="172" />
@@ -37,15 +43,15 @@ export default function Contact() {
               title={contact.title}
               accent={contact.titleAccent}
               intro={contact.intro}
-              tone="dark"
+              tone="light"
             />
           </Reveal>
 
           <Reveal className="mt-14">
-            <p className="eyebrow text-[10px] text-slate">{contact.detailsHeading}</p>
+            <p className="eyebrow text-[10px] text-ink-soft">{contact.detailsHeading}</p>
             <a
               href={`mailto:${contactEmail}`}
-              className="t-h3 mt-5 block break-words text-ivory transition-colors duration-500 hover:text-silver-bright"
+              className="t-h3 mt-5 block break-words text-ink transition-colors duration-500 hover:text-silver-ink"
             >
               {contactEmail}
             </a>
@@ -53,7 +59,7 @@ export default function Contact() {
               href={linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="t-small mt-4 inline-flex min-h-11 items-center gap-2 text-slate transition-colors duration-500 hover:text-ivory"
+              className="t-small mt-4 inline-flex min-h-11 items-center gap-2 text-ink-soft transition-colors duration-500 hover:text-ink"
             >
               {linkedinLabel}
               <span aria-hidden="true">↗</span>
@@ -64,11 +70,11 @@ export default function Contact() {
           <div className="mt-10">
             {offices.map((office) => (
               <Reveal key={office.city}>
-                <article className="border-t border-ivory/12 py-8">
-                  <p className="eyebrow text-[10px] text-silver/80">
+                <article className="border-t border-ink/12 py-8">
+                  <p className="eyebrow text-[10px] text-silver-ink">
                     {office.city} · {office.label}
                   </p>
-                  <address className="t-small mt-3 not-italic text-mist">
+                  <address className="t-small mt-3 not-italic text-ink-soft">
                     {office.addressLines.map((line) => (
                       <span key={line} className="block">
                         {line}
@@ -77,7 +83,7 @@ export default function Contact() {
                   </address>
                   <a
                     href={office.phoneHref}
-                    className="t-small mt-2 inline-flex min-h-11 items-center text-ivory transition-colors duration-500 hover:text-silver-bright"
+                    className="t-small mt-2 inline-flex min-h-11 items-center text-ink transition-colors duration-500 hover:text-silver-ink"
                   >
                     {office.phoneDisplay}
                   </a>
@@ -90,7 +96,7 @@ export default function Contact() {
         {/* The form's JavaScript loads when this column approaches the viewport. */}
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-12">
           <Reveal>
-            <div className="panel-glass p-6 sm:p-10 lg:p-12">
+            <div className="panel-paper p-6 sm:p-10 lg:p-12">
               <DeferredContactForm />
             </div>
           </Reveal>

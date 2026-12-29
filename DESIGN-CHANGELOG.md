@@ -413,3 +413,27 @@ Evidence: `design-review/hero-medallion/` (desktop, mobile and 320 px hero; ever
 - Design suite 36/36; gate 16/16; axe 0 violations in all states; zero console or page errors; no overflow 320–1920 px.
 - Lighthouse (final build): desktop 100 / 100 / 100 / 100 (LCP 0.3 s, TBT 10 ms); mobile 94 / 100 / 100 / 100 clean run (LCP 0.9 s, TBT 290 ms, CLS 0).
 - An axe issue caught during the pass (an index span wrapped inside a `dl` group) was fixed by moving the index into the `dt` (aria-hidden).
+
+---
+
+## Light Contact section for alternating rhythm (v14)
+
+Status: built, QA'd, committed and pushed. Awaiting deploy.
+
+Model: DeepSeek V4.1 Flash.
+
+Evidence: `design-review/contact-white/` (desktop and mobile contact, full pages, validation and delivery-fallback states).
+
+### What changed (Contact only)
+- The Contact section now uses the light platinum surface (`surface-platinum`) with ink text, matching About and Approach. All contact copy, layout and the form logic are unchanged.
+- Direct links, offices and labels switch to ink / ink-soft / silver-ink; the decorative arcs are now faint ink lines.
+- The form sits in a white "paper" panel (`panel-paper`), with ink labels and placeholders, ink underline fields (autofill, focus and caret tuned for light), dark-red validation errors, and a deep navy gradient submit button (`btn-navy`) with a light sheen.
+- Loading skeleton and the no-JavaScript note use ink tones.
+
+### Full-page sequence (verified from computed styles)
+Hero (navy gradient) → About (light) → Strategies (navy) → Approach (light) → Leadership (navy) → Contact (light) → Footer (navy).
+
+### Verification
+- Typecheck and production build clean.
+- Design suite 36/36; gate 16/16; axe 0 violations in all states (incl. contact validation, delivery error and mobile); zero console/page errors.
+- Lighthouse: desktop 100 / 100 / 100 / 100 (TBT 0 ms); mobile 99 / 100 / 100 / 100 (LCP 0.9 s, TBT 120 ms, CLS 0).

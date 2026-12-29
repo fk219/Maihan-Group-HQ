@@ -260,6 +260,12 @@
   background: linear-gradient(160deg, rgba(148, 173, 208, 0.13) 0%, rgba(8, 19, 38, 0.44) 55%, rgba(8, 19, 38, 0.2) 100%);
   border: 1px solid rgba(201, 211, 224, 0.1);
 }
+/* Light panel for the contact form on the ivory section. */
+.panel-paper {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 246, 242, 0.72) 58%, rgba(240, 240, 237, 0.55) 100%);
+  border: 1px solid rgba(12, 24, 40, 0.1);
+  box-shadow: 0 24px 60px -32px rgba(8, 19, 38, 0.22);
+}
 
 /* ---------------------------------------------------------------------------
    Hero
@@ -613,21 +619,38 @@
   box-shadow: 0 0 28px rgba(201, 211, 224, 0.18);
 }
 
+/* Primary action on light surfaces: deep navy gradient with ivory text. */
+.btn-navy {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #16305a 0%, #0b1b35 100%);
+  color: var(--color-ivory);
+  transition: background 0.6s var(--ease-quiet), box-shadow 0.6s var(--ease-quiet);
+}
+.btn-navy:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1d3c6e 0%, #102645 100%);
+  box-shadow: 0 14px 34px -14px rgba(8, 19, 38, 0.45);
+}
+
 /* Slow light sheen across the two main buttons on hover. */
 .btn-outline::after,
-.btn-silver::after {
+.btn-silver::after,
+.btn-navy::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.42) 50%, transparent 68%);
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.34) 50%, transparent 68%);
   transform: translateX(-130%);
   transition: transform 1s var(--ease-lux);
 }
 .btn-outline:hover::after,
 .btn-silver:hover::after,
+.btn-navy:hover::after,
 .btn-outline:focus-visible::after,
-.btn-silver:focus-visible::after {
+.btn-silver:focus-visible::after,
+.btn-navy:focus-visible::after {
   transform: translateX(130%);
 }
 
@@ -702,6 +725,24 @@
   -webkit-text-fill-color: var(--color-ivory);
   -webkit-box-shadow: 0 0 0 1000px var(--color-navy-2) inset;
   caret-color: var(--color-silver);
+}
+/* Light sections (contact): ink caret, focus and autofill on ivory. */
+.focus-on-light .field-input {
+  caret-color: var(--color-ink);
+}
+.focus-on-light .field-input:focus {
+  border-color: var(--color-ink);
+}
+.focus-on-light .field-input[aria-invalid="true"] {
+  border-color: var(--color-alert-ink);
+}
+.focus-on-light .field-input:-webkit-autofill,
+.focus-on-light .field-input:-webkit-autofill:hover,
+.focus-on-light .field-input:-webkit-autofill:focus,
+.focus-on-light .field-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px #f4f3ef inset;
+  caret-color: var(--color-ink);
 }
 
 /* ---------------------------------------------------------------------------
